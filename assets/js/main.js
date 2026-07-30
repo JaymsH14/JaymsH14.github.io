@@ -37,7 +37,7 @@ function showPage(route) {
     home:     "DigitalStone AI — AI automation and consulting. We design, build, and run AI systems that drive measurable outcomes for operators, founders, and agencies.",
     services: "Six practice areas from AI automation systems to managed operations. We design, build, and run AI — not just advise. Free 45-minute diagnostic.",
     work:     "Case studies across legal, wellness, hospitality, and infrastructure. Live AI systems measured in production — not demos, not decks.",
-    studio:    "DigitalStone AI Studio — AI-driven workflows and systems that generate AI images and video for content creators, brands, and teams looking to scale. Coming soon.",
+    studio:    "DigitalStone AI Studio — on-brand AI imagery across fashion, product ads, real estate, hospitality, and more. Publish-ready visuals generated from a brief.",
     contact:  "Start a project with DigitalStone AI. Free 45-minute diagnostic. We'll tell you whether AI is the right tool before you spend a dollar.",
   };
   const descEl = document.querySelector('meta[name="description"]');
@@ -362,36 +362,30 @@ const PROJECT_TYPE_TEMPLATES = {
     "I'm looking to build an AI automation system to handle [specific workflow]. The process currently involves [manual steps] and I want to automate [which parts]. My goal is [desired outcome].",
   "Lead Capture & Intake Agent":
     "I need an AI-powered lead capture and intake agent for my business. I'm currently losing [estimated %] of inquiries — especially after-hours. I'd like a system that qualifies leads, books appointments, and follows up automatically.",
-  "Retrieval & RAG Evaluation":
-    "I have an AI assistant or knowledge base that needs evaluation. I'm concerned about hallucinations and retrieval accuracy. I'd like benchmarking, a faithfulness report, and pipeline improvements to reach production quality.",
-  "Business Intelligence Agent":
-    "I want a business intelligence agent that pulls data from my systems and delivers plain-English summaries — ideally via SMS or email — without requiring a dashboard login.",
-  "Computer Vision & Inspection":
-    "I need a computer vision pipeline to process footage or images and produce structured inspection reports with defect classification, severity scoring, and consistent output.",
-  "AI Strategy Consulting":
+  "AI Strategy & Consulting":
     "I'd like a free diagnostic session to explore where AI can add real value in my business. I want an honest assessment — including whether AI is the right tool — before committing any budget.",
-  "Managed AI Operations":
-    "I have an existing AI system that needs ongoing monitoring, tuning, and improvement. I'm looking for a partner to run operations, catch regressions, and deliver regular intelligence briefs.",
-  "Custom AI Solution":
-    "I have a specific challenge that doesn't fit neatly into a category. I'd like to describe it and get your honest take on whether and how AI can help.",
+  "AI Image & Content Creation":
+    "I need a steady stream of on-brand images and creative for [social / ads / web]. Today I rely on [stock / a designer / nothing], and I'd like a system that generates publish-ready visuals on demand, matched to my brand.",
+  "AI Influencer / Digital Persona":
+    "I want to build a consistent AI influencer or digital persona for my brand. I'd like it to model products, post regularly, and stay recognizable across every image — without a photoshoot or a real spokesperson.",
+  "Product & Ad Creative":
+    "I need scroll-stopping product and ad creative generated to spec. I'd like hero shots and campaign variations that stay on brand, so I can test more creative and ship ads faster.",
 };
 
 /* Pre-fill templates keyed by quick-starter option value */
 const STARTER_TEMPLATES = {
   "afterhours":
     "I'm losing customers who reach out after business hours. I need a conversational agent that responds within seconds, qualifies the lead, and books a time on my calendar — all without human involvement.",
-  "hallucinations":
-    "My AI assistant is nearly ready to go live, but I'm not confident it's accurate. I need a thorough evaluation of faithfulness, retrieval precision, and hallucination rate before putting it in front of customers.",
-  "weekly-reports":
-    "I want a system that pulls data from my business tools each week and sends me a concise, plain-English brief — key patterns, what's working, what's not — delivered straight to my phone or inbox.",
-  "intake":
-    "My intake process is manual, slow, and inconsistent. I want an AI system that handles the initial conversation, qualifies the lead, captures the right information, and hands off to my team — 24 hours a day.",
-  "inspection":
-    "I have large volumes of inspection footage or images that currently require manual review. I need an AI pipeline that classifies issues, scores severity, and generates a structured report automatically.",
+  "automate":
+    "I have a manual, repetitive workflow I'd like to automate end to end. It currently involves [manual steps] across [tools], and I want an AI system to handle the bulk of it and hand off cleanly to my team.",
   "assessment":
     "I'm not sure where AI fits in my business or whether it's the right tool. I'd like a free, no-pressure diagnostic to identify real opportunities and get a realistic picture of what's possible and what it would cost.",
-  "managed":
-    "I've built or deployed an AI system, but I need someone to monitor it, catch problems early, and keep it performing well over time. I'm looking for a managed operations partner.",
+  "studio-images":
+    "I need a lot of on-brand images and I'm tired of stock photos and slow turnarounds. I want a system that generates publish-ready visuals on demand, matched to my brand's look and feel.",
+  "studio-influencer":
+    "I want to launch an AI influencer or digital persona that stays consistent across every post — modeling products and promoting my brand without a photoshoot or a real spokesperson.",
+  "studio-creative":
+    "I need product and ad creative that stops the scroll. I'd like hero shots and ad variations generated to spec and on brand, so I can test more creative and ship campaigns faster.",
 };
 
 function initContactForm() {

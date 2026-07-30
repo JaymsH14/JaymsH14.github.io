@@ -34,9 +34,9 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/images/logo/apple-touch-icon.png">
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="./assets/css/style.css?v=6">
-  <link rel="stylesheet" href="./assets/css/components.css?v=6">
-  <link rel="stylesheet" href="./assets/css/sections.css?v=6">
+  <link rel="stylesheet" href="./assets/css/style.css?v=11">
+  <link rel="stylesheet" href="./assets/css/components.css?v=11">
+  <link rel="stylesheet" href="./assets/css/sections.css?v=11">
 
   <!-- GSAP — self-hosted core + ScrollTrigger (v3.12.5, free, no Club plugins) -->
   <script src="./assets/js/vendor/gsap.min.js"></script>
@@ -60,7 +60,10 @@
     },
     "sameAs": [
       "https://www.linkedin.com/in/jayms-henson/",
-      "https://github.com/digitalstoneai"
+      "https://github.com/digitalstoneai",
+      "https://www.instagram.com/digitalstone.ai/",
+      "https://www.facebook.com/profile.php?id=61585240111879",
+      "https://x.com/DigitalStoneAI"
     ],
     "areaServed": "US",
     "serviceType": [
@@ -82,6 +85,21 @@
   <noscript>
     <p class="noscript-notice">This site requires JavaScript. Please enable it in your browser settings.</p>
   </noscript>
+
+  <!-- Social icon sprite — defined once, referenced via <use> in the nav, mobile menu, and footer -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="icon-facebook" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.8-4.69 4.54-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/>
+    </symbol>
+    <symbol id="icon-instagram" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.31-1.46.72-2.12 1.38C1.36 2.67.95 3.34.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.38 2.12.66.66 1.33 1.07 2.12 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56.79-.31 1.46-.72 2.12-1.38.66-.66 1.07-1.33 1.38-2.12.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91-.31-.79-.72-1.46-1.38-2.12-.66-.66-1.33-1.07-2.12-1.38-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0z"/>
+      <path fill="currentColor" d="M12 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zm0 10.16A4 4 0 1 1 16 12a4 4 0 0 1-4 4z"/>
+      <circle fill="currentColor" cx="18.41" cy="5.59" r="1.44"/>
+    </symbol>
+    <symbol id="icon-x" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M18.9 1.153h3.68l-8.04 9.19L24 22.846h-7.41l-5.8-7.584-6.64 7.584H.47l8.6-9.83L0 1.153h7.6l5.24 6.932 6.06-6.932zm-1.29 19.49h2.04L6.49 3.24H4.3l13.31 17.403z"/>
+    </symbol>
+  </svg>
 
   <!-- Nav -->
   <header id="main-nav" class="ds-nav" role="banner">
@@ -124,6 +142,25 @@
       <!-- Desktop CTA -->
       <a href="#" class="ds-nav-cta" data-route="contact">Start a project ›</a>
 
+      <!-- Desktop social -->
+      <ul class="ds-nav-social" role="list" aria-label="DigitalStone AI on social media">
+        <li>
+          <a href="https://www.facebook.com/profile.php?id=61585240111879" target="_blank" rel="noreferrer" class="ds-nav-social-link" aria-label="DigitalStone AI on Facebook" data-social="facebook">
+            <svg aria-hidden="true" focusable="false"><use href="#icon-facebook"></use></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com/digitalstone.ai/" target="_blank" rel="noreferrer" class="ds-nav-social-link" aria-label="DigitalStone AI on Instagram" data-social="instagram">
+            <svg aria-hidden="true" focusable="false"><use href="#icon-instagram"></use></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://x.com/DigitalStoneAI" target="_blank" rel="noreferrer" class="ds-nav-social-link" aria-label="DigitalStone AI on X" data-social="x">
+            <svg aria-hidden="true" focusable="false"><use href="#icon-x"></use></svg>
+          </a>
+        </li>
+      </ul>
+
       <!-- Mobile hamburger -->
       <button class="ds-hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
         <span class="hamburger-bar"></span>
@@ -144,6 +181,25 @@
           <li><a href="#" class="ds-nav-mobile-link" data-route="contact">Contact</a></li>
         </ul>
         <a href="#" class="ds-nav-mobile-cta" data-route="contact">Start a project ›</a>
+
+        <!-- Mobile social -->
+        <ul class="footer-social ds-nav-mobile-social" role="list" aria-label="DigitalStone AI on social media">
+          <li>
+            <a href="https://www.facebook.com/profile.php?id=61585240111879" target="_blank" rel="noreferrer" class="footer-social-link" aria-label="DigitalStone AI on Facebook" data-social="facebook">
+              <svg aria-hidden="true" focusable="false"><use href="#icon-facebook"></use></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/digitalstone.ai/" target="_blank" rel="noreferrer" class="footer-social-link" aria-label="DigitalStone AI on Instagram" data-social="instagram">
+              <svg aria-hidden="true" focusable="false"><use href="#icon-instagram"></use></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://x.com/DigitalStoneAI" target="_blank" rel="noreferrer" class="footer-social-link" aria-label="DigitalStone AI on X" data-social="x">
+              <svg aria-hidden="true" focusable="false"><use href="#icon-x"></use></svg>
+            </a>
+          </li>
+        </ul>
       </nav>
     </div>
 
@@ -805,9 +861,18 @@
                   <div class="case-panel-left">
                     <p class="case-label">Client</p>
                     <p class="case-client-name">Legal Services Firm</p>
-                    <p class="case-client-profile">Mid-size personal injury law firm. Prior vendor delivered a chatbot with a 34% hallucination rate on factual case data. DigitalStone AI was brought in to evaluate and correct the pipeline before go-live.</p>
+                    <p class="case-client-profile">A mid-size personal injury firm handling heavy case-intake and research volume. They'd bought an AI assistant from a prior vendor to answer questions against their own case files and legal knowledge base, and were weeks from putting it in front of clients and staff.</p>
+                    <p class="case-label">The problem</p>
+                    <p class="case-client-profile">In pre-launch review, the assistant was inventing case details — names, dates, and outcomes that appeared nowhere in the source documents — at a 34% rate. In a legal setting, a single confident hallucination can misdirect a client or contaminate case strategy. Worse, the firm had no way to measure how often it was wrong or why, so they could neither trust it nor fix it. We were brought in to prove the real failure rate, find the root cause, and get it to a defensible standard before go-live.</p>
                     <p class="case-label">Stack</p>
                     <div class="case-stack"><span class="stack-tag">Python</span><span class="stack-tag">LangChain</span><span class="stack-tag">ChromaDB</span><span class="stack-tag">OpenAI Embeddings</span><span class="stack-tag">RAGAS</span><span class="stack-tag">n8n</span></div>
+                    <p class="case-label">How it works</p>
+                    <ol class="case-how">
+                      <li><strong>Reproduce and measure.</strong> We built a labeled evaluation set from real firm queries and scored the existing pipeline with RAGAS — turning "it feels wrong" into a hard, defensible 34% hallucination rate.</li>
+                      <li><strong>Isolate the root cause.</strong> A/B tests across chunking and embedding strategies showed retrieval, not the model, was surfacing the wrong passages.</li>
+                      <li><strong>Rebuild retrieval.</strong> We re-chunked the corpus, changed the embedding approach, and added a faithfulness gate that blocks any answer not grounded in a cited source.</li>
+                      <li><strong>Lock it with a harness.</strong> An automated eval harness re-runs on every change, so quality can't silently regress after launch.</li>
+                    </ol>
                   </div>
                   <div class="case-panel-right">
                     <p class="case-label">Results</p>
@@ -817,6 +882,8 @@
                       <div class="metric-card"><div class="metric-number">4.2%</div><div class="metric-key">Hallucination rate</div></div>
                       <div class="metric-card"><div class="metric-number">3h</div><div class="metric-key">Time to evaluate</div></div>
                     </div>
+                    <p class="case-label">The outcome</p>
+                    <p class="case-client-profile">Answer faithfulness climbed from 34% to 91%, retrieval precision reached 88%, and the hallucination rate fell to 4.2% — with every answer now traceable to a cited source. The firm went live with a system it could actually defend, and kept the eval harness so quality stays measured, not assumed.</p>
                     <blockquote class="case-quote">
                       <p>"We were about to go live with a system making up case details. DigitalStone AI caught it before it cost us a client relationship."</p>
                       <cite>— Managing Partner, Legal Services Firm</cite>
@@ -825,7 +892,8 @@
                 </div>
                 <div class="case-flow-block">
                   <p class="case-label">Workflow</p>
-                  <div class="case-flow"><span class="flow-step">Ingestion</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Chunking A/B</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Embedding eval</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Retrieval scoring</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Faithfulness check</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Report</span></div>
+                  <p class="case-flow-lead">A closed-loop evaluation pipeline that measures retrieval quality end to end, then gates every answer on grounded, cited evidence before it ever reaches a user.</p>
+                  <div class="case-flow"><span class="flow-step">Corpus ingestion</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Chunking A/B tests</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Embedding evaluation</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Retrieval scoring (RAGAS)</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Faithfulness gate</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Cited answer</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Regression harness</span></div>
                 </div>
               </div>
 
@@ -840,9 +908,18 @@
                   <div class="case-panel-left">
                     <p class="case-label">Client</p>
                     <p class="case-client-name">Medical Spa & Wellness Clinic</p>
-                    <p class="case-client-profile">Owner-operated medical spa with 3 providers. Processing appointment requests manually — losing 40% of after-hours inquiries to faster competitors.</p>
+                    <p class="case-client-profile">An owner-operated medical spa with three providers, competing in a market where prospective clients shop several clinics at once and book with whoever answers first. Inquiries arrived by web form, text, and DM around the clock — but were answered by hand, only during business hours.</p>
+                    <p class="case-label">The problem</p>
+                    <p class="case-client-profile">Roughly 40% of after-hours inquiries went cold before anyone replied the next morning; prospects had already booked elsewhere. The owner was doing intake manually between appointments, so even daytime leads waited, follow-up was inconsistent, and past clients who could be won back were never contacted. Every missed message was booked revenue walking to a faster competitor.</p>
                     <p class="case-label">Stack</p>
                     <div class="case-stack"><span class="stack-tag">n8n</span><span class="stack-tag">Twilio</span><span class="stack-tag">GPT-4o</span><span class="stack-tag">Airtable</span><span class="stack-tag">Calendly API</span></div>
+                    <p class="case-label">How it works</p>
+                    <ol class="case-how">
+                      <li><strong>Instant first response.</strong> Any inquiry — form, SMS, or DM — gets an on-brand reply within seconds, day or night, from a GPT-4o agent over Twilio.</li>
+                      <li><strong>Qualify in conversation.</strong> The agent asks the right questions, captures treatment interest and contact details, and writes a clean record to Airtable.</li>
+                      <li><strong>Book without a human.</strong> Qualified leads are offered real open slots and booked straight into the calendar through the Calendly API.</li>
+                      <li><strong>Reactivate the dormant list.</strong> The same system re-engages past clients with tailored follow-ups, turning an idle database into new appointments.</li>
+                    </ol>
                   </div>
                   <div class="case-panel-right">
                     <p class="case-label">Results</p>
@@ -852,6 +929,8 @@
                       <div class="metric-card"><div class="metric-number">+31%</div><div class="metric-key">Monthly bookings</div></div>
                       <div class="metric-card"><div class="metric-number">$11.7k</div><div class="metric-key">Reactivation rev (m1)</div></div>
                     </div>
+                    <p class="case-label">The outcome</p>
+                    <p class="case-client-profile">The clinic now captures 94% of after-hours inquiries with a 47-second median response, and booked appointments rose 31% in the first month. A reactivation sequence against the existing client list added $11.7k in month-one revenue — from leads that were previously lost or forgotten.</p>
                     <blockquote class="case-quote">
                       <p>"I used to lose so many people who messaged after hours. Now the system responds in under a minute and they're on the calendar before I wake up."</p>
                       <cite>— Owner, Medical Spa & Wellness Clinic</cite>
@@ -860,7 +939,8 @@
                 </div>
                 <div class="case-flow-block">
                   <p class="case-label">Workflow</p>
-                  <div class="case-flow"><span class="flow-step">Inquiry</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">AI intake</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Qualification</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">CRM entry</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Auto-book</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Follow-up</span></div>
+                  <p class="case-flow-lead">A 24/7 intake and reactivation loop that responds, qualifies, and books every inquiry automatically — then keeps following up until the client is on the calendar.</p>
+                  <div class="case-flow"><span class="flow-step">Inquiry received</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Instant AI reply</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Qualification</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">CRM record</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Auto-booking</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Automated follow-up</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Reactivation</span></div>
                 </div>
               </div>
 
@@ -875,9 +955,18 @@
                   <div class="case-panel-left">
                     <p class="case-label">Client</p>
                     <p class="case-client-name">Independent Music Venue</p>
-                    <p class="case-client-profile">280-capacity independent music venue running 4–6 events a week. No visibility into which events built loyal audiences vs one-time crowds. Booking decisions ran on instinct.</p>
+                    <p class="case-client-profile">A 280-capacity independent music venue running four to six events a week across wildly different formats — touring acts, DJ nights, local showcases. Booking decisions were made on gut feel and how full the room looked on the night.</p>
+                    <p class="case-label">The problem</p>
+                    <p class="case-client-profile">A packed room felt like success, but the owner couldn't tell which events built a loyal, returning audience versus a one-time crowd that never came back. Sales lived in Square, tickets in Eventbrite, and attendance in nobody's head — three disconnected systems and no time to reconcile them. The result: money quietly lost on events that looked good but didn't pay back, and no data to plan the calendar or negotiate with agents.</p>
                     <p class="case-label">Stack</p>
                     <div class="case-stack"><span class="stack-tag">Python</span><span class="stack-tag">Square POS</span><span class="stack-tag">Eventbrite</span><span class="stack-tag">GPT-4o</span><span class="stack-tag">Twilio</span><span class="stack-tag">Airtable</span></div>
+                    <p class="case-label">How it works</p>
+                    <ol class="case-how">
+                      <li><strong>Unify the data.</strong> The system pulls sales from Square and tickets from Eventbrite and stitches them to check-in records for a per-event, per-guest picture.</li>
+                      <li><strong>Find the patterns.</strong> A GPT-4o analysis agent scores each event on repeat attendance, spend per head, and true margin — separating loyal draws from one-night crowds.</li>
+                      <li><strong>Brief the owner, not a dashboard.</strong> Findings arrive as a five-point SMS brief, so insight lands without a login or a spreadsheet.</li>
+                      <li><strong>Guide the calendar.</strong> Recommendations flag which formats to book more of and which to cut.</li>
+                    </ol>
                   </div>
                   <div class="case-panel-right">
                     <p class="case-label">Results</p>
@@ -887,6 +976,8 @@
                       <div class="metric-card"><div class="metric-number">3</div><div class="metric-key">Low-ROI events cut</div></div>
                       <div class="metric-card"><div class="metric-number">5 hrs</div><div class="metric-key">Owner time saved / wk</div></div>
                     </div>
+                    <p class="case-label">The outcome</p>
+                    <p class="case-client-profile">By booking toward events that actually retained guests, loyal-guest retention rose 28% and revenue per head climbed $9. Three consistently low-ROI event types were cut, and the owner reclaimed about five hours a week previously spent piecing together reports by hand — now replaced by a brief that lands on their phone.</p>
                     <blockquote class="case-quote">
                       <p>"I thought DJ nights were my best nights because the room was full. Turns out I was filling the room with strangers who never came back. The data changed how I book."</p>
                       <cite>— Owner, Independent Music Venue</cite>
@@ -895,7 +986,8 @@
                 </div>
                 <div class="case-flow-block">
                   <p class="case-label">Workflow</p>
-                  <div class="case-flow"><span class="flow-step">POS pull</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Ticket import</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Check-in merge</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Pattern agent</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Brief generation</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">SMS</span></div>
+                  <p class="case-flow-lead">An automated intelligence loop that consolidates fragmented venue data every week, finds what's actually driving loyalty and margin, and delivers it as a plain-English brief.</p>
+                  <div class="case-flow"><span class="flow-step">Square POS pull</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Eventbrite import</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Check-in merge</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Pattern analysis agent</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Margin &amp; retention scoring</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Brief generation</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">SMS delivery</span></div>
                 </div>
               </div>
 
@@ -910,9 +1002,18 @@
                   <div class="case-panel-left">
                     <p class="case-label">Client</p>
                     <p class="case-client-name">Construction & Infrastructure Firm</p>
-                    <p class="case-client-profile">Regional inspection firm on state and port authority infrastructure contracts. Manual review was 6–8 hours per structure with inconsistent output across inspectors.</p>
+                    <p class="case-client-profile">A regional inspection firm working state and port-authority contracts on bridges, docks, and other critical structures. Their deliverables are formal condition reports that carry real liability and must hold up to public-agency scrutiny.</p>
+                    <p class="case-label">The problem</p>
+                    <p class="case-client-profile">Each structure took a senior inspector six to eight hours of manual footage review, and output varied by whoever did it — different defect language, different severity calls, different report formats. That inconsistency was a liability risk on regulated work, and the manual bottleneck capped how many contracts the firm could take on. Their best people were spending full days scrubbing video instead of inspecting.</p>
                     <p class="case-label">Stack</p>
                     <div class="case-stack"><span class="stack-tag">Python</span><span class="stack-tag">GPT-4V</span><span class="stack-tag">ffmpeg</span><span class="stack-tag">PostgreSQL</span><span class="stack-tag">LangChain</span><span class="stack-tag">n8n</span></div>
+                    <p class="case-label">How it works</p>
+                    <ol class="case-how">
+                      <li><strong>Extract the evidence.</strong> Raw inspection footage is processed with ffmpeg into clean, timestamped frames covering the full structure.</li>
+                      <li><strong>Classify with vision.</strong> GPT-4V reviews every frame, identifying and labeling defects — cracking, corrosion, spalling — with consistent terminology.</li>
+                      <li><strong>Score and standardize.</strong> Findings are written to PostgreSQL, deduplicated, and assigned severity against a fixed rubric, so every structure is judged the same way.</li>
+                      <li><strong>Generate the report, human-signed.</strong> A LangChain step assembles a uniform PDF condition report, with an inspector reviewing and signing off before it ships.</li>
+                    </ol>
                   </div>
                   <div class="case-panel-right">
                     <p class="case-label">Results</p>
@@ -922,6 +1023,8 @@
                       <div class="metric-card"><div class="metric-number">100%</div><div class="metric-key">Report consistency</div></div>
                       <div class="metric-card"><div class="metric-number">100%</div><div class="metric-key">Critical defects caught</div></div>
                     </div>
+                    <p class="case-label">The outcome</p>
+                    <p class="case-client-profile">Review time per structure fell from a full day to 1.4 hours — a 5.7× speedup — while classification matched senior-inspector judgment 91% of the time and caught 100% of critical defects in testing. Every report now follows the same format and severity standard, removing the inconsistency that created liability and freeing the firm to take on more contracts without adding headcount.</p>
                     <blockquote class="case-quote">
                       <p>"What used to take my best inspector a full day now takes ninety minutes — and the report is cleaner than anything we were producing manually."</p>
                       <cite>— Operations Director, Construction & Infrastructure Firm</cite>
@@ -930,7 +1033,8 @@
                 </div>
                 <div class="case-flow-block">
                   <p class="case-label">Workflow</p>
-                  <div class="case-flow"><span class="flow-step">Footage</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Frame extract</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Vision classify</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Defect DB</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Severity</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">PDF report</span></div>
+                  <p class="case-flow-lead">A vision-driven inspection pipeline that turns hours of raw footage into a standardized, severity-scored condition report — with a human inspector signing off at the end.</p>
+                  <div class="case-flow"><span class="flow-step">Footage upload</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Frame extraction (ffmpeg)</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Vision classification (GPT-4V)</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Defect database</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Severity scoring</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Human review</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Standardized PDF report</span></div>
                 </div>
               </div>
 
@@ -979,45 +1083,123 @@
           <section class="studio-section" id="studio-content">
             <div class="section-inner">
 
-              <div class="studio-intro">
-                <span class="studio-badge">Coming soon</span>
-                <h2 class="studio-h2">A dedicated studio for<br><em class="italic-blue">AI-generated content.</em></h2>
+              <!-- Showcase gallery — one wide hero shot per content style -->
+              <div class="studio-gallery">
+
+                <article class="studio-shot" tabindex="0">
+                  <div class="studio-shot-media">
+                    <img src="./assets/images/studio/product-ads.png?v=1"
+                         alt="AI-generated product advertising creative"
+                         width="1536" height="682" loading="lazy" decoding="async">
+                    <span class="studio-shot-tag">Commerce</span>
+                  </div>
+                  <div class="studio-shot-body">
+                    <h3 class="studio-shot-title">Product Ads</h3>
+                    <p class="studio-shot-desc">
+                      Scroll-stopping product hero shots and ad creative, generated to spec and on
+                      brand.
+                    </p>
+                    <span class="studio-shot-arrow" aria-hidden="true">›</span>
+                  </div>
+                </article>
+
+                <article class="studio-shot" tabindex="0">
+                  <div class="studio-shot-media">
+                    <img src="./assets/images/studio/ai-influencer.png?v=1"
+                         alt="AI-generated digital influencer persona"
+                         width="1536" height="682" loading="lazy" decoding="async">
+                    <span class="studio-shot-tag">Social</span>
+                  </div>
+                  <div class="studio-shot-body">
+                    <h3 class="studio-shot-title">AI Influencers</h3>
+                    <p class="studio-shot-desc">
+                      Consistent, believable digital personalities that model, post, and promote on
+                      demand — never off-brand.
+                    </p>
+                    <span class="studio-shot-arrow" aria-hidden="true">›</span>
+                  </div>
+                </article>
+
+                <article class="studio-shot" tabindex="0">
+                  <div class="studio-shot-media">
+                    <img src="./assets/images/studio/ai-fashion-editorial.png?v=1"
+                         alt="AI-generated fashion editorial photography"
+                         width="1536" height="682" loading="lazy" decoding="async">
+                    <span class="studio-shot-tag">Fashion</span>
+                  </div>
+                  <div class="studio-shot-body">
+                    <h3 class="studio-shot-title">Editorial &amp; Fashion</h3>
+                    <p class="studio-shot-desc">
+                      Campaign-grade fashion and editorial imagery — styled, lit, and shot without a
+                      single studio day.
+                    </p>
+                    <span class="studio-shot-arrow" aria-hidden="true">›</span>
+                  </div>
+                </article>
+
+                <article class="studio-shot" tabindex="0">
+                  <div class="studio-shot-media">
+                    <img src="./assets/images/studio/restaurant-marketing.png?v=1"
+                         alt="AI-generated restaurant marketing photography"
+                         width="1536" height="682" loading="lazy" decoding="async">
+                    <span class="studio-shot-tag">Hospitality</span>
+                  </div>
+                  <div class="studio-shot-body">
+                    <h3 class="studio-shot-title">Restaurant Marketing</h3>
+                    <p class="studio-shot-desc">
+                      Mouth-watering food and venue visuals that fill seats and feeds alike.
+                    </p>
+                    <span class="studio-shot-arrow" aria-hidden="true">›</span>
+                  </div>
+                </article>
+
+                <article class="studio-shot" tabindex="0">
+                  <div class="studio-shot-media">
+                    <img src="./assets/images/studio/cinematic-fantasy.png?v=1"
+                         alt="AI-generated cinematic fantasy scene"
+                         width="1536" height="682" loading="lazy" decoding="async">
+                    <span class="studio-shot-tag">Concept</span>
+                  </div>
+                  <div class="studio-shot-body">
+                    <h3 class="studio-shot-title">Cinematic &amp; Fantasy</h3>
+                    <p class="studio-shot-desc">
+                      Film-grade worlds and characters for concept art, posters, and story-driven
+                      campaigns.
+                    </p>
+                    <span class="studio-shot-arrow" aria-hidden="true">›</span>
+                  </div>
+                </article>
+
+                <article class="studio-shot" tabindex="0">
+                  <div class="studio-shot-media">
+                    <img src="./assets/images/studio/luxury-real-estate.png?v=1"
+                         alt="AI-generated luxury real estate interior"
+                         width="1536" height="682" loading="lazy" decoding="async">
+                    <span class="studio-shot-tag">Property</span>
+                  </div>
+                  <div class="studio-shot-body">
+                    <h3 class="studio-shot-title">Luxury Real Estate</h3>
+                    <p class="studio-shot-desc">
+                      Aspirational interiors and architecture that make a listing feel like a
+                      destination.
+                    </p>
+                    <span class="studio-shot-arrow" aria-hidden="true">›</span>
+                  </div>
+                </article>
+
+              </div><!-- /.studio-gallery -->
+
+              <div class="studio-intro studio-intro--below">
+                <h2 class="studio-h2">On-brand visuals for<br><em class="italic-blue">every kind of brand.</em></h2>
                 <p class="studio-body">
-                  We're building done-for-you pipelines that turn a brief into finished visuals —
-                  on brand, on demand, and at volume. Here's a preview of what's on the way.
+                  We generate publish-ready imagery across the styles that move audiences — from
+                  fashion editorials to product ads. Every frame above started as a brief.
                 </p>
               </div>
 
-              <div class="studio-grid">
-                <article class="studio-card">
-                  <span class="studio-card-tag">Coming soon</span>
-                  <h3 class="studio-card-title">AI image generation</h3>
-                  <p class="studio-card-body">
-                    On-brand images and creative, generated on demand and publish-ready — no stock
-                    libraries, no waiting on a designer for every asset.
-                  </p>
-                </article>
-                <article class="studio-card">
-                  <span class="studio-card-tag">Coming soon</span>
-                  <h3 class="studio-card-title">AI video systems</h3>
-                  <p class="studio-card-body">
-                    Automated short-form video for social, ads, and product — built as repeatable
-                    pipelines, so a week of content ships in an afternoon.
-                  </p>
-                </article>
-                <article class="studio-card">
-                  <span class="studio-card-tag">Coming soon</span>
-                  <h3 class="studio-card-title">Content pipelines</h3>
-                  <p class="studio-card-body">
-                    End-to-end systems that turn a brief into finished assets and route them where
-                    they belong — output that scales without new headcount.
-                  </p>
-                </article>
-              </div>
-
               <div class="studio-cta-row">
-                <p class="studio-cta-text">Want first access when the Studio opens?</p>
-                <a href="#" class="pill-btn pill-btn--white" data-route="contact">Get early access ›</a>
+                <p class="studio-cta-text">Have a brand that needs visuals like these?</p>
+                <a href="#" class="pill-btn pill-btn--white" data-route="contact">Start a project ›</a>
               </div>
 
             </div>
@@ -1085,27 +1267,32 @@
                           <span class="field-label">Project type</span>
                           <select name="project_type" id="project-type">
                             <option value="">Select a project type…</option>
-                            <option value="AI Automation System">AI Automation System</option>
-                            <option value="Lead Capture &amp; Intake Agent">Lead Capture &amp; Intake Agent</option>
-                            <option value="Retrieval &amp; RAG Evaluation">Retrieval &amp; RAG Evaluation</option>
-                            <option value="Business Intelligence Agent">Business Intelligence Agent</option>
-                            <option value="Computer Vision &amp; Inspection">Computer Vision &amp; Inspection</option>
-                            <option value="AI Strategy Consulting">AI Strategy Consulting</option>
-                            <option value="Managed AI Operations">Managed AI Operations</option>
-                            <option value="Custom AI Solution">Custom AI Solution</option>
+                            <optgroup label="AI solutions">
+                              <option value="AI Automation System">AI Automation System</option>
+                              <option value="Lead Capture &amp; Intake Agent">Lead Capture &amp; Intake Agent</option>
+                              <option value="AI Strategy &amp; Consulting">AI Strategy &amp; Consulting</option>
+                            </optgroup>
+                            <optgroup label="Studio">
+                              <option value="AI Image &amp; Content Creation">AI Image &amp; Content Creation</option>
+                              <option value="AI Influencer / Digital Persona">AI Influencer / Digital Persona</option>
+                              <option value="Product &amp; Ad Creative">Product &amp; Ad Creative</option>
+                            </optgroup>
                           </select>
                         </label>
                         <label class="form-field">
                           <span class="field-label">Quick project starter</span>
                           <select name="project_starter" id="project-starter">
                             <option value="">Pick a starting point…</option>
-                            <option value="afterhours">I need a chatbot to capture after-hours leads</option>
-                            <option value="hallucinations">I want to test my AI for hallucinations before launch</option>
-                            <option value="weekly-reports">I need weekly business reports without a dashboard</option>
-                            <option value="intake">I want to automate my customer intake process</option>
-                            <option value="inspection">I need to inspect footage or images automatically</option>
-                            <option value="assessment">I want an honest AI opportunity assessment</option>
-                            <option value="managed">I have an AI system that needs ongoing management</option>
+                            <optgroup label="AI solutions">
+                              <option value="afterhours">Capture after-hours leads automatically</option>
+                              <option value="automate">Automate a manual workflow</option>
+                              <option value="assessment">Get an honest AI opportunity assessment</option>
+                            </optgroup>
+                            <optgroup label="Studio">
+                              <option value="studio-images">Generate on-brand images at scale</option>
+                              <option value="studio-influencer">Launch an AI influencer / persona</option>
+                              <option value="studio-creative">Create product or ad creative</option>
+                            </optgroup>
                           </select>
                         </label>
                       </div>
@@ -1207,6 +1394,25 @@
                 AI automation and consulting for teams that want intelligence to quietly do the work.
               </p>
               <p class="footer-location">San Diego, California</p>
+
+              <!-- Social -->
+              <ul class="footer-social" role="list" aria-label="DigitalStone AI on social media">
+                <li>
+                  <a href="https://www.facebook.com/profile.php?id=61585240111879" target="_blank" rel="noreferrer" class="footer-social-link" aria-label="DigitalStone AI on Facebook" data-social="facebook">
+                    <svg aria-hidden="true" focusable="false"><use href="#icon-facebook"></use></svg>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.instagram.com/digitalstone.ai/" target="_blank" rel="noreferrer" class="footer-social-link" aria-label="DigitalStone AI on Instagram" data-social="instagram">
+                    <svg aria-hidden="true" focusable="false"><use href="#icon-instagram"></use></svg>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://x.com/DigitalStoneAI" target="_blank" rel="noreferrer" class="footer-social-link" aria-label="DigitalStone AI on X" data-social="x">
+                    <svg aria-hidden="true" focusable="false"><use href="#icon-x"></use></svg>
+                  </a>
+                </li>
+              </ul>
             </div>
 
             <!-- Navigation columns -->
@@ -1270,9 +1476,9 @@
   <!-- JS — defer after GSAP is loaded -->
   <!-- ?v=N is a cache-buster: bump it whenever a JS/CSS file changes so
        browsers fetch the new version instead of a stale cached copy. -->
-  <script defer src="./assets/js/gsap-config.js?v=6"></script>
-  <script defer src="./assets/js/animations.js?v=6"></script>
-  <script defer src="./assets/js/main.js?v=6"></script>
+  <script defer src="./assets/js/gsap-config.js?v=11"></script>
+  <script defer src="./assets/js/animations.js?v=11"></script>
+  <script defer src="./assets/js/main.js?v=11"></script>
 
 </body>
 </html>
