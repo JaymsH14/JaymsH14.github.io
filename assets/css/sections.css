@@ -1028,6 +1028,73 @@
 }
 
 /* --------------------------------------------------------------------------
+   Legal pages (Privacy, Terms)
+   -------------------------------------------------------------------------- */
+
+.legal-section {
+  background: var(--ds-light-gray);
+  color: var(--ds-text-primary-light);
+  padding: 72px var(--section-pad-x) 120px;
+}
+
+.legal-content {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.legal-updated {
+  font-size: 13px;
+  color: rgba(0, 0, 0, 0.5);
+  letter-spacing: -0.18px;
+  margin: 0 0 28px;
+}
+
+.legal-h2 {
+  font-family: var(--ds-font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+  color: var(--ds-near-black);
+  margin: 36px 0 12px;
+}
+
+.legal-p {
+  font-size: var(--ds-text-body);
+  line-height: 1.65;
+  letter-spacing: -0.2px;
+  color: rgba(0, 0, 0, 0.72);
+  margin: 0 0 16px;
+}
+
+.legal-list {
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.legal-list li {
+  position: relative;
+  padding-left: 20px;
+  font-size: var(--ds-text-body);
+  line-height: 1.6;
+  letter-spacing: -0.2px;
+  color: rgba(0, 0, 0, 0.72);
+  margin-bottom: 10px;
+}
+
+.legal-list li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--ds-blue);
+}
+
+.legal-link {
+  color: var(--ds-link-blue);
+  text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
    Responsive — Hero
    -------------------------------------------------------------------------- */
 
