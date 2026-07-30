@@ -8,7 +8,7 @@
    Router
    -------------------------------------------------------------------------- */
 
-const PAGES = ["home", "services", "work", "studio", "contact"];
+const PAGES = ["home", "services", "work", "studio", "contact", "privacy", "terms"];
 
 function showPage(route) {
   if (!PAGES.includes(route)) route = "home";
@@ -29,6 +29,8 @@ function showPage(route) {
     work:     "Case Studies — DigitalStone AI",
     studio:   "Studio — DigitalStone AI",
     contact:  "Contact — DigitalStone AI",
+    privacy:  "Privacy Policy — DigitalStone AI",
+    terms:    "Terms of Service — DigitalStone AI",
   };
   document.title = titles[route] || "DigitalStone AI";
 
@@ -39,6 +41,8 @@ function showPage(route) {
     work:     "Case studies across legal, wellness, hospitality, and infrastructure. Live AI systems measured in production — not demos, not decks.",
     studio:    "DigitalStone AI Studio — on-brand AI imagery across fashion, product ads, real estate, hospitality, and more. Publish-ready visuals generated from a brief.",
     contact:  "Start a project with DigitalStone AI. Free 45-minute diagnostic. We'll tell you whether AI is the right tool before you spend a dollar.",
+    privacy:  "How DigitalStone AI collects, uses, and protects the information you share with us.",
+    terms:    "The terms that govern use of the DigitalStone AI website and services.",
   };
   const descEl = document.querySelector('meta[name="description"]');
   if (descEl) descEl.setAttribute("content", descriptions[route] || descriptions.home);
