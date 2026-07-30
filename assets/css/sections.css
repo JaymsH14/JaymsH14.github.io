@@ -942,7 +942,7 @@
 .studio-shot-tag {
   position: absolute;
   top: 14px;
-  left: 14px;
+  right: 14px;
   z-index: 2;
   font-size: 11px;
   letter-spacing: 0.08em;
