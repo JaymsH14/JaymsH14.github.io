@@ -286,16 +286,19 @@ function initContactScrollAnimations() {
 function initFooterAnimation() {
   if (prefersReduced) return;
 
+  /* Transform-only reveal (no opacity/visibility) so the footer is never
+     left blank if the trigger is slow to fire or is refreshed across an
+     SPA page change — the footer is global and must show on every page. */
   gsap.from(".footer-brand", {
-    autoAlpha: 0, y: 28, duration: 0.65, ease: "power2.out",
+    y: 28, duration: 0.65, ease: "power2.out",
     scrollTrigger: { trigger: ".ds-footer", start: "top 88%", once: true },
   });
   gsap.from(".footer-col", {
-    autoAlpha: 0, y: 22, duration: 0.55, ease: "power2.out", stagger: 0.1,
+    y: 22, duration: 0.55, ease: "power2.out", stagger: 0.1,
     scrollTrigger: { trigger: ".ds-footer", start: "top 85%", once: true }, delay: 0.15,
   });
   gsap.from(".footer-bottom", {
-    autoAlpha: 0, y: 14, duration: 0.45, ease: "power2.out",
+    y: 14, duration: 0.45, ease: "power2.out",
     scrollTrigger: { trigger: ".footer-bottom", start: "top 95%", once: true },
   });
 }
