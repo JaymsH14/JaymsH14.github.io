@@ -41,7 +41,7 @@ function showPage(route) {
     services: "Six practice areas from AI automation systems to managed operations. We design, build, and run AI — not just advise. Free 45-minute diagnostic.",
     work:     "Case studies across legal, wellness, hospitality, and infrastructure. Live AI systems measured in production — not demos, not decks.",
     hospitality: "Three hospitality AI systems — event inquiry capture, inventory intelligence, and guest recovery — shown on a simulated venue dataset. Clearly labeled demonstration outcomes, not client claims.",
-    studio:    "DigitalStone AI Studio — on-brand AI imagery across fashion, product ads, real estate, hospitality, and more. Publish-ready visuals generated from a brief.",
+    studio:    "DigitalStone AI Studio — on-brand hospitality media: menus, flyers, ads, and social content generated from a brief. A creative add-on for the venues we build systems for.",
     contact:  "Start a project with DigitalStone AI. Free 45-minute diagnostic. We'll tell you whether AI is the right tool before you spend a dollar.",
     privacy:  "How DigitalStone AI collects, uses, and protects the information you share with us.",
     terms:    "The terms that govern use of the DigitalStone AI website and services.",
