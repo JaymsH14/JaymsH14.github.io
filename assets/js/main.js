@@ -352,12 +352,14 @@ const PROJECT_TYPE_TEMPLATES = {
     "I want tighter control over inventory, purchasing, and prep for my venue. Today counts and usage live across POS exports, spreadsheets, and manager knowledge. I'd like deterministic variance and reorder calculations with a plain-English brief and manager approval before any purchase.",
   "Reservation & Guest Recovery":
     "During peak service we miss calls and messages and lose bookings. I'd like a system that responds immediately across phone/SMS/web, answers approved questions, checks real availability, and books or escalates — without ever inventing a reservation time.",
-  "AI Image & Content Creation":
-    "I need a steady stream of on-brand images and creative for [social / ads / web]. Today I rely on [stock / a designer / nothing], and I'd like a system that generates publish-ready visuals on demand, matched to my brand.",
-  "AI Influencer / Digital Persona":
-    "I want to build a consistent AI influencer or digital persona for my brand. I'd like it to model products, post regularly, and stay recognizable across every image — without a photoshoot or a real spokesperson.",
-  "Product & Ad Creative":
-    "I need scroll-stopping product and ad creative generated to spec. I'd like hero shots and campaign variations that stay on brand, so I can test more creative and ship ads faster.",
+  "Menus, Flyers & Signage":
+    "I'd like on-brand menus, flyers, and signage for my venue — printed menus, event flyers, table tents, and chalkboard-style boards — generated from a simple brief and matched to my brand.",
+  "Food & Drink Photography":
+    "I need mouth-watering food and drink visuals for my menus, specials, and social feeds — publish-ready imagery of my dishes and cocktails without booking a photoshoot.",
+  "Ads & Promo Creative":
+    "I want scroll-stopping ads and promo creative for my venue — happy hours, events, and launches — on brand and ready to run across social and print.",
+  "Social & Influencer Content":
+    "I'd like a steady stream of social content — and optionally a consistent digital face or persona — to keep my venue in front of guests between visits.",
 };
 
 /* Pre-fill templates keyed by quick-starter option value */
@@ -374,12 +376,14 @@ const STARTER_TEMPLATES = {
     "I want to control inventory, purchasing, prep, and variance for my venue with deterministic calculations and a clear manager brief — flagging stockout risks and anomalies, and requiring approval before any order goes out.",
   "hosp-recovery":
     "I'm losing bookings when staff can't answer during service. I'd like a guest recovery system that responds within seconds across phone/SMS/web, checks real availability, and books or escalates — never inventing a reservation time.",
-  "studio-images":
-    "I need a lot of on-brand images and I'm tired of stock photos and slow turnarounds. I want a system that generates publish-ready visuals on demand, matched to my brand's look and feel.",
-  "studio-influencer":
-    "I want to launch an AI influencer or digital persona that stays consistent across every post — modeling products and promoting my brand without a photoshoot or a real spokesperson.",
-  "studio-creative":
-    "I need product and ad creative that stops the scroll. I'd like hero shots and ad variations generated to spec and on brand, so I can test more creative and ship campaigns faster.",
+  "studio-collateral":
+    "I want on-brand collateral for my venue — menus, flyers, table tents, and signage — generated from a simple brief instead of hiring a designer.",
+  "studio-food":
+    "I need publish-ready food and drink photography for my menus, specials, and social feeds, without booking a studio day.",
+  "studio-promo":
+    "I want ads and promo creative for my events, happy hours, and launches — on brand and ready to run across social and print.",
+  "studio-social":
+    "I'd like consistent social content — and maybe a digital persona — to keep my venue visible between visits.",
 };
 
 function initContactForm() {
