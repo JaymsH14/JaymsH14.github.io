@@ -8,7 +8,7 @@
    Router
    -------------------------------------------------------------------------- */
 
-const PAGES = ["home", "services", "work", "studio", "contact", "privacy", "terms"];
+const PAGES = ["home", "services", "work", "hospitality", "studio", "contact", "privacy", "terms"];
 
 function showPage(route) {
   if (!PAGES.includes(route)) route = "home";
@@ -27,6 +27,7 @@ function showPage(route) {
     home:     "DigitalStone AI — Intelligence that runs",
     services: "Services & Skills — DigitalStone AI",
     work:     "Case Studies — DigitalStone AI",
+    hospitality: "Hospitality Demos — DigitalStone AI",
     studio:   "Studio — DigitalStone AI",
     contact:  "Contact — DigitalStone AI",
     privacy:  "Privacy Policy — DigitalStone AI",
@@ -36,9 +37,10 @@ function showPage(route) {
 
   /* Update meta description */
   const descriptions = {
-    home:     "DigitalStone AI — AI automation and consulting. We design, build, and run AI systems that drive measurable outcomes for operators, founders, and agencies.",
+    home:     "DigitalStone AI — AI automation and consulting for hospitality. We design, build, and run AI systems that capture event revenue, control inventory and prep, and recover guest demand for restaurants, bars, and event venues.",
     services: "Six practice areas from AI automation systems to managed operations. We design, build, and run AI — not just advise. Free 45-minute diagnostic.",
     work:     "Case studies across legal, wellness, hospitality, and infrastructure. Live AI systems measured in production — not demos, not decks.",
+    hospitality: "Three hospitality AI systems — event inquiry capture, inventory intelligence, and guest recovery — shown on a simulated venue dataset. Clearly labeled demonstration outcomes, not client claims.",
     studio:    "DigitalStone AI Studio — on-brand AI imagery across fashion, product ads, real estate, hospitality, and more. Publish-ready visuals generated from a brief.",
     contact:  "Start a project with DigitalStone AI. Free 45-minute diagnostic. We'll tell you whether AI is the right tool before you spend a dollar.",
     privacy:  "How DigitalStone AI collects, uses, and protects the information you share with us.",
@@ -246,73 +248,50 @@ function _toggleFaqItem(item) {
 }
 
 /* --------------------------------------------------------------------------
-   Case Filters — show/hide tiles by vertical
+   Case Studies interactions — filters, tiles, tabs, deep-dive panels
+   Scoped per page-view so multiple case modules (Case Studies + Hospitality
+   demos) run independently and never cross-activate each other's panels.
    -------------------------------------------------------------------------- */
 
-function initCaseFilters() {
-  const filterBtns = document.querySelectorAll(".filter-btn");
-  if (!filterBtns.length) return;
+function initCaseModules() {
+  document.querySelectorAll(".page-view").forEach((root) => {
+    if (root.querySelector(".case-panel")) initCaseModule(root);
+  });
+}
 
+function initCaseModule(root) {
+  const filterBtns = root.querySelectorAll(".filter-btn");
+  const tiles      = root.querySelectorAll(".case-tile");
+  const tabs       = root.querySelectorAll(".case-tab");
+
+  /* Filters — show/hide tiles by vertical */
   filterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       filterBtns.forEach((b) => b.classList.remove("is-active"));
       btn.classList.add("is-active");
-      _filterCaseTiles(btn.dataset.filter);
+      tiles.forEach((tile) => {
+        const show = btn.dataset.filter === "All" || tile.dataset.vertical === btn.dataset.filter;
+        tile.toggleAttribute("hidden", !show);
+      });
     });
   });
-}
 
-function _filterCaseTiles(vertical) {
-  document.querySelectorAll(".case-tile").forEach((tile) => {
-    const show = vertical === "All" || tile.dataset.vertical === vertical;
-    if (show) {
-      tile.removeAttribute("hidden");
-    } else {
-      tile.setAttribute("hidden", "");
-    }
-  });
-}
-
-/* --------------------------------------------------------------------------
-   Case Tiles — click to switch deep-dive panel + scroll to it
-   -------------------------------------------------------------------------- */
-
-function initCaseTiles() {
-  const tiles = document.querySelectorAll(".case-tile");
-  if (!tiles.length) return;
-
+  /* Tiles — click/keyboard switches the deep-dive panel and scrolls to it */
   tiles.forEach((tile) => {
     const activate = () => {
-      const caseId = tile.dataset.case;
-      /* Mark tile active */
-      tiles.forEach((t) => t.classList.remove("is-active-tile"));
-      tile.classList.add("is-active-tile");
-      /* Switch deep-dive panel */
-      _switchCasePanel(caseId);
-      /* Scroll to deep-dive section */
-      const deepDive = document.getElementById("deep-dive");
-      if (deepDive) {
-        deepDive.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
+      _switchCasePanel(root, tile.dataset.case);
+      const deepDive = root.querySelector(".deep-dive-section");
+      if (deepDive) deepDive.scrollIntoView({ behavior: "smooth", block: "start" });
     };
     tile.addEventListener("click", activate);
     tile.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activate(); }
     });
   });
-}
 
-/* --------------------------------------------------------------------------
-   Case Deep-Dive Tab Switcher
-   -------------------------------------------------------------------------- */
-
-function initCaseTabs() {
-  const tabs = document.querySelectorAll(".case-tab");
-  if (!tabs.length) return;
-
+  /* Tabs — click switches panel; arrow keys move focus between tabs */
   tabs.forEach((tab) => {
-    tab.addEventListener("click", () => _switchCasePanel(tab.dataset.case));
-    /* Arrow key navigation between tabs */
+    tab.addEventListener("click", () => _switchCasePanel(root, tab.dataset.case));
     tab.addEventListener("keydown", (e) => {
       const allTabs = Array.from(tabs);
       const idx     = allTabs.indexOf(tab);
@@ -327,11 +306,10 @@ function initCaseTabs() {
   });
 }
 
-function _switchCasePanel(caseId) {
-  const tabs    = document.querySelectorAll(".case-tab");
-  const panels  = document.querySelectorAll(".case-panel");
-  const outPanel = document.querySelector(".case-panel.is-active");
-  const inPanel  = document.querySelector(`.case-panel[data-case="${caseId}"]`);
+function _switchCasePanel(root, caseId) {
+  const tabs     = root.querySelectorAll(".case-tab");
+  const outPanel = root.querySelector(".case-panel.is-active");
+  const inPanel  = root.querySelector(`.case-panel[data-case="${caseId}"]`);
 
   if (!inPanel || outPanel === inPanel) return;
 
@@ -343,7 +321,7 @@ function _switchCasePanel(caseId) {
   });
 
   /* Sync tile active state */
-  document.querySelectorAll(".case-tile").forEach((tile) => {
+  root.querySelectorAll(".case-tile").forEach((tile) => {
     tile.classList.toggle("is-active-tile", tile.dataset.case === caseId);
   });
 
@@ -368,6 +346,12 @@ const PROJECT_TYPE_TEMPLATES = {
     "I need an AI-powered lead capture and intake agent for my business. I'm currently losing [estimated %] of inquiries — especially after-hours. I'd like a system that qualifies leads, books appointments, and follows up automatically.",
   "AI Strategy & Consulting":
     "I'd like a free diagnostic session to explore where AI can add real value in my business. I want an honest assessment — including whether AI is the right tool — before committing any budget.",
+  "Event & Group Inquiry Agent":
+    "I run a restaurant / bar / event venue and I'm losing event and group inquiries — they come in across phone, email, Instagram, and web, and follow-up is inconsistent. I'd like a system that captures every inquiry, qualifies it against my rules, recommends a package, and keeps a clean lead record.",
+  "Inventory & Prep Intelligence":
+    "I want tighter control over inventory, purchasing, and prep for my venue. Today counts and usage live across POS exports, spreadsheets, and manager knowledge. I'd like deterministic variance and reorder calculations with a plain-English brief and manager approval before any purchase.",
+  "Reservation & Guest Recovery":
+    "During peak service we miss calls and messages and lose bookings. I'd like a system that responds immediately across phone/SMS/web, answers approved questions, checks real availability, and books or escalates — without ever inventing a reservation time.",
   "AI Image & Content Creation":
     "I need a steady stream of on-brand images and creative for [social / ads / web]. Today I rely on [stock / a designer / nothing], and I'd like a system that generates publish-ready visuals on demand, matched to my brand.",
   "AI Influencer / Digital Persona":
@@ -384,6 +368,12 @@ const STARTER_TEMPLATES = {
     "I have a manual, repetitive workflow I'd like to automate end to end. It currently involves [manual steps] across [tools], and I want an AI system to handle the bulk of it and hand off cleanly to my team.",
   "assessment":
     "I'm not sure where AI fits in my business or whether it's the right tool. I'd like a free, no-pressure diagnostic to identify real opportunities and get a realistic picture of what's possible and what it would cost.",
+  "hosp-events":
+    "I run a hospitality venue and want to capture more event and group revenue. Inquiries arrive across phone, email, Instagram, and web, and too many slip through. I'd like a system that responds instantly, qualifies against my rules, recommends a package, and tracks every lead.",
+  "hosp-inventory":
+    "I want to control inventory, purchasing, prep, and variance for my venue with deterministic calculations and a clear manager brief — flagging stockout risks and anomalies, and requiring approval before any order goes out.",
+  "hosp-recovery":
+    "I'm losing bookings when staff can't answer during service. I'd like a guest recovery system that responds within seconds across phone/SMS/web, checks real availability, and books or escalates — never inventing a reservation time.",
   "studio-images":
     "I need a lot of on-brand images and I'm tired of stock photos and slow turnarounds. I want a system that generates publish-ready visuals on demand, matched to my brand's look and feel.",
   "studio-influencer":
@@ -538,8 +528,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   showPage(hashToRoute());
   initFaq();
-  initCaseFilters();
-  initCaseTiles();
-  initCaseTabs();
+  initCaseModules();
   initContactForm();
 });

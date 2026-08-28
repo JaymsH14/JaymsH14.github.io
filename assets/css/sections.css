@@ -1140,3 +1140,72 @@
   .skills-grid     { grid-template-columns: repeat(2, 1fr); }
   .contact-layout  { grid-template-columns: 1fr; }
 }
+
+/* --------------------------------------------------------------------------
+   Hospitality demos — page-specific additions.
+   Reuses the entire Case Studies component system; only the synthetic-data
+   disclaimer, the shared scenario band, and a 3-up tile grid are new.
+   -------------------------------------------------------------------------- */
+
+.demo-banner {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  max-width: 720px;
+  margin: 28px auto 0;
+  padding: 14px 18px;
+  text-align: left;
+  border: 1px solid rgba(41, 151, 255, 0.38);
+  background: rgba(41, 151, 255, 0.10);
+  border-radius: 14px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: var(--ds-text-small);
+  line-height: 1.5;
+}
+
+.demo-banner strong { color: var(--ds-bright-blue); font-weight: 600; }
+
+.demo-banner-icon { flex: none; margin-top: 2px; }
+
+.hosp-scenario {
+  background: var(--ds-black);
+  color: var(--ds-text-primary-dark);
+  padding: 8px var(--section-pad-x) 40px;
+}
+
+.hosp-scenario-inner { max-width: var(--container-max); margin: 0 auto; }
+
+.hosp-scenario-lead {
+  font-size: var(--ds-text-body);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.72);
+  max-width: 760px;
+  margin: 8px 0 20px;
+}
+
+/* Inline "simulated outcome" reminder inside each deep-dive panel —
+   replaces the client testimonial used on the real Case Studies page. */
+.demo-note {
+  display: block;
+  margin-top: 24px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--ds-blue);
+  background: rgba(0, 113, 227, 0.06);
+  border-radius: 0 10px 10px 0;
+  font-size: var(--ds-text-small);
+  line-height: 1.5;
+  color: var(--ds-text-secondary-light);
+}
+
+@media (min-width: 1000px) {
+  [data-page="hospitality"] .cases-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Home deployments — "simulated / real work" pointer under the section heading */
+.deployments-note {
+  margin: 14px auto 0;
+  max-width: 620px;
+  font-size: var(--ds-text-small);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.60);
+}
