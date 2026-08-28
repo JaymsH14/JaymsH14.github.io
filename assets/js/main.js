@@ -38,7 +38,7 @@ function showPage(route) {
   /* Update meta description */
   const descriptions = {
     home:     "DigitalStone AI — AI automation and consulting for hospitality. We design, build, and run AI systems that capture event revenue, control inventory and prep, and recover guest demand for restaurants, bars, and event venues.",
-    services: "Six practice areas from AI automation systems to managed operations. We design, build, and run AI — not just advise. Free 45-minute diagnostic.",
+    services: "Six hospitality practice areas — event revenue, inventory intelligence, guest recovery, marketing studio, AI strategy, and managed operations. We design, build, and run AI. Free 45-minute diagnostic.",
     work:     "Case studies across legal, wellness, hospitality, and infrastructure. Live AI systems measured in production — not demos, not decks.",
     hospitality: "Three hospitality AI systems — event inquiry capture, inventory intelligence, and guest recovery — shown on a simulated venue dataset. Clearly labeled demonstration outcomes, not client claims.",
     studio:    "DigitalStone AI Studio — on-brand hospitality media: menus, flyers, ads, and social content generated from a brief. A creative add-on for the venues we build systems for.",
