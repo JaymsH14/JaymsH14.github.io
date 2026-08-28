@@ -1209,3 +1209,14 @@
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.60);
 }
+
+/* Synthetic-data disclaimer relocated to the foot of the demos page,
+   sitting just above the footer instead of in the hero. */
+[data-page="hospitality"] .cases-cta { padding-bottom: 48px; }
+
+.hosp-disclaimer {
+  background: var(--ds-black);
+  padding: 0 var(--section-pad-x) 80px;
+}
+
+.hosp-disclaimer .demo-banner { margin: 0 auto; }
