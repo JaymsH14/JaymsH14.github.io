@@ -1,6 +1,9 @@
 # Local tooling / editor config — not part of the published site
 .claude/
 
+# Internal handoff / build spec — keep local, never publish
+DIGITALSTONE_HOSPITALITY_CASE_STUDIES.md
+
 # OS / editor cruft
 .DS_Store
 Thumbs.db
