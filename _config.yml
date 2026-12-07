@@ -28,4 +28,6 @@ exclude:
   - README.md
   - scratchpad/
   - .claude/
+  - tools/
+  - _preview/
   - "*.py"
