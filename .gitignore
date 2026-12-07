@@ -5,3 +5,6 @@ _site/
 # OS / editor cruft
 .DS_Store
 Thumbs.db
+
+# Local tooling / editor config (not part of the published site)
+.claude/

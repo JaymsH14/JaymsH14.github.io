@@ -77,12 +77,11 @@ shared nav, footer, per-page `<title>`, meta description, canonical, and Open Gr
 - Global styles: `assets/css/style.css`. Components: `components.css`. Sections: `sections.css`.
 - Interactions (nav, FAQ, case tabs, contact form): `assets/js/main.js`.
 - Animations: `assets/js/animations.js`. GSAP setup: `assets/js/gsap-config.js`.
-- **Cache-busting:** every CSS/JS link uses `?v=N` (currently `v=22`) in
+- **Cache-busting:** every CSS/JS link uses `?v=N` (currently `v=23`) in
   `_layouts/default.html` and `_includes/scripts.html`. Bump `N` whenever you change a
   CSS or JS file so browsers fetch the new version instead of a stale cached copy.
-- To add a founder photo, swap the `.founder-avatar` block in `index.html` for the
-  commented `<img class="founder-photo">` and drop the file at
-  `assets/images/team/jayms-henson.jpg`.
+- The founder bio ("Who you're working with") lives on the Contact page
+  (`contact.html`), text-only by design — no headshot.
 
 ## Local Preview
 
