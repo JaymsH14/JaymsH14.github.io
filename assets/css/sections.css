@@ -1343,6 +1343,114 @@
 }
 .booking-btn:hover { background: var(--ds-btn-active); text-decoration: none; }
 
+/* --------------------------------------------------------------------------
+   Contact — "You can also find me" social buttons
+   -------------------------------------------------------------------------- */
+
+.find-me-card {
+  background: var(--ds-white);
+  border-radius: var(--ds-radius-2xl);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  padding: 22px 24px;
+}
+
+.find-me-label {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(0, 0, 0, 0.48);
+  margin: 0 0 10px;
+}
+
+.find-me-intro {
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(0, 0, 0, 0.56);
+  letter-spacing: -0.18px;
+  margin: 0 0 16px;
+}
+
+.find-me-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.find-me-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 14px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: var(--ds-radius-xl);
+  color: inherit;
+  transition: border-color var(--transition-fast), background var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.find-me-row:hover {
+  border-color: var(--ds-blue);
+  background: #f5f9ff;
+  transform: translateX(3px);
+  text-decoration: none;
+}
+
+.find-me-icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--ds-radius-circle);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #eaf3ff;
+  color: var(--ds-blue);
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.find-me-row:hover .find-me-icon {
+  background: var(--ds-blue);
+  color: #fff;
+}
+
+.find-me-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.find-me-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.find-me-name {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.2px;
+  color: var(--ds-near-black);
+}
+
+.find-me-sub {
+  font-size: 12.5px;
+  color: rgba(0, 0, 0, 0.5);
+  letter-spacing: -0.1px;
+}
+
+.find-me-arrow {
+  margin-left: auto;
+  color: rgba(0, 0, 0, 0.3);
+  font-size: 18px;
+  transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.find-me-row:hover .find-me-arrow {
+  color: var(--ds-blue);
+  transform: translateX(2px);
+}
+
 @media (max-width: 768px) {
   .founder-grid {
     grid-template-columns: 1fr;
