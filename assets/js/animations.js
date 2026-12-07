@@ -259,7 +259,7 @@ function initContactScrollAnimations() {
     autoAlpha: 0, y: 28, scale: 0.98, duration: 0.7, ease: "power2.out",
     scrollTrigger: { trigger: "#contact-content", start: "top 82%", once: true },
   });
-  stFadeUp(page.querySelectorAll(".booking-card, .info-card"), "#contact-content", { stagger: 0.1, y: 22, delay: 0.1 });
+  stFadeUp(page.querySelectorAll(".booking-card, .find-me-card"), "#contact-content", { stagger: 0.1, y: 22, delay: 0.1 });
   gsap.from(page.querySelector(".tips-card"), {
     autoAlpha: 0, y: 22, duration: 0.6,
     scrollTrigger: { trigger: "#contact-content", start: "top 78%", once: true }, delay: 0.4,
