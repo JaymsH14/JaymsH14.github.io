@@ -48,7 +48,7 @@
 }
 .ds-nav-brand:hover { text-decoration: none; }
 
-.stone-mark { flex-shrink: 0; }
+.stone-mark { flex-shrink: 0; display: block; }
 
 .brand-word {
   font-size: 15px;

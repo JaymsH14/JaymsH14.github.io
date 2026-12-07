@@ -157,13 +157,6 @@ function initHomeScrollAnimations() {
     });
   });
 
-  /* Founder */
-  gsap.from(page.querySelector(".founder-aside"), {
-    autoAlpha: 0, y: 24, duration: 0.6,
-    scrollTrigger: { trigger: "#founder", start: "top 80%", once: true },
-  });
-  stFadeUp(page.querySelectorAll(".founder-body > *"), "#founder", { stagger: 0.08, y: 22, delay: 0.1 });
-
   gsap.from(page.querySelector(".partner-panel"), {
     autoAlpha: 0, scale: 0.97, y: 24, duration: 0.75, ease: "power2.out",
     scrollTrigger: { trigger: "#partner", start: "top 82%", once: true },
@@ -271,6 +264,13 @@ function initContactScrollAnimations() {
     autoAlpha: 0, y: 22, duration: 0.6,
     scrollTrigger: { trigger: "#contact-content", start: "top 78%", once: true }, delay: 0.4,
   });
+
+  /* Founder */
+  gsap.from(page.querySelector(".founder-aside"), {
+    autoAlpha: 0, y: 24, duration: 0.6,
+    scrollTrigger: { trigger: "#founder", start: "top 80%", once: true },
+  });
+  stFadeUp(page.querySelectorAll(".founder-body > *"), "#founder", { stagger: 0.08, y: 22, delay: 0.1 });
 }
 
 /* --------------------------------------------------------------------------

@@ -1245,27 +1245,6 @@
 
 .founder-aside { text-align: left; }
 
-.founder-avatar,
-.founder-photo {
-  width: 168px;
-  height: 168px;
-  border-radius: var(--ds-radius-circle);
-}
-
-.founder-avatar {
-  display: grid;
-  place-items: center;
-  font-family: var(--ds-font-display);
-  font-size: 3.25rem;
-  font-weight: 600;
-  letter-spacing: 1px;
-  color: #fff;
-  background: linear-gradient(145deg, var(--ds-brand-blue-1), var(--ds-brand-blue-3));
-  box-shadow: var(--ds-shadow-card);
-}
-
-.founder-photo { object-fit: cover; box-shadow: var(--ds-shadow-card); }
-
 .founder-name {
   font-family: var(--ds-font-display);
   font-size: var(--ds-text-card);
@@ -1312,8 +1291,6 @@
   margin: 0 0 18px;
   max-width: 62ch;
 }
-
-.founder-cta { margin-top: 28px; }
 
 /* --------------------------------------------------------------------------
    Contact — direct booking card (Calendly). Rendered only when
@@ -1373,7 +1350,6 @@
     text-align: center;
   }
   .founder-aside { text-align: center; }
-  .founder-avatar, .founder-photo { margin: 0 auto; }
   .founder-social { justify-content: center; }
   .founder-p { margin-left: auto; margin-right: auto; }
   .founder-h2 { font-size: 2.25rem; }

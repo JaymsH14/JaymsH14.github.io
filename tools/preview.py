@@ -141,7 +141,7 @@ def build():
         full = expand_includes(layout).replace("{{ content }}", body)
         full = process_ifs(full, ctx)
         full = VAR_RE.sub(lambda m: resolve(m.group(1), ctx), full)
-        full = full.replace("?v=22", f"?v={BUILD_ID}")  # preview-only cache bust
+        full = re.sub(r"\?v=\d+", f"?v={BUILD_ID}", full)  # preview-only cache bust
         dest = out_path(fm.get("permalink", "/"))
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(full, encoding="utf-8")
