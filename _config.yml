@@ -12,7 +12,7 @@ description: >-
 # Cloudflare Web Analytics — privacy-first, no cookies.
 # Paste the token from your Cloudflare Web Analytics dashboard to switch it on.
 # While this is empty, no analytics script is emitted.
-cloudflare_analytics_token: ""
+cloudflare_analytics_token: "fa136ea9d6174638b8dc4ffe4a477941"
 
 # Direct booking (Calendly). Leave empty to keep the contact form as the only
 # path. Paste your Calendly scheduling URL here to activate the "Book a call"
