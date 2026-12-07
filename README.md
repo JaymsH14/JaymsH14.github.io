@@ -86,9 +86,22 @@ shared nav, footer, per-page `<title>`, meta description, canonical, and Open Gr
 
 ## Local Preview
 
-GitHub Pages builds the Jekyll site on push, so no local build is required to ship.
+GitHub Pages builds the Jekyll site on push, so **no local build is required to ship** —
+and GitHub Pages is always the source of truth. Note that because this is a Jekyll site,
+you cannot preview by double-clicking a `.html` file: the source files must be built first.
 
-To preview locally with the real builder, install Ruby + Jekyll and run:
+Easiest local preview (no Ruby, no dependencies — just Python):
+
+```bash
+python tools/preview.py
+```
+
+This builds the site into `_preview/` and serves it at http://localhost:8000. Stop with
+Ctrl-C. `tools/preview.py` is a lightweight local stand-in that mirrors only the small
+set of Jekyll features this site uses; if anything ever looks different on GitHub Pages,
+trust GitHub Pages.
+
+Or, with Ruby + Jekyll installed, use the real builder:
 
 ```bash
 bundle exec jekyll serve
