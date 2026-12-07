@@ -1,6 +1,7 @@
 /* ==========================================================================
    animations.js — DigitalStone AI
    GSAP core + ScrollTrigger only. No Club plugins required.
+   Pages are real URLs: each page boots its own entrance + scroll animations.
    ========================================================================== */
 
 const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -67,25 +68,22 @@ function animateHeroEntrance() {
     .to(".hero-ctas .pill-btn", { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.09 }, 0.94)
     .to(".logo-item",           { autoAlpha: 1, duration: 0.35, stagger: { each: 0.038, from: "start" } }, 1.04);
 
-  /* Subtle ambient pulse on the hero glow */
   gsap.to(".hero-glow", {
     scale: 1.12, opacity: 0.75, duration: 4.5, yoyo: true, repeat: -1, ease: "sine.inOut",
   });
 }
 
 /* --------------------------------------------------------------------------
-   Page hero entrance — fade-in for Services, Cases, Links, Contact pages
+   Page hero entrance — fade-in for Services, Cases, Studio, Contact, etc.
    -------------------------------------------------------------------------- */
 
-function animatePageHero(route) {
+function animatePageHero() {
   if (prefersReduced) return;
-  const page = document.querySelector(`[data-page="${route}"]`);
-  if (!page) return;
-
-  const kicker = page.querySelector(".kicker");
-  const h1     = page.querySelector(".page-h1");
-  const sub    = page.querySelector(".page-sub");
+  const kicker = document.querySelector(".page-hero .kicker");
+  const h1     = document.querySelector(".page-hero .page-h1");
+  const sub    = document.querySelector(".page-hero .page-sub");
   const els    = [kicker, h1, sub].filter(Boolean);
+  if (!els.length) return;
 
   gsap.set(els, { autoAlpha: 0, y: 24 });
 
@@ -103,44 +101,39 @@ function initHomeScrollAnimations() {
   const page = document.querySelector('[data-page="home"]');
   if (!page) return;
 
-  /* About */
-  gsap.from(page.querySelector(".about-tag"), {
-    autoAlpha: 0, x: -20, duration: 0.5,
-    scrollTrigger: { trigger: "#about", start: "top 82%", once: true },
-  });
   gsap.from(page.querySelector(".about-h2"), {
     autoAlpha: 0, y: 30, duration: 0.65,
-    scrollTrigger: { trigger: "#about", start: "top 78%", once: true }, delay: 0.1,
+    scrollTrigger: { trigger: "#about", start: "top 78%", once: true },
   });
   gsap.from(page.querySelector(".about-cta"), {
     autoAlpha: 0, y: 18, duration: 0.5,
     scrollTrigger: { trigger: "#about", start: "top 75%", once: true }, delay: 0.25,
   });
 
-  /* Stats heading */
   gsap.from(page.querySelector(".stats-h2"), {
     autoAlpha: 0, y: 32, duration: 0.65,
     scrollTrigger: { trigger: "#stats", start: "top 80%", once: true },
   });
 
-  /* Stats count-up numbers */
+  /* Stats count-up — supports data-prefix, data-suffix, data-decimals */
   page.querySelectorAll(".stat-number").forEach((el) => {
-    const target = parseInt(el.dataset.target, 10);
-    const suffix = el.dataset.suffix || "";
-    const obj    = { val: 0 };
+    const target   = parseFloat(el.dataset.target);
+    const decimals = parseInt(el.dataset.decimals || "0", 10);
+    const prefix   = el.dataset.prefix || "";
+    const suffix   = el.dataset.suffix || "";
+    const fmt      = (v) => prefix + v.toFixed(decimals) + suffix;
+    const obj      = { val: 0 };
     gsap.to(obj, {
       val: target, duration: 1.8, ease: "power2.out", immediateRender: false,
       scrollTrigger: { trigger: el, start: "top 82%", once: true },
-      onStart()    { el.textContent = "0" + suffix; },
-      onUpdate()   { el.textContent = Math.round(obj.val) + suffix; },
-      onComplete() { el.textContent = target + suffix; },
+      onStart()    { el.textContent = fmt(0); },
+      onUpdate()   { el.textContent = fmt(obj.val); },
+      onComplete() { el.textContent = fmt(target); },
     });
   });
 
-  /* Stat items stagger */
   stFadeUp(page.querySelectorAll(".stat-item"), "#stats", { stagger: 0.1, y: 20, delay: 0.1 });
 
-  /* Approach */
   gsap.from(page.querySelector(".approach-h2"), {
     autoAlpha: 0, y: 28, duration: 0.65,
     scrollTrigger: { trigger: "#approach", start: "top 82%", once: true },
@@ -148,7 +141,6 @@ function initHomeScrollAnimations() {
   stFadeUp(page.querySelectorAll(".project-card"), "#approach", { stagger: 0.1, y: 40, scale: 0.97, duration: 0.65, delay: 0.1 });
   stFadeUp(page.querySelectorAll(".value-item"), page.querySelector(".value-row"), { stagger: 0.08, y: 18 });
 
-  /* Deployments */
   gsap.from(page.querySelector(".deployments-h2"), {
     autoAlpha: 0, y: 28, duration: 0.6,
     scrollTrigger: { trigger: "#deployments", start: "top 82%", once: true },
@@ -165,13 +157,18 @@ function initHomeScrollAnimations() {
     });
   });
 
-  /* Partner panel */
+  /* Founder */
+  gsap.from(page.querySelector(".founder-aside"), {
+    autoAlpha: 0, y: 24, duration: 0.6,
+    scrollTrigger: { trigger: "#founder", start: "top 80%", once: true },
+  });
+  stFadeUp(page.querySelectorAll(".founder-body > *"), "#founder", { stagger: 0.08, y: 22, delay: 0.1 });
+
   gsap.from(page.querySelector(".partner-panel"), {
     autoAlpha: 0, scale: 0.97, y: 24, duration: 0.75, ease: "power2.out",
     scrollTrigger: { trigger: "#partner", start: "top 82%", once: true },
   });
 
-  /* Closing */
   gsap.from(page.querySelector(".closing-h2"), {
     autoAlpha: 0, y: 28, duration: 0.65,
     scrollTrigger: { trigger: "#closing", start: "top 82%", once: true },
@@ -234,9 +231,6 @@ function initCasesScrollAnimations() {
     autoAlpha: 0, y: 18, stagger: 0.06, duration: 0.45,
     scrollTrigger: { trigger: "#deep-dive", start: "top 84%", once: true },
   });
-  /* The active deep-dive panel is shown/hidden by the tab switcher
-     (animateCasePanel); a separate scroll-reveal here fought that logic and
-     could leave the panel blank, so it is intentionally omitted. */
 
   gsap.from(page.querySelector(".cases-cta .cta-h2"), {
     autoAlpha: 0, y: 28, duration: 0.65,
@@ -252,8 +246,8 @@ function initStudioScrollAnimations() {
   const page = document.querySelector('[data-page="studio"]');
   if (!page) return;
 
-  /* Transform-only reveal (no opacity/visibility) so shots are never left
-     blank if the trigger is slow to fire; the page itself fades in already. */
+  /* Transform-only reveal so shots are never left blank if the trigger is
+     slow to fire; the page itself fades in already. */
   gsap.from(page.querySelectorAll(".studio-shot"), {
     y: 28, duration: 0.55, ease: "power2.out", stagger: 0.09,
     scrollTrigger: { trigger: page.querySelector(".studio-gallery"), start: "top 82%", once: true },
@@ -272,7 +266,7 @@ function initContactScrollAnimations() {
     autoAlpha: 0, y: 28, scale: 0.98, duration: 0.7, ease: "power2.out",
     scrollTrigger: { trigger: "#contact-content", start: "top 82%", once: true },
   });
-  stFadeUp(page.querySelectorAll(".info-card"), "#contact-content", { stagger: 0.1, y: 22, delay: 0.1 });
+  stFadeUp(page.querySelectorAll(".booking-card, .info-card"), "#contact-content", { stagger: 0.1, y: 22, delay: 0.1 });
   gsap.from(page.querySelector(".tips-card"), {
     autoAlpha: 0, y: 22, duration: 0.6,
     scrollTrigger: { trigger: "#contact-content", start: "top 78%", once: true }, delay: 0.4,
@@ -280,15 +274,14 @@ function initContactScrollAnimations() {
 }
 
 /* --------------------------------------------------------------------------
-   Footer — ScrollTrigger entrance (always in DOM, init once)
+   Footer — ScrollTrigger entrance
    -------------------------------------------------------------------------- */
 
 function initFooterAnimation() {
   if (prefersReduced) return;
 
-  /* Transform-only reveal (no opacity/visibility) so the footer is never
-     left blank if the trigger is slow to fire or is refreshed across an
-     SPA page change — the footer is global and must show on every page. */
+  /* Transform-only reveal (no opacity) so the global footer never gets
+     left blank if the trigger is slow to fire. */
   gsap.from(".footer-brand", {
     y: 28, duration: 0.65, ease: "power2.out",
     scrollTrigger: { trigger: ".ds-footer", start: "top 88%", once: true },
@@ -300,25 +293,6 @@ function initFooterAnimation() {
   gsap.from(".footer-bottom", {
     y: 14, duration: 0.45, ease: "power2.out",
     scrollTrigger: { trigger: ".footer-bottom", start: "top 95%", once: true },
-  });
-}
-
-/* --------------------------------------------------------------------------
-   Page transition — fade out active page, swap, fade in
-   -------------------------------------------------------------------------- */
-
-function pageTransition(outEl, inEl, callback) {
-  if (prefersReduced) { callback(); return; }
-  gsap.to(outEl, {
-    autoAlpha: 0, duration: 0.18, ease: "power1.in",
-    onComplete() {
-      /* Clear GSAP inline styles from outgoing page so it renders
-         correctly next time it becomes the incoming page. */
-      gsap.set(outEl, { clearProps: "opacity,visibility" });
-      callback();
-      gsap.set(inEl, { clearProps: "opacity,visibility" });
-      gsap.from(inEl, { autoAlpha: 0, duration: 0.24, ease: "power1.out" });
-    },
   });
 }
 
@@ -347,20 +321,13 @@ function animateFaqToggle(bodyEl, open) {
    -------------------------------------------------------------------------- */
 
 function animateCasePanel(outEl, inEl) {
-  /* Cancel any in-flight tweens (rapid tab clicks) and swap panels immediately,
-     so the switch never depends on an animation finishing. */
   gsap.killTweensOf([outEl, inEl]);
   outEl.classList.remove("is-active");
   inEl.classList.add("is-active");
-  /* Strip any inline styles a previous tween left behind so both panels are in
-     a known, visible state before we animate. */
   gsap.set([outEl, inEl], { clearProps: "all" });
 
   if (prefersReduced) return;
 
-  /* fromTo with an EXPLICIT visible end state. Unlike gsap.from(), this never
-     captures a stale hidden state as the target, so the panel always finishes
-     visible even if it was mid-transition or previously hidden. */
   gsap.fromTo(
     inEl,
     { autoAlpha: 0, y: 12 },
@@ -369,15 +336,10 @@ function animateCasePanel(outEl, inEl) {
 }
 
 /* --------------------------------------------------------------------------
-   Per-page scroll animation orchestrator — lazy init per page
+   Per-page scroll animation dispatch
    -------------------------------------------------------------------------- */
 
-const _initializedPages = new Set();
-
 function initPageScrollAnimations(route) {
-  if (prefersReduced || _initializedPages.has(route)) return;
-  _initializedPages.add(route);
-
   switch (route) {
     case "home":     initHomeScrollAnimations();     break;
     case "services": initServicesScrollAnimations(); break;
@@ -385,36 +347,33 @@ function initPageScrollAnimations(route) {
     case "studio":   initStudioScrollAnimations();   break;
     case "contact":  initContactScrollAnimations();  break;
   }
-
-  /* Double rAF: browser applies layout on tick 1, paints on tick 2 —
-     ScrollTrigger then measures correct element positions. */
-  requestAnimationFrame(() => requestAnimationFrame(() => ScrollTrigger.refresh()));
 }
 
 /* --------------------------------------------------------------------------
    Public API — consumed by main.js
    -------------------------------------------------------------------------- */
 
-window.animatePage = function (route) {
-  if (route === "home") {
-    animateHeroEntrance();
-  } else {
-    animatePageHero(route);
-  }
-  initPageScrollAnimations(route);
-};
-
-window.animateFaqToggle  = animateFaqToggle;
-window.animateCasePanel  = animateCasePanel;
-window.pageTransition    = pageTransition;
+window.animateFaqToggle = animateFaqToggle;
+window.animateCasePanel = animateCasePanel;
 
 /* --------------------------------------------------------------------------
-   Boot
+   Boot — each real page runs its own entrance + scroll animations
    -------------------------------------------------------------------------- */
 
 document.addEventListener("DOMContentLoaded", () => {
   animateNavEntrance();
   initFooterAnimation();
-  /* animateHeroEntrance() and scroll animations are triggered by
-     window.animatePage() which main.js calls after the page is visible. */
+
+  const page  = document.querySelector(".page-view");
+  const route = page ? page.dataset.page : "home";
+
+  if (route === "home") animateHeroEntrance();
+  else animatePageHero();
+
+  if (!prefersReduced) {
+    initPageScrollAnimations(route);
+    /* Double rAF: layout on tick 1, paint on tick 2 — then ScrollTrigger
+       measures correct element positions. */
+    requestAnimationFrame(() => requestAnimationFrame(() => ScrollTrigger.refresh()));
+  }
 });

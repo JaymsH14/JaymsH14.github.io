@@ -1,4 +1,31 @@
-# GitHub Pages build settings.
-# Keep the reserved future Studio area out of the published website for now.
+# GitHub Pages / Jekyll build settings.
+# GitHub Pages builds this site server-side; nothing is built on a local machine.
+
+title: DigitalStone AI
+tagline: Intelligence that runs
+url: https://www.digitalstoneai.com
+description: >-
+  AI automation and consulting for hospitality. We design, build, and run AI
+  systems that capture event revenue, control inventory and prep, and recover
+  guest demand for restaurants, bars, and event venues.
+
+# Cloudflare Web Analytics — privacy-first, no cookies.
+# Paste the token from your Cloudflare Web Analytics dashboard to switch it on.
+# While this is empty, no analytics script is emitted.
+cloudflare_analytics_token: ""
+
+# Direct booking (Calendly). Leave empty to keep the contact form as the only
+# path. Paste your Calendly scheduling URL here to activate the "Book a call"
+# flow across the site (contact page + CTAs).
+calendly_url: ""
+
+plugins:
+  - jekyll-sitemap
+
+# Keep non-public and reserved files out of the published build.
 exclude:
   - studio/
+  - README.md
+  - scratchpad/
+  - .claude/
+  - "*.py"
