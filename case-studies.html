@@ -1,0 +1,323 @@
+---
+layout: default
+page_id: work
+permalink: /case-studies/
+title: Case Studies — DigitalStone AI
+description: >-
+  Case studies across legal, wellness, hospitality, and infrastructure. Live AI
+  systems measured in production — proof we build and measure systems that run,
+  not demos or decks.
+---
+
+<!-- Cases Hero -->
+<section class="page-hero cs-hero" id="cases-hero" aria-labelledby="cases-headline">
+  <div class="dot-grid" aria-hidden="true"></div>
+  <div class="page-hero-inner">
+    <p class="kicker">Case studies</p>
+    <h1 class="page-h1" id="cases-headline">
+      Systems shipped.<br>
+      <em class="italic-blue">Measured in production.</em>
+    </h1>
+    <p class="page-sub">
+      Four recent engagements across legal, wellness, hospitality, and infrastructure.
+      Each one is a live system — proof we design, build, and measure AI that holds up in
+      the real world, whatever the industry.
+    </p>
+  </div>
+</section>
+
+<!-- Case Filters -->
+<section class="case-filters-section" id="case-filters" aria-label="Filter case studies">
+  <div class="case-filters" role="group" aria-label="Filter by vertical">
+    <button class="filter-btn is-active" data-filter="All">All</button>
+    <button class="filter-btn" data-filter="Legal">Legal</button>
+    <button class="filter-btn" data-filter="Wellness">Wellness</button>
+    <button class="filter-btn" data-filter="Hospitality">Hospitality</button>
+    <button class="filter-btn" data-filter="Infrastructure">Infrastructure</button>
+  </div>
+</section>
+
+<!-- Cases Grid -->
+<section class="cases-grid-section" id="cases-grid">
+  <div class="cases-grid">
+
+    <article class="case-tile" data-case="rag" data-vertical="Legal" role="button" tabindex="0" aria-controls="deep-dive">
+      <div class="case-tile-top">
+        <span class="case-badge">Evaluation Framework</span>
+        <span class="case-vertical">Legal</span>
+      </div>
+      <h3 class="case-tile-title">RAG-Eval</h3>
+      <p class="case-tile-sub">Retrieval quality benchmarking system</p>
+      <div class="case-tile-metric">
+        <span class="case-tile-metric-num">91%</span>
+        <span class="case-tile-metric-label">answer faithfulness, up from 34%</span>
+      </div>
+      <p class="case-tile-one-liner">Caught a 34% hallucination rate before launch and shipped at 91% verified faithfulness — measured, not estimated.</p>
+      <span class="case-tile-link">Read the deep dive ›</span>
+    </article>
+
+    <article class="case-tile" data-case="intake" data-vertical="Wellness" role="button" tabindex="0" aria-controls="deep-dive">
+      <div class="case-tile-top">
+        <span class="case-badge">Lead Capture</span>
+        <span class="case-vertical">Wellness</span>
+      </div>
+      <h3 class="case-tile-title">IntakeAI</h3>
+      <p class="case-tile-sub">Client intake &amp; reactivation system</p>
+      <div class="case-tile-metric">
+        <span class="case-tile-metric-num">+31%</span>
+        <span class="case-tile-metric-label">monthly bookings in month one</span>
+      </div>
+      <p class="case-tile-one-liner">Round-the-clock intake with a 47-second median response — captured 94% of after-hours inquiries and booked them automatically.</p>
+      <span class="case-tile-link">Read the deep dive ›</span>
+    </article>
+
+    <article class="case-tile" data-case="bi" data-vertical="Hospitality" role="button" tabindex="0" aria-controls="deep-dive">
+      <div class="case-tile-top">
+        <span class="case-badge">Business Intelligence</span>
+        <span class="case-vertical">Hospitality</span>
+      </div>
+      <h3 class="case-tile-title">BI-Agent</h3>
+      <p class="case-tile-sub">Venue intelligence &amp; owner brief system</p>
+      <div class="case-tile-metric">
+        <span class="case-tile-metric-num">+28%</span>
+        <span class="case-tile-metric-label">loyal-guest retention</span>
+      </div>
+      <p class="case-tile-one-liner">Replaced 3 hours of weekly dashboard review with a 5-point SMS brief — and flagged the events quietly losing money.</p>
+      <span class="case-tile-link">Read the deep dive ›</span>
+    </article>
+
+    <article class="case-tile" data-case="inspect" data-vertical="Infrastructure" role="button" tabindex="0" aria-controls="deep-dive">
+      <div class="case-tile-top">
+        <span class="case-badge">Infrastructure Inspection</span>
+        <span class="case-vertical">Infrastructure</span>
+      </div>
+      <h3 class="case-tile-title">InspectAgent</h3>
+      <p class="case-tile-sub">AI-assisted infrastructure inspection</p>
+      <div class="case-tile-metric">
+        <span class="case-tile-metric-num">5.7×</span>
+        <span class="case-tile-metric-label">faster structure reviews</span>
+      </div>
+      <p class="case-tile-one-liner">Cut review from a full day to 1.4 hours per structure, with 100% critical-defect detection in testing.</p>
+      <span class="case-tile-link">Read the deep dive ›</span>
+    </article>
+
+  </div>
+</section>
+
+<!-- Deep Dive -->
+<section class="deep-dive-section" id="deep-dive" aria-label="Case study deep dive">
+  <div class="section-inner">
+
+    <div class="case-tabs" role="tablist" aria-label="Select case study">
+      <button class="case-tab is-active" id="tab-rag"     data-case="rag"     role="tab" aria-selected="true"  aria-controls="panel-rag">RAG-Eval</button>
+      <button class="case-tab"           id="tab-intake"  data-case="intake"  role="tab" aria-selected="false" aria-controls="panel-intake">IntakeAI</button>
+      <button class="case-tab"           id="tab-bi"      data-case="bi"      role="tab" aria-selected="false" aria-controls="panel-bi">BI-Agent</button>
+      <button class="case-tab"           id="tab-inspect" data-case="inspect" role="tab" aria-selected="false" aria-controls="panel-inspect">InspectAgent</button>
+    </div>
+
+    <!-- RAG-Eval deep dive -->
+    <div class="case-panel is-active" id="panel-rag" data-case="rag" role="tabpanel" aria-labelledby="tab-rag" tabindex="0">
+      <div class="case-panel-header">
+        <div class="case-panel-meta"><span class="case-badge case-badge--light">Evaluation Framework</span><span class="case-panel-vertical">Legal</span></div>
+        <h2 class="case-panel-title">RAG-Eval</h2>
+        <p class="case-panel-sub">Retrieval quality benchmarking system</p>
+      </div>
+      <div class="case-panel-body">
+        <div class="case-panel-left">
+          <p class="case-label">Client</p>
+          <p class="case-client-name">Legal Services Firm</p>
+          <p class="case-client-profile">A mid-size personal injury firm handling heavy case-intake and research volume. They'd bought an AI assistant from a prior vendor to answer questions against their own case files and legal knowledge base, and were weeks from putting it in front of clients and staff.</p>
+          <p class="case-label">The problem</p>
+          <p class="case-client-profile">In pre-launch review, the assistant was inventing case details — names, dates, and outcomes that appeared nowhere in the source documents — at a 34% rate. In a legal setting, a single confident hallucination can misdirect a client or contaminate case strategy. Worse, the firm had no way to measure how often it was wrong or why, so they could neither trust it nor fix it. We were brought in to prove the real failure rate, find the root cause, and get it to a defensible standard before go-live.</p>
+          <p class="case-label">Stack</p>
+          <div class="case-stack"><span class="stack-tag">Python</span><span class="stack-tag">LangChain</span><span class="stack-tag">ChromaDB</span><span class="stack-tag">OpenAI Embeddings</span><span class="stack-tag">RAGAS</span><span class="stack-tag">n8n</span></div>
+          <p class="case-label">How it works</p>
+          <ol class="case-how">
+            <li><strong>Reproduce and measure.</strong> We built a labeled evaluation set from real firm queries and scored the existing pipeline with RAGAS — turning "it feels wrong" into a hard, defensible 34% hallucination rate.</li>
+            <li><strong>Isolate the root cause.</strong> A/B tests across chunking and embedding strategies showed retrieval, not the model, was surfacing the wrong passages.</li>
+            <li><strong>Rebuild retrieval.</strong> We re-chunked the corpus, changed the embedding approach, and added a faithfulness gate that blocks any answer not grounded in a cited source.</li>
+            <li><strong>Lock it with a harness.</strong> An automated eval harness re-runs on every change, so quality can't silently regress after launch.</li>
+          </ol>
+        </div>
+        <div class="case-panel-right">
+          <p class="case-label">Results</p>
+          <div class="metric-grid">
+            <div class="metric-card"><div class="metric-number">34→91%</div><div class="metric-key">Faithfulness</div></div>
+            <div class="metric-card"><div class="metric-number">88%</div><div class="metric-key">Retrieval precision</div></div>
+            <div class="metric-card"><div class="metric-number">4.2%</div><div class="metric-key">Hallucination rate</div></div>
+            <div class="metric-card"><div class="metric-number">3h</div><div class="metric-key">Time to evaluate</div></div>
+          </div>
+          <p class="case-label">The outcome</p>
+          <p class="case-client-profile">Answer faithfulness climbed from 34% to 91%, retrieval precision reached 88%, and the hallucination rate fell to 4.2% — with every answer now traceable to a cited source. The firm went live with a system it could actually defend, and kept the eval harness so quality stays measured, not assumed.</p>
+          <blockquote class="case-quote">
+            <p>"We were about to go live with a system making up case details. DigitalStone AI caught it before it cost us a client relationship."</p>
+            <cite>— Managing Partner, Legal Services Firm</cite>
+          </blockquote>
+        </div>
+      </div>
+      <div class="case-flow-block">
+        <p class="case-label">Workflow</p>
+        <p class="case-flow-lead">A closed-loop evaluation pipeline that measures retrieval quality end to end, then gates every answer on grounded, cited evidence before it ever reaches a user.</p>
+        <div class="case-flow"><span class="flow-step">Corpus ingestion</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Chunking A/B tests</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Embedding evaluation</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Retrieval scoring (RAGAS)</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Faithfulness gate</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Cited answer</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Regression harness</span></div>
+      </div>
+    </div>
+
+    <!-- IntakeAI deep dive -->
+    <div class="case-panel" id="panel-intake" data-case="intake" role="tabpanel" aria-labelledby="tab-intake" tabindex="0">
+      <div class="case-panel-header">
+        <div class="case-panel-meta"><span class="case-badge case-badge--light">Lead Capture</span><span class="case-panel-vertical">Wellness</span></div>
+        <h2 class="case-panel-title">IntakeAI</h2>
+        <p class="case-panel-sub">Client intake &amp; reactivation system</p>
+      </div>
+      <div class="case-panel-body">
+        <div class="case-panel-left">
+          <p class="case-label">Client</p>
+          <p class="case-client-name">Medical Spa & Wellness Clinic</p>
+          <p class="case-client-profile">An owner-operated medical spa with three providers, competing in a market where prospective clients shop several clinics at once and book with whoever answers first. Inquiries arrived by web form, text, and DM around the clock — but were answered by hand, only during business hours.</p>
+          <p class="case-label">The problem</p>
+          <p class="case-client-profile">Roughly 40% of after-hours inquiries went cold before anyone replied the next morning; prospects had already booked elsewhere. The owner was doing intake manually between appointments, so even daytime leads waited, follow-up was inconsistent, and past clients who could be won back were never contacted. Every missed message was booked revenue walking to a faster competitor.</p>
+          <p class="case-label">Stack</p>
+          <div class="case-stack"><span class="stack-tag">n8n</span><span class="stack-tag">Twilio</span><span class="stack-tag">GPT-4o</span><span class="stack-tag">Airtable</span><span class="stack-tag">Calendly API</span></div>
+          <p class="case-label">How it works</p>
+          <ol class="case-how">
+            <li><strong>Instant first response.</strong> Any inquiry — form, SMS, or DM — gets an on-brand reply within seconds, day or night, from a GPT-4o agent over Twilio.</li>
+            <li><strong>Qualify in conversation.</strong> The agent asks the right questions, captures treatment interest and contact details, and writes a clean record to Airtable.</li>
+            <li><strong>Book without a human.</strong> Qualified leads are offered real open slots and booked straight into the calendar through the Calendly API.</li>
+            <li><strong>Reactivate the dormant list.</strong> The same system re-engages past clients with tailored follow-ups, turning an idle database into new appointments.</li>
+          </ol>
+        </div>
+        <div class="case-panel-right">
+          <p class="case-label">Results</p>
+          <div class="metric-grid">
+            <div class="metric-card"><div class="metric-number">94%</div><div class="metric-key">After-hours capture</div></div>
+            <div class="metric-card"><div class="metric-number">47s</div><div class="metric-key">Avg response time</div></div>
+            <div class="metric-card"><div class="metric-number">+31%</div><div class="metric-key">Monthly bookings</div></div>
+            <div class="metric-card"><div class="metric-number">$11.7k</div><div class="metric-key">Reactivation rev (m1)</div></div>
+          </div>
+          <p class="case-label">The outcome</p>
+          <p class="case-client-profile">The clinic now captures 94% of after-hours inquiries with a 47-second median response, and booked appointments rose 31% in the first month. A reactivation sequence against the existing client list added $11.7k in month-one revenue — from leads that were previously lost or forgotten.</p>
+          <blockquote class="case-quote">
+            <p>"I used to lose so many people who messaged after hours. Now the system responds in under a minute and they're on the calendar before I wake up."</p>
+            <cite>— Owner, Medical Spa & Wellness Clinic</cite>
+          </blockquote>
+        </div>
+      </div>
+      <div class="case-flow-block">
+        <p class="case-label">Workflow</p>
+        <p class="case-flow-lead">A 24/7 intake and reactivation loop that responds, qualifies, and books every inquiry automatically — then keeps following up until the client is on the calendar.</p>
+        <div class="case-flow"><span class="flow-step">Inquiry received</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Instant AI reply</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Qualification</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">CRM record</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Auto-booking</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Automated follow-up</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Reactivation</span></div>
+      </div>
+    </div>
+
+    <!-- BI-Agent deep dive -->
+    <div class="case-panel" id="panel-bi" data-case="bi" role="tabpanel" aria-labelledby="tab-bi" tabindex="0">
+      <div class="case-panel-header">
+        <div class="case-panel-meta"><span class="case-badge case-badge--light">Business Intelligence</span><span class="case-panel-vertical">Hospitality</span></div>
+        <h2 class="case-panel-title">BI-Agent</h2>
+        <p class="case-panel-sub">Venue intelligence &amp; owner brief system</p>
+      </div>
+      <div class="case-panel-body">
+        <div class="case-panel-left">
+          <p class="case-label">Client</p>
+          <p class="case-client-name">Independent Music Venue</p>
+          <p class="case-client-profile">A 280-capacity independent music venue running four to six events a week across wildly different formats — touring acts, DJ nights, local showcases. Booking decisions were made on gut feel and how full the room looked on the night.</p>
+          <p class="case-label">The problem</p>
+          <p class="case-client-profile">A packed room felt like success, but the owner couldn't tell which events built a loyal, returning audience versus a one-time crowd that never came back. Sales lived in Square, tickets in Eventbrite, and attendance in nobody's head — three disconnected systems and no time to reconcile them. The result: money quietly lost on events that looked good but didn't pay back, and no data to plan the calendar or negotiate with agents.</p>
+          <p class="case-label">Stack</p>
+          <div class="case-stack"><span class="stack-tag">Python</span><span class="stack-tag">Square POS</span><span class="stack-tag">Eventbrite</span><span class="stack-tag">GPT-4o</span><span class="stack-tag">Twilio</span><span class="stack-tag">Airtable</span></div>
+          <p class="case-label">How it works</p>
+          <ol class="case-how">
+            <li><strong>Unify the data.</strong> The system pulls sales from Square and tickets from Eventbrite and stitches them to check-in records for a per-event, per-guest picture.</li>
+            <li><strong>Find the patterns.</strong> A GPT-4o analysis agent scores each event on repeat attendance, spend per head, and true margin — separating loyal draws from one-night crowds.</li>
+            <li><strong>Brief the owner, not a dashboard.</strong> Findings arrive as a five-point SMS brief, so insight lands without a login or a spreadsheet.</li>
+            <li><strong>Guide the calendar.</strong> Recommendations flag which formats to book more of and which to cut.</li>
+          </ol>
+        </div>
+        <div class="case-panel-right">
+          <p class="case-label">Results</p>
+          <div class="metric-grid">
+            <div class="metric-card"><div class="metric-number">+28%</div><div class="metric-key">Loyal guest retention</div></div>
+            <div class="metric-card"><div class="metric-number">+$9</div><div class="metric-key">Revenue per head</div></div>
+            <div class="metric-card"><div class="metric-number">3</div><div class="metric-key">Low-ROI events cut</div></div>
+            <div class="metric-card"><div class="metric-number">5 hrs</div><div class="metric-key">Owner time saved / wk</div></div>
+          </div>
+          <p class="case-label">The outcome</p>
+          <p class="case-client-profile">By booking toward events that actually retained guests, loyal-guest retention rose 28% and revenue per head climbed $9. Three consistently low-ROI event types were cut, and the owner reclaimed about five hours a week previously spent piecing together reports by hand — now replaced by a brief that lands on their phone.</p>
+          <blockquote class="case-quote">
+            <p>"I thought DJ nights were my best nights because the room was full. Turns out I was filling the room with strangers who never came back. The data changed how I book."</p>
+            <cite>— Owner, Independent Music Venue</cite>
+          </blockquote>
+        </div>
+      </div>
+      <div class="case-flow-block">
+        <p class="case-label">Workflow</p>
+        <p class="case-flow-lead">An automated intelligence loop that consolidates fragmented venue data every week, finds what's actually driving loyalty and margin, and delivers it as a plain-English brief.</p>
+        <div class="case-flow"><span class="flow-step">Square POS pull</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Eventbrite import</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Check-in merge</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Pattern analysis agent</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Margin &amp; retention scoring</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Brief generation</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">SMS delivery</span></div>
+      </div>
+    </div>
+
+    <!-- InspectAgent deep dive -->
+    <div class="case-panel" id="panel-inspect" data-case="inspect" role="tabpanel" aria-labelledby="tab-inspect" tabindex="0">
+      <div class="case-panel-header">
+        <div class="case-panel-meta"><span class="case-badge case-badge--light">Infrastructure Inspection</span><span class="case-panel-vertical">Infrastructure</span></div>
+        <h2 class="case-panel-title">InspectAgent</h2>
+        <p class="case-panel-sub">AI-assisted infrastructure inspection</p>
+      </div>
+      <div class="case-panel-body">
+        <div class="case-panel-left">
+          <p class="case-label">Client</p>
+          <p class="case-client-name">Construction & Infrastructure Firm</p>
+          <p class="case-client-profile">A regional inspection firm working state and port-authority contracts on bridges, docks, and other critical structures. Their deliverables are formal condition reports that carry real liability and must hold up to public-agency scrutiny.</p>
+          <p class="case-label">The problem</p>
+          <p class="case-client-profile">Each structure took a senior inspector six to eight hours of manual footage review, and output varied by whoever did it — different defect language, different severity calls, different report formats. That inconsistency was a liability risk on regulated work, and the manual bottleneck capped how many contracts the firm could take on. Their best people were spending full days scrubbing video instead of inspecting.</p>
+          <p class="case-label">Stack</p>
+          <div class="case-stack"><span class="stack-tag">Python</span><span class="stack-tag">GPT-4V</span><span class="stack-tag">ffmpeg</span><span class="stack-tag">PostgreSQL</span><span class="stack-tag">LangChain</span><span class="stack-tag">n8n</span></div>
+          <p class="case-label">How it works</p>
+          <ol class="case-how">
+            <li><strong>Extract the evidence.</strong> Raw inspection footage is processed with ffmpeg into clean, timestamped frames covering the full structure.</li>
+            <li><strong>Classify with vision.</strong> GPT-4V reviews every frame, identifying and labeling defects — cracking, corrosion, spalling — with consistent terminology.</li>
+            <li><strong>Score and standardize.</strong> Findings are written to PostgreSQL, deduplicated, and assigned severity against a fixed rubric, so every structure is judged the same way.</li>
+            <li><strong>Generate the report, human-signed.</strong> A LangChain step assembles a uniform PDF condition report, with an inspector reviewing and signing off before it ships.</li>
+          </ol>
+        </div>
+        <div class="case-panel-right">
+          <p class="case-label">Results</p>
+          <div class="metric-grid">
+            <div class="metric-card"><div class="metric-number">1.4h</div><div class="metric-key">Review per structure</div></div>
+            <div class="metric-card"><div class="metric-number">91%</div><div class="metric-key">Classification match</div></div>
+            <div class="metric-card"><div class="metric-number">100%</div><div class="metric-key">Report consistency</div></div>
+            <div class="metric-card"><div class="metric-number">100%</div><div class="metric-key">Critical defects caught</div></div>
+          </div>
+          <p class="case-label">The outcome</p>
+          <p class="case-client-profile">Review time per structure fell from a full day to 1.4 hours — a 5.7× speedup — while classification matched senior-inspector judgment 91% of the time and caught 100% of critical defects in testing. Every report now follows the same format and severity standard, removing the inconsistency that created liability and freeing the firm to take on more contracts without adding headcount.</p>
+          <blockquote class="case-quote">
+            <p>"What used to take my best inspector a full day now takes ninety minutes — and the report is cleaner than anything we were producing manually."</p>
+            <cite>— Operations Director, Construction & Infrastructure Firm</cite>
+          </blockquote>
+        </div>
+      </div>
+      <div class="case-flow-block">
+        <p class="case-label">Workflow</p>
+        <p class="case-flow-lead">A vision-driven inspection pipeline that turns hours of raw footage into a standardized, severity-scored condition report — with a human inspector signing off at the end.</p>
+        <div class="case-flow"><span class="flow-step">Footage upload</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Frame extraction (ffmpeg)</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Vision classification (GPT-4V)</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Defect database</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Severity scoring</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Human review</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Standardized PDF report</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Cases CTA -->
+<section class="cases-cta" id="cases-cta">
+  <div class="section-inner">
+    <div class="cta-center">
+      <h2 class="cta-h2">
+        Think we could ship<br>
+        <em class="italic-muted-dark">something similar</em> for you?
+      </h2>
+      <div class="cta-btns">
+        <a href="/contact/" class="pill-btn pill-btn--white">Start a project ›</a>
+        <a href="/hospitality/" class="pill-btn pill-btn--outline-dark">Hospitality demos</a>
+      </div>
+    </div>
+  </div>
+</section>

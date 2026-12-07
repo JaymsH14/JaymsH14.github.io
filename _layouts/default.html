@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Progressive enhancement flag: content and nav never depend on JS, but we
+       opt into JS-only entrance states when scripting is available. -->
+  <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+
+  <meta name="description" content="{{ page.description }}">
+
+  <!-- Canonical -->
+  <link rel="canonical" href="{{ site.url }}{{ page.permalink }}">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="{{ page.title }}">
+  <meta property="og:description" content="{{ page.description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ site.url }}{{ page.permalink }}">
+  <meta property="og:image" content="{{ site.url }}/assets/images/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DigitalStone AI — Intelligence that runs">
+  <meta property="og:site_name" content="DigitalStone AI">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ page.title }}">
+  <meta name="twitter:description" content="{{ page.description }}">
+  <meta name="twitter:image" content="{{ site.url }}/assets/images/og-card.png">
+
+  <title>{{ page.title }}</title>
+
+  <!-- Favicons -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/logo/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/logo/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/logo/apple-touch-icon.png">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="/assets/css/style.css?v=22">
+  <link rel="stylesheet" href="/assets/css/components.css?v=22">
+  <link rel="stylesheet" href="/assets/css/sections.css?v=22">
+
+  <!-- GSAP — self-hosted core + ScrollTrigger (v3.12.5, free, no Club plugins) -->
+  <script src="/assets/js/vendor/gsap.min.js"></script>
+  <script src="/assets/js/vendor/ScrollTrigger.min.js"></script>
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["Organization", "LocalBusiness"],
+    "name": "DigitalStone AI",
+    "url": "https://www.digitalstoneai.com",
+    "logo": "https://www.digitalstoneai.com/assets/images/logo/digitalstone-logo.png",
+    "description": "AI automation and consulting agency specializing in hospitality. We design, build, and run AI systems that capture event revenue, control inventory and prep, and recover guest demand for restaurants, bars, and event venues.",
+    "telephone": "+18582242855",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "San Diego",
+      "addressRegion": "CA",
+      "addressCountry": "US"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/jayms-henson/",
+      "https://github.com/digitalstoneai",
+      "https://www.instagram.com/digitalstone.ai/",
+      "https://www.facebook.com/profile.php?id=61585240111879",
+      "https://x.com/DigitalStoneAI"
+    ],
+    "areaServed": "US",
+    "serviceType": [
+      "Hospitality AI Systems",
+      "Event and Group Inquiry Automation",
+      "Inventory and Prep Intelligence",
+      "Reservation and Guest Recovery",
+      "AI Automation Systems",
+      "Retrieval and Evaluation",
+      "Business Intelligence Agents",
+      "Computer Vision and Inspection",
+      "AI Strategy Consulting",
+      "Managed AI Operations"
+    ]
+  }
+  </script>
+
+  {% include analytics.html %}
+</head>
+<body>
+
+  <!-- Skip navigation — visible on keyboard focus only -->
+  <a href="#main-content" class="skip-nav">Skip to main content</a>
+
+  {% include icons.html %}
+  {% include nav.html %}
+
+  <main id="main-content" role="main">
+    <div class="page-view" data-page="{{ page.page_id }}" data-active="true">
+      {{ content }}
+    </div>
+  </main>
+
+  {% include footer.html %}
+  {% include scripts.html %}
+
+</body>
+</html>

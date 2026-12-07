@@ -1,112 +1,28 @@
 /* ==========================================================================
    main.js — DigitalStone AI
-   Router, nav, FAQ accordion, case filter/tabs, contact form.
-   No GSAP animation code — that lives in animations.js.
+   Nav, active-link state, FAQ accordion, case filter/tabs, contact form.
+   Pages are real, server-rendered URLs (Jekyll) — no client-side router.
+   GSAP animation code lives in animations.js.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   Router
+   Active nav state — mark the link matching the current path
    -------------------------------------------------------------------------- */
 
-const PAGES = ["home", "services", "work", "hospitality", "studio", "contact", "privacy", "terms"];
-
-function showPage(route) {
-  if (!PAGES.includes(route)) route = "home";
-
-  const currentPage = document.querySelector(".page-view[data-active='true']");
-  const targetPage  = document.querySelector(`[data-page="${route}"]`);
-  if (!targetPage || currentPage === targetPage) return;
-
-  /* Update nav + mobile nav active states */
-  document.querySelectorAll("[data-route]").forEach((link) => {
-    link.classList.toggle("is-active", link.dataset.route === route);
+function setActiveNav() {
+  const path = location.pathname.replace(/index\.html$/, "") || "/";
+  document.querySelectorAll(".ds-nav-link, .ds-nav-mobile-link").forEach((a) => {
+    a.classList.toggle("is-active", a.getAttribute("href") === path);
   });
-
-  /* Update document title */
-  const titles = {
-    home:     "DigitalStone AI — Intelligence that runs",
-    services: "Services & Skills — DigitalStone AI",
-    work:     "Case Studies — DigitalStone AI",
-    hospitality: "Hospitality Demos — DigitalStone AI",
-    studio:   "Studio — DigitalStone AI",
-    contact:  "Contact — DigitalStone AI",
-    privacy:  "Privacy Policy — DigitalStone AI",
-    terms:    "Terms of Service — DigitalStone AI",
-  };
-  document.title = titles[route] || "DigitalStone AI";
-
-  /* Update meta description */
-  const descriptions = {
-    home:     "DigitalStone AI — AI automation and consulting for hospitality. We design, build, and run AI systems that capture event revenue, control inventory and prep, and recover guest demand for restaurants, bars, and event venues.",
-    services: "Six hospitality practice areas — event revenue, inventory intelligence, guest recovery, marketing studio, AI strategy, and managed operations. We design, build, and run AI. Free 45-minute diagnostic.",
-    work:     "Case studies across legal, wellness, hospitality, and infrastructure. Live AI systems measured in production — not demos, not decks.",
-    hospitality: "Three hospitality AI systems — event inquiry capture, inventory intelligence, and guest recovery — shown on a simulated venue dataset. Clearly labeled demonstration outcomes, not client claims.",
-    studio:    "DigitalStone AI Studio — on-brand hospitality media: menus, flyers, ads, and social content generated from a brief. A creative add-on for the venues we build systems for.",
-    contact:  "Start a project with DigitalStone AI. Free 45-minute diagnostic. We'll tell you whether AI is the right tool before you spend a dollar.",
-    privacy:  "How DigitalStone AI collects, uses, and protects the information you share with us.",
-    terms:    "The terms that govern use of the DigitalStone AI website and services.",
-  };
-  const descEl = document.querySelector('meta[name="description"]');
-  if (descEl) descEl.setAttribute("content", descriptions[route] || descriptions.home);
-
-  closeMobileNav();
-
-  const swap = () => {
-    if (currentPage) currentPage.removeAttribute("data-active");
-    targetPage.setAttribute("data-active", "true");
-    window.scrollTo({ top: 0, behavior: "instant" });
-    if (window.animatePage) window.animatePage(route);
-  };
-
-  if (currentPage && window.pageTransition) {
-    window.pageTransition(currentPage, targetPage, swap);
-  } else {
-    swap();
-  }
 }
-
-/* --------------------------------------------------------------------------
-   Hash routing — shareable per-page URLs, working back/forward buttons
-   home -> "/"  ·  services -> "#/services"  ·  work -> "#/work"  etc.
-   -------------------------------------------------------------------------- */
-
-function routeToHash(route) {
-  return route === "home" ? "#/" : `#/${route}`;
-}
-
-function hashToRoute() {
-  const slug = location.hash.replace(/^#\/?/, "");
-  return PAGES.includes(slug) ? slug : "home";
-}
-
-/* Navigate by updating the hash; the hashchange listener renders the page.
-   If we're already on the target hash, render directly (hashchange won't fire). */
-function navigate(route) {
-  const target = routeToHash(route);
-  if (location.hash === target || (route === "home" && location.hash === "")) {
-    showPage(route);
-  } else {
-    location.hash = target;
-  }
-}
-
-window.addEventListener("hashchange", () => showPage(hashToRoute()));
-
-/* Wire all [data-route] controls (anchors + role="button" cards/tiles) */
-document.addEventListener("click", (e) => {
-  const link = e.target.closest("[data-route]");
-  if (!link) return;
-  e.preventDefault();
-  navigate(link.dataset.route);
-});
 
 /* --------------------------------------------------------------------------
    Mobile nav — hamburger, focus trap, keyboard close
    -------------------------------------------------------------------------- */
 
-const navEl      = document.getElementById("main-nav");
-const hamburger  = navEl.querySelector(".ds-hamburger");
-const mobileNav  = document.getElementById("mobile-nav");
+const navEl     = document.getElementById("main-nav");
+const hamburger = navEl.querySelector(".ds-hamburger");
+const mobileNav = document.getElementById("mobile-nav");
 
 function openMobileNav() {
   navEl.classList.add("nav-open");
@@ -175,9 +91,8 @@ function updateNavScrollState() {
 window.addEventListener("scroll", updateNavScrollState, { passive: true });
 
 /* --------------------------------------------------------------------------
-   FAQ Accordion
-   GSAP height tween via window.animateFaqToggle (set by animations.js).
-   Only one item open at a time.
+   FAQ Accordion — one item open at a time. GSAP height tween via
+   window.animateFaqToggle (set by animations.js).
    -------------------------------------------------------------------------- */
 
 let _openFaqItem = null;
@@ -186,7 +101,6 @@ function initFaq() {
   const items = document.querySelectorAll(".faq-item");
   if (!items.length) return;
 
-  /* Set initial display state — GSAP owns display from here */
   items.forEach((item, i) => {
     const body   = item.querySelector(".faq-body");
     const header = item.querySelector(".faq-header");
@@ -196,7 +110,7 @@ function initFaq() {
       body.classList.remove("faq-body--closed");
     } else {
       header.setAttribute("aria-expanded", "false");
-      gsap.set(body, { display: "none" });
+      if (window.gsap) gsap.set(body, { display: "none" });
     }
   });
 
@@ -216,41 +130,28 @@ function _toggleFaqItem(item) {
   const isOpen = header.getAttribute("aria-expanded") === "true";
 
   if (isOpen) {
-    /* Close this item */
     header.setAttribute("aria-expanded", "false");
-    if (window.animateFaqToggle) {
-      window.animateFaqToggle(body, false);
-    } else {
-      body.classList.add("faq-body--closed");
-    }
+    if (window.animateFaqToggle) window.animateFaqToggle(body, false);
+    else body.classList.add("faq-body--closed");
     _openFaqItem = null;
   } else {
-    /* Close any currently open item first */
     if (_openFaqItem) {
       const prevHeader = _openFaqItem.querySelector(".faq-header");
       const prevBody   = _openFaqItem.querySelector(".faq-body");
       prevHeader.setAttribute("aria-expanded", "false");
-      if (window.animateFaqToggle) {
-        window.animateFaqToggle(prevBody, false);
-      } else {
-        prevBody.classList.add("faq-body--closed");
-      }
+      if (window.animateFaqToggle) window.animateFaqToggle(prevBody, false);
+      else prevBody.classList.add("faq-body--closed");
     }
-    /* Open new item */
     header.setAttribute("aria-expanded", "true");
-    if (window.animateFaqToggle) {
-      window.animateFaqToggle(body, true);
-    } else {
-      body.classList.remove("faq-body--closed");
-    }
+    if (window.animateFaqToggle) window.animateFaqToggle(body, true);
+    else body.classList.remove("faq-body--closed");
     _openFaqItem = item;
   }
 }
 
 /* --------------------------------------------------------------------------
    Case Studies interactions — filters, tiles, tabs, deep-dive panels
-   Scoped per page-view so multiple case modules (Case Studies + Hospitality
-   demos) run independently and never cross-activate each other's panels.
+   Scoped per page so Case Studies and Hospitality demos run independently.
    -------------------------------------------------------------------------- */
 
 function initCaseModules() {
@@ -264,7 +165,6 @@ function initCaseModule(root) {
   const tiles      = root.querySelectorAll(".case-tile");
   const tabs       = root.querySelectorAll(".case-tab");
 
-  /* Filters — show/hide tiles by vertical */
   filterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       filterBtns.forEach((b) => b.classList.remove("is-active"));
@@ -276,7 +176,6 @@ function initCaseModule(root) {
     });
   });
 
-  /* Tiles — click/keyboard switches the deep-dive panel and scrolls to it */
   tiles.forEach((tile) => {
     const activate = () => {
       _switchCasePanel(root, tile.dataset.case);
@@ -289,7 +188,6 @@ function initCaseModule(root) {
     });
   });
 
-  /* Tabs — click switches panel; arrow keys move focus between tabs */
   tabs.forEach((tab) => {
     tab.addEventListener("click", () => _switchCasePanel(root, tab.dataset.case));
     tab.addEventListener("keydown", (e) => {
@@ -313,19 +211,16 @@ function _switchCasePanel(root, caseId) {
 
   if (!inPanel || outPanel === inPanel) return;
 
-  /* Update tabs */
   tabs.forEach((t) => {
     const active = t.dataset.case === caseId;
     t.classList.toggle("is-active", active);
     t.setAttribute("aria-selected", String(active));
   });
 
-  /* Sync tile active state */
   root.querySelectorAll(".case-tile").forEach((tile) => {
     tile.classList.toggle("is-active-tile", tile.dataset.case === caseId);
   });
 
-  /* Animate the panel transition */
   if (window.animateCasePanel) {
     window.animateCasePanel(outPanel, inPanel);
   } else {
@@ -338,7 +233,6 @@ function _switchCasePanel(root, caseId) {
    Contact Form — validation, async submit, success/error states
    -------------------------------------------------------------------------- */
 
-/* Pre-fill templates keyed by project type value */
 const PROJECT_TYPE_TEMPLATES = {
   "AI Automation System":
     "I'm looking to build an AI automation system to handle [specific workflow]. The process currently involves [manual steps] and I want to automate [which parts]. My goal is [desired outcome].",
@@ -362,7 +256,6 @@ const PROJECT_TYPE_TEMPLATES = {
     "I'd like a steady stream of social content — and optionally a consistent digital face or persona — to keep my venue in front of guests between visits.",
 };
 
-/* Pre-fill templates keyed by quick-starter option value */
 const STARTER_TEMPLATES = {
   "afterhours":
     "I'm losing customers who reach out after business hours. I need a conversational agent that responds within seconds, qualifies the lead, and books a time on my calendar — all without human involvement.",
@@ -394,7 +287,6 @@ function initContactForm() {
   const starterSelect = form.querySelector("#project-starter");
   const detailsField  = form.querySelector("#project-details");
 
-  /* Auto-fill project details from Project Type dropdown */
   if (typeSelect && detailsField) {
     typeSelect.addEventListener("change", () => {
       const tpl = PROJECT_TYPE_TEMPLATES[typeSelect.value];
@@ -406,7 +298,6 @@ function initContactForm() {
     });
   }
 
-  /* Auto-fill project details from Quick Project Starter dropdown */
   if (starterSelect && detailsField) {
     starterSelect.addEventListener("change", () => {
       const tpl = STARTER_TEMPLATES[starterSelect.value];
@@ -418,7 +309,6 @@ function initContactForm() {
     });
   }
 
-  /* Submit handler */
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (!_validateForm(form)) return;
@@ -448,7 +338,6 @@ function initContactForm() {
     }
   });
 
-  /* Clear field errors on input */
   form.querySelectorAll("input, textarea, select").forEach((field) => {
     field.addEventListener("input", () => _clearFieldError(field));
     field.addEventListener("change", () => _clearFieldError(field));
@@ -505,13 +394,12 @@ function _showFormSubmitError(form, message) {
 }
 
 function _showFormSuccess() {
-  const defaultState  = document.getElementById("form-default");
-  const successState  = document.getElementById("form-success");
+  const defaultState = document.getElementById("form-default");
+  const successState = document.getElementById("form-success");
 
-  if (defaultState)  defaultState.classList.remove("form-state--visible");
-  if (successState)  {
+  if (defaultState) defaultState.classList.remove("form-state--visible");
+  if (successState) {
     successState.classList.add("form-state--visible");
-    /* Animate success state in if GSAP is available */
     if (window.gsap) {
       gsap.from(".form-success-icon", { scale: 0, opacity: 0, duration: 0.5, ease: "back.out(1.7)" });
       gsap.from("#form-success .form-title, #form-success .form-intro, #form-success .pill-btn", {
@@ -526,11 +414,7 @@ function _showFormSuccess() {
    -------------------------------------------------------------------------- */
 
 document.addEventListener("DOMContentLoaded", () => {
-  /* Give anchors real, shareable hrefs (cards/tiles are role="button", left as-is) */
-  document.querySelectorAll("a[data-route]").forEach((a) => {
-    a.setAttribute("href", routeToHash(a.dataset.route));
-  });
-  showPage(hashToRoute());
+  setActiveNav();
   initFaq();
   initCaseModules();
   initContactForm();

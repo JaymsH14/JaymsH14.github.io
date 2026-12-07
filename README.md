@@ -1,94 +1,107 @@
 # DigitalStone AI Website
 
-Public static website for DigitalStone AI, an AI automation and consulting agency.
+Public website for DigitalStone AI, an AI automation and consulting agency focused on hospitality.
 
-The site is hosted with GitHub Pages at:
+Hosted with GitHub Pages at:
 
 https://www.digitalstoneai.com
 
 ## Overview
 
-This repository contains a fully static marketing website built with HTML, CSS, and vanilla JavaScript. There is no build system, package manager, backend server, or framework required.
+A multi-page static site built with Jekyll (the static-site generator GitHub Pages
+runs server-side), plain CSS, and vanilla JavaScript. There is no build step on your
+machine — pushing to the publishing branch is the build. GSAP powers animation.
 
-The main entry point is `index.html` at the repository root. Supporting styles, scripts, and images live under `assets/`.
+Each page is a real, indexable URL (`/`, `/services/`, `/case-studies/`,
+`/hospitality/`, `/studio/`, `/contact/`, `/privacy/`, `/terms/`) rather than a
+single-page app. Content is in the HTML, so it works without JavaScript and is fully
+crawlable; the animations are progressive enhancement.
 
 ## Tech Stack
 
-- HTML5
-- CSS3
-- Vanilla JavaScript
-- GSAP via CDN for animation
-- GitHub Pages for hosting
+- Jekyll (GitHub Pages build) with the `jekyll-sitemap` plugin
+- HTML5 / CSS3 / vanilla JavaScript
+- GSAP + ScrollTrigger via self-hosted files (no CDN, no Club plugins)
+- Cloudflare Web Analytics (privacy-first, cookieless — optional, see below)
+- Formspree for the contact form
+- GitHub Pages hosting on the custom domain in `CNAME`
 
 ## Project Structure
 
 ```text
 /
-+-- index.html
-+-- 404.html
-+-- CNAME
-+-- README.md
-+-- robots.txt
-+-- sitemap.xml
-+-- _config.yml
++-- _config.yml            Site settings + the analytics / Calendly switches
++-- _layouts/
+|   +-- default.html       The page shell: <head>, nav, footer, scripts
++-- _includes/
+|   +-- nav.html           Header + mobile nav
+|   +-- footer.html        Footer
+|   +-- icons.html         Shared SVG social-icon sprite
+|   +-- analytics.html     Cloudflare snippet (emitted only when a token is set)
+|   +-- scripts.html       Deferred JS tags with ?v= cache-busting
++-- index.html             Home          (permalink /)
++-- services.html          Services      (permalink /services/)
++-- case-studies.html      Case studies  (permalink /case-studies/)
++-- hospitality.html       Hospitality   (permalink /hospitality/)
++-- studio.html            Studio        (permalink /studio/)
++-- contact.html           Contact       (permalink /contact/)
++-- privacy.html           Privacy       (permalink /privacy/)
++-- terms.html             Terms         (permalink /terms/)
++-- 404.html               Not-found page
++-- CNAME / robots.txt / favicon.ico
 +-- assets/
-|   +-- css/
+|   +-- css/   (style.css, components.css, sections.css)
+|   +-- js/    (gsap-config.js, animations.js, main.js, vendor/)
 |   +-- images/
-|   +-- js/
-+-- studio/
-    +-- .gitkeep
++-- studio/                Reserved for a future Studio expansion (excluded from build)
 ```
 
-## Key Files
+Each page file starts with front matter (`layout`, `page_id`, `permalink`, `title`,
+`description`) and contains only its own `<section>`s. The layout wraps them with the
+shared nav, footer, per-page `<title>`, meta description, canonical, and Open Graph tags.
+`sitemap.xml` is generated automatically by `jekyll-sitemap` — do not hand-maintain it.
 
-- `index.html` - Main website page.
-- `404.html` - GitHub Pages fallback redirect.
-- `CNAME` - Custom domain configuration for `www.digitalstoneai.com`.
-- `robots.txt` - Search crawler rules.
-- `sitemap.xml` - Sitemap for search engines.
-- `_config.yml` - GitHub Pages configuration.
-- `assets/css/` - Site styles.
-- `assets/js/` - Navigation, animation, and interaction scripts.
-- `assets/images/` - Public website images and logos.
-- `studio/` - Reserved for a future DigitalStone AI Studio section.
+## Configuration switches (`_config.yml`)
 
-## Local Preview
-
-Because this is a static site, it can be previewed by opening `index.html` directly in a browser.
-
-For a local server preview, run any simple static server from the repository root, such as:
-
-```bash
-python -m http.server 8000
-```
-
-Then open:
-
-```text
-http://localhost:8000
-```
-
-## Deployment
-
-Deployment happens through GitHub Pages. Changes pushed to the publishing branch will be served as the public website.
-
-Important deployment notes:
-
-- Keep `index.html` at the repository root.
-- Keep asset paths relative, such as `./assets/css/style.css`.
-- Do not add server-side code or build-only dependencies.
-- Keep public-facing files only in the repo because the source repository is public.
+- **`cloudflare_analytics_token`** — paste the token from your Cloudflare Web Analytics
+  dashboard to turn analytics on. While it is empty, no analytics script is emitted.
+- **`calendly_url`** — paste your Calendly scheduling link to activate the "Book a
+  45-minute diagnostic" card on the Contact page. While it is empty, the contact form is
+  the only path (by design, for now).
 
 ## Maintenance Notes
 
-- Update content directly in `index.html`.
-- Update global styles in `assets/css/style.css`.
-- Update reusable component styling in `assets/css/components.css`.
-- Update section-specific styling in `assets/css/sections.css`.
-- Update general interactions in `assets/js/main.js`.
-- Update GSAP animation behavior in `assets/js/animations.js`.
-- Update GSAP plugin registration in `assets/js/gsap-config.js`.
+- Edit a page's content directly in its `*.html` file (home is `index.html`).
+- Edit the nav, footer, or icons once in `_includes/` — every page updates.
+- Update the page shell / meta in `_layouts/default.html`.
+- Global styles: `assets/css/style.css`. Components: `components.css`. Sections: `sections.css`.
+- Interactions (nav, FAQ, case tabs, contact form): `assets/js/main.js`.
+- Animations: `assets/js/animations.js`. GSAP setup: `assets/js/gsap-config.js`.
+- **Cache-busting:** every CSS/JS link uses `?v=N` (currently `v=22`) in
+  `_layouts/default.html` and `_includes/scripts.html`. Bump `N` whenever you change a
+  CSS or JS file so browsers fetch the new version instead of a stale cached copy.
+- To add a founder photo, swap the `.founder-avatar` block in `index.html` for the
+  commented `<img class="founder-photo">` and drop the file at
+  `assets/images/team/jayms-henson.jpg`.
 
-## Future Studio Section
+## Local Preview
 
-The `studio/` directory is intentionally reserved for a future DigitalStone AI Studio expansion. It is currently excluded from the GitHub Pages build in `_config.yml`.
+GitHub Pages builds the Jekyll site on push, so no local build is required to ship.
+
+To preview locally with the real builder, install Ruby + Jekyll and run:
+
+```bash
+bundle exec jekyll serve
+```
+
+Then open http://localhost:4000
+
+## Deployment
+
+Deployment happens through GitHub Pages on push to the publishing branch.
+
+- Keep `index.html` and `CNAME` at the repository root.
+- Keep asset paths root-absolute (`/assets/...`) so they resolve on every page URL.
+- Do not add a `.nojekyll` file — the site relies on the Jekyll build.
+- The repository is public; keep only public-facing files in it.
+```
