@@ -775,6 +775,40 @@
 }
 
 /* --------------------------------------------------------------------------
+   Cases: confidentiality & methodology note
+   -------------------------------------------------------------------------- */
+.cases-note-section {
+  background: var(--ds-black);
+  padding: 4px var(--section-pad-x) 16px;
+}
+
+.cases-note {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  font-size: var(--ds-text-small);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.cases-note strong {
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 600;
+}
+
+.cases-note-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--ds-bright-blue);
+}
+
+/* --------------------------------------------------------------------------
    Cases Grid
    -------------------------------------------------------------------------- */
 
