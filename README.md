@@ -1,6 +1,6 @@
 # DigitalStone AI Website
 
-Public website for DigitalStone AI, an AI automation and consulting agency focused on hospitality.
+Public website for DigitalStone AI, an AI consulting and automation company. Deep roots in hospitality, proven across legal, wellness, and infrastructure.
 
 Hosted with GitHub Pages at:
 
@@ -53,7 +53,6 @@ crawlable; the animations are progressive enhancement.
 |   +-- css/   (style.css, components.css, sections.css)
 |   +-- js/    (gsap-config.js, animations.js, main.js, vendor/)
 |   +-- images/
-+-- studio/                Reserved for a future Studio expansion (excluded from build)
 ```
 
 Each page file starts with front matter (`layout`, `page_id`, `permalink`, `title`,
@@ -77,7 +76,7 @@ shared nav, footer, per-page `<title>`, meta description, canonical, and Open Gr
 - Global styles: `assets/css/style.css`. Components: `components.css`. Sections: `sections.css`.
 - Interactions (nav, FAQ, case tabs, contact form): `assets/js/main.js`.
 - Animations: `assets/js/animations.js`. GSAP setup: `assets/js/gsap-config.js`.
-- **Cache-busting:** every CSS/JS link uses `?v=N` (currently `v=24`) in
+- **Cache-busting:** every CSS/JS link uses `?v=N` (currently `v=26`) in
   `_layouts/default.html` and `_includes/scripts.html`. Bump `N` whenever you change a
   CSS or JS file so browsers fetch the new version instead of a stale cached copy.
 - The founder bio ("Who you're working with") lives on the Contact page
@@ -98,7 +97,8 @@ python tools/preview.py
 This builds the site into `_preview/` and serves it at http://localhost:8000. Stop with
 Ctrl-C. `tools/preview.py` is a lightweight local stand-in that mirrors only the small
 set of Jekyll features this site uses; if anything ever looks different on GitHub Pages,
-trust GitHub Pages.
+trust GitHub Pages. It is a personal local helper kept out of the repo (gitignored), so
+it won't appear in a fresh clone — use `bundle exec jekyll serve` below for that.
 
 Or, with Ruby + Jekyll installed, use the real builder:
 

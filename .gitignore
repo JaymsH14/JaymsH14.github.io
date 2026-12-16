@@ -8,3 +8,4 @@ Thumbs.db
 
 # Local tooling / editor config (not part of the published site)
 .claude/
+tools/
