@@ -271,6 +271,8 @@ const STARTER_TEMPLATES = {
     "I have a manual, repetitive workflow I'd like to automate end to end. It currently involves [manual steps] across [tools], and I want an AI system to handle the bulk of it and hand off cleanly to my team.",
   "assessment":
     "I'm not sure where AI fits in my business or whether it's the right tool. I'd like a free, no-pressure diagnostic to identify real opportunities and get a realistic picture of what's possible and what it would cost.",
+  "challenge":
+    "I have a problem that isn't one of your examples.\n\nWhat's happening: \nHow often it happens, and who it affects: \nHow we handle it today: \nWhat a good result would look like: ",
   "hosp-events":
     "I run a hospitality venue and want to capture more event and group revenue. Inquiries arrive across phone, email, Instagram, and web, and too many slip through. I'd like a system that responds instantly, qualifies against my rules, recommends a package, and tracks every lead.",
   "hosp-inventory":

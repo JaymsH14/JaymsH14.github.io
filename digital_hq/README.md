@@ -9,6 +9,8 @@ A small pixel-art game on the DigitalStone AI site. Visitors walk through an off
 3. **Game.** At **PLAY** the visitor makes three or four decisions an AI would make, then sees the point and a before and after.
 4. **Numbers.** **YOUR NUMBERS** has examples to click, plain labels and a sentence saying what the result means. It saves a PDF. **HOW IT WORKS** shows the steps behind the scenes. Both lead to the contact form with a matching message started.
 
+Visitors whose problem isn't shown can tell Maya "Something else", or use the last tile in the Offices panel. That opens the contact form with prompts (`starter=challenge`).
+
 | Office | Problem | The challenge | What the visitor sees change |
 | --- | --- | --- | --- |
 | AI Receptionist | We miss phone calls | Answer the night line | What each caller gets with and without AI |
@@ -28,8 +30,9 @@ All results come from simple simulations with sample data. They are estimates, n
 | `game/main.js` | Game loop, movement, camera, doors, conversations |
 | `game/rooms.js` | Room layouts and furniture positions |
 | `game/offices.js` | All dialogue, challenge rounds and office wording |
+| `game/briefs.js`, `report.js` | What the two-page PDF says, and how it is drawn |
 | `game/models.js` | The calculations behind every result |
-| `game/panels.js`, `report.js`, `explain.js` | Map, numbers, PDF and how it works |
+| `game/panels.js`, `explain.js` | Map, numbers and how it works |
 | `game/ui.js`, `pixels.js`, `people.js`, `art.js` | Dialogue boxes, pixel font, characters and props, all drawn in code |
 | `tests/verify.mjs` | Checks rooms, wording and calculations |
 | `service/` | Optional live demo and event counts. Not deployed; the game works without it. |

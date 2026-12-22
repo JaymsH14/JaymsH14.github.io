@@ -4,7 +4,7 @@ import { art, buildConsole, screens } from "./art.js";
 import { cast } from "./people.js";
 import { T, officeIds, openTile, plate, rooms, themes } from "./rooms.js";
 import { guide, offices, problems } from "./offices.js";
-import { contactUrl, openBlueprint, openInfo, openMap, openNumbers, panelOpen, samplePain, sampleProof, track } from "./panels.js";
+import { challengeUrl, contactUrl, openBlueprint, openInfo, openMap, openNumbers, panelOpen, samplePain, sampleProof, track } from "./panels.js";
 import * as ui from "./ui.js";
 
 const canvas = document.querySelector("#game");
@@ -220,13 +220,20 @@ async function maya() {
     await ui.say(me, guide.welcome);
     await ui.say(me, guide.how, { title: "How it works", lines: guide.steps });
   } else await ui.say(me, guide.back);
-  const picked = await ui.ask(me, guide.choose, [...officeIds.map(id => problems[id]), "Just looking around"]);
+  const picked = await ui.ask(me, guide.choose, [...officeIds.map(id => problems[id]), guide.other, "Just looking around"]);
+  if (picked === officeIds.length) { await challengeUs(me); return; }
   const id = officeIds[picked];
   if (!id) { await ui.say(me, "Take your time! Press the INFO button under any sign to see what's inside."); return; }
   const go = await ui.ask(me, `We can help with that. ${offices[id].solution} Shall I take you there?`, ["Yes, take me", "I'll walk"]);
   if (go === 0) { travel(id); return; }
   chosen = id;
   await ui.say(me, `It's the ${themes[id].sign.join(" ")} door. I've marked it for you. Ask for ${themes[id].host}.`);
+}
+
+/** For visitors whose problem isn't behind any door. */
+async function challengeUs(me) {
+  await ui.say(me, guide.challenge, { title: "Good signs AI can help", lines: guide.signs });
+  if (await ui.ask(me, guide.invite, ["Yes, tell you about it", "Not right now"]) === 0) location.href = challengeUrl;
 }
 
 async function sam() {

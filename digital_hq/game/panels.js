@@ -25,6 +25,7 @@ function el(tag, props = {}, ...children) {
 }
 
 export const contactUrl = id => `/contact/?starter=${encodeURIComponent(demos[id].contact)}`;
+export const challengeUrl = "/contact/?starter=challenge";
 export const defaults = id => Object.fromEntries(demos[id].fields.map(field => [field.name, field.value]));
 const valuesFor = id => saved[id] ??= defaults(id);
 
@@ -68,7 +69,8 @@ export function openMap({ visit, current, finished }) {
     if (id === current) button.setAttribute("aria-current", "true");
     button.addEventListener("click", () => { dialog.close(); visit(id); });
     return el("li", {}, button);
-  }));
+  }), el("li", { className: "wide" }, el("a", { href: challengeUrl },
+    el("strong", {}, "Something else?"), el("em", {}, "Bring us a challenge"), el("span", {}, "These six are only examples. Tell us your problem, and we'll tell you honestly whether AI can help."))));
   const lobby = el("button", { type: "button", className: "button" }, "Go to the lobby");
   lobby.addEventListener("click", () => { dialog.close(); visit("lobby"); });
   open("Where to?", "Pick the problem that sounds like yours and go straight there.", "#1f62ab", list,

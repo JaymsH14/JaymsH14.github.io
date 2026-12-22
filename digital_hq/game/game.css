@@ -60,8 +60,9 @@ html:not(.playing) :is(#game, #pad, #hint, #open-map) { display: none; }
 #panel .actions .note { flex-basis: 100%; margin: 0; }
 #panel summary { cursor: pointer; padding: 6px 0; color: var(--blue); font-weight: 700; }
 .offices { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
-.offices button { display: grid; align-content: start; gap: 2px; width: 100%; height: 100%; padding: 10px 14px; border: 2px solid var(--ink); border-left: 10px solid var(--accent); border-radius: 8px; background: #fff; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.offices button:hover, .offices button[aria-current] { background: #eef5ff; }
+.offices :is(button, a) { display: grid; align-content: start; gap: 2px; width: 100%; height: 100%; padding: 10px 14px; border: 2px solid var(--ink); border-left: 10px solid var(--accent); border-radius: 8px; background: #fff; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.offices :is(button, a):hover, .offices button[aria-current] { background: #eef5ff; }
+.offices .wide { grid-column: 1 / -1; } .offices a { border-style: dashed; border-left-style: solid; text-decoration: none; --accent: var(--blue); }
 .offices strong { color: var(--accent); } .offices em { font-style: normal; font-weight: 600; } .offices span { font-size: 14px; } .offices .tick { color: #2f7d54; }
 
 .story { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; }

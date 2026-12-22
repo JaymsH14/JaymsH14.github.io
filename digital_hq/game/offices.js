@@ -242,10 +242,15 @@ export const guide = {
   how: "Here's how it works. You don't need to know anything about AI.",
   steps: ["1. Pick a problem you have", "2. Play the short game", "3. Try your own numbers"],
   choose: "Which of these sounds most like your week?",
+  other: "Something else",
+  challenge: "I was hoping you'd say that! We like a challenge, and these six doors are only examples. If it eats up time or loses you customers, AI can often help.",
+  signs: ["It happens again and again", "It takes hours, or loses sales", "You can explain what a good result looks like"],
+  invite: "Tell us about it, and we'll give you an honest answer on whether AI is the right tool. Want to do that now?",
   back: "Welcome back! Which problem would you like to look at next?",
   sam: [
     "I'm Sam. Not sure where to start? Talk to Maya at the desk. She'll point you to the right door.",
     "Not sure which door is yours? Press the INFO button under any sign. It explains the office in plain words.",
+    "Don't see your problem on any door? Tell Maya it's something else. We like a challenge.",
     "You'll notice every office works the same way: AI does the everyday part, and people make the decisions that matter.",
   ],
 };
