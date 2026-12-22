@@ -341,12 +341,12 @@ function initContactForm() {
       if (res.ok) {
         _showFormSuccess();
       } else {
-        _showFormSubmitError(form, "Something went wrong. Please try again.");
+        _showFormSubmitError(form, `Something went wrong. Please try again, or email ${form.dataset.email}.`);
         submit.textContent = "Send message ›";
         submit.disabled = false;
       }
     } catch {
-      _showFormSubmitError(form, "Network error. Please check your connection and try again.");
+      _showFormSubmitError(form, `Network error. Please check your connection and try again, or email ${form.dataset.email}.`);
       submit.textContent = "Send message ›";
       submit.disabled = false;
     }

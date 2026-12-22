@@ -378,6 +378,7 @@
 @media (max-width: 767px) {
   .footer-top   { grid-template-columns: 1fr; gap: 32px; }
   .footer-cols  { grid-template-columns: repeat(2, 1fr); }
+  .footer-col:last-child { grid-column: 1 / -1; }
   .footer-brand { max-width: 100%; }
   .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
 }
