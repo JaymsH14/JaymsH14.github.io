@@ -9,3 +9,7 @@ Thumbs.db
 # Local tooling / editor config (not part of the published site)
 .claude/
 tools/
+
+# Private planning notes and reference pictures (this repo is public)
+digital_hq/DigitalStoneAI_Interactive_HQ_Concept.md
+digital_hq/sample looks/

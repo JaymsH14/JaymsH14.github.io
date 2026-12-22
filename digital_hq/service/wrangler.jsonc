@@ -1,0 +1,14 @@
+{
+  "name": "digitalstone-hq",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-21",
+  "vars": { "ALLOWED_ORIGINS": "https://www.digitalstoneai.com" },
+  "ai": { "binding": "AI" },
+  "ratelimits": [
+    { "name": "LIVE_LIMIT", "namespace_id": "40101", "simple": { "limit": 6, "period": 60 } },
+    { "name": "EVENT_LIMIT", "namespace_id": "40102", "simple": { "limit": 45, "period": 60 } }
+  ],
+  "durable_objects": { "bindings": [{ "name": "BUDGET", "class_name": "DailyBudget" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["DailyBudget"] }],
+  "analytics_engine_datasets": [{ "binding": "METRICS", "dataset": "digital_hq_events" }]
+}

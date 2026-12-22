@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1b1830">
+  <title>{{ page.title }}</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="{{ site.url }}{{ page.permalink }}">
+  <meta property="og:title" content="{{ page.title }}">
+  <meta property="og:description" content="{{ page.description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ site.url }}{{ page.permalink }}">
+  <meta property="og:image" content="{{ site.url }}/digital_hq/game/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Digital HQ lobby, a pixel-art office with a door for each AI service.">
+  <meta property="og:site_name" content="DigitalStone AI">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/logo/apple-touch-icon.png">
+  <link rel="stylesheet" href="/digital_hq/game/game.css?v=1">
+  <!-- Raise every ?v= together when a game file changes, so browsers never mix versions. -->
+  <script type="importmap">
+  { "imports": {
+    "/digital_hq/game/art.js": "/digital_hq/game/art.js?v=1",
+    "/digital_hq/game/explain.js": "/digital_hq/game/explain.js?v=1",
+    "/digital_hq/game/models.js": "/digital_hq/game/models.js?v=1",
+    "/digital_hq/game/offices.js": "/digital_hq/game/offices.js?v=1",
+    "/digital_hq/game/panels.js": "/digital_hq/game/panels.js?v=1",
+    "/digital_hq/game/people.js": "/digital_hq/game/people.js?v=1",
+    "/digital_hq/game/pixels.js": "/digital_hq/game/pixels.js?v=1",
+    "/digital_hq/game/report.js": "/digital_hq/game/report.js?v=1",
+    "/digital_hq/game/rooms.js": "/digital_hq/game/rooms.js?v=1",
+    "/digital_hq/game/ui.js": "/digital_hq/game/ui.js?v=1"
+  } }
+  </script>
+  <script type="module" src="/digital_hq/game/main.js?v=1"></script>
+  {% include analytics.html %}
+</head>
+<body data-room="{{ page.room }}" data-live-url="{{ site.hq_live_knowledge_url }}" data-analytics-url="{{ site.hq_analytics_url }}">
+  <header id="hud">
+    <a class="brand" href="/" aria-label="Back to the DigitalStone AI website"><img src="/digital_hq/game/logo.png" width="24" height="24" alt="">Exit</a>
+    <div>
+      <button type="button" id="open-map">Offices</button>
+      <a href="/contact/">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <canvas id="game" role="img" aria-label="Digital HQ, a walkable pixel-art office. Use the Offices button to go straight to any demo."></canvas>
+    <section id="fallback">
+      <h1>{{ page.heading }}</h1>
+      <p>{{ page.description }}</p>
+      <ul>
+        <li><a href="/digital-hq/receptionist/">AI Receptionist</a>: answer calls after hours.</li>
+        <li><a href="/digital-hq/event-inquiry/">Event Inquiries</a>: sort requests before leads go cold.</li>
+        <li><a href="/digital-hq/knowledge/">Business Knowledge</a>: answer questions from your own documents.</li>
+        <li><a href="/digital-hq/automation/">Task Automation</a>: move routine work and flag exceptions.</li>
+        <li><a href="/digital-hq/cloud-operations/">Cloud Operations</a>: keep systems running under pressure.</li>
+        <li><a href="/digital-hq/vision/">Computer Vision</a>: turn footage into a short list of alerts.</li>
+      </ul>
+      <noscript><p>The game needs JavaScript. You can still <a href="/services/">read about our services</a> or <a href="/contact/">contact us</a>.</p></noscript>
+    </section>
+  </main>
+
+  <p id="hint"><span class="for-keys">Arrow keys or WASD to walk. Shift to run. E to talk.</span><span class="for-touch">Tap where you want to go, or use the pad.</span></p>
+  <div id="pad">
+    <div class="cross">
+      <button type="button" data-dir="up" aria-label="Up">&#9650;</button>
+      <button type="button" data-dir="left" aria-label="Left">&#9664;</button>
+      <button type="button" data-dir="right" aria-label="Right">&#9654;</button>
+      <button type="button" data-dir="down" aria-label="Down">&#9660;</button>
+    </div>
+    <button type="button" data-act aria-label="Interact">A</button>
+  </div>
+  <dialog id="panel" aria-labelledby="panel-title"></dialog>
+  <p id="live" class="hidden" aria-live="polite"></p>
+</body>
+</html>

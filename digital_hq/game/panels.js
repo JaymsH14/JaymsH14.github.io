@@ -1,0 +1,244 @@
+/** HTML panels over the game: the office map, "your numbers", and the blueprint. */
+import { demos, formatMetric, questions, runDemo } from "./models.js";
+import { explainStep } from "./explain.js";
+import { offices, problems } from "./offices.js";
+import { officeIds, themes } from "./rooms.js";
+import { cast } from "./people.js";
+
+const dialog = document.querySelector("#panel");
+const { liveUrl, analyticsUrl } = document.body.dataset;
+const saved = {};
+let pdfUrl;
+
+/** Aggregate event counts only. Nothing is sent unless an endpoint is configured. */
+export function track(demo, event) {
+  if (!analyticsUrl) return;
+  fetch(analyticsUrl, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ demo, event }), keepalive: true, credentials: "omit",
+  }).catch(() => {});
+}
+
+function el(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children);
+  return node;
+}
+
+export const contactUrl = id => `/contact/?starter=${encodeURIComponent(demos[id].contact)}`;
+export const defaults = id => Object.fromEntries(demos[id].fields.map(field => [field.name, field.value]));
+const valuesFor = id => saved[id] ??= defaults(id);
+
+const reader = (id, values = defaults(id)) => {
+  const { metrics } = runDemo(demos[id], values);
+  return label => metrics.find(item => item.label === label);
+};
+export const samplePain = id => offices[id].pain(reader(id));
+
+/** The before and after card that closes each challenge. */
+export function sampleProof(id) {
+  const { proof, columns } = offices[id];
+  const { baseline, assisted } = reader(id)(proof.metric);
+  return { title: "Sample result", scene: "compare", label: proof.label, columns, before: baseline, after: assisted };
+}
+
+function open(title, intro, accent, ...content) {
+  const close = el("button", { type: "button", className: "close", ariaLabel: "Close" }, "×");
+  close.addEventListener("click", () => dialog.close());
+  dialog.style.setProperty("--accent", accent);
+  dialog.replaceChildren(el("header", {}, el("h2", { id: "panel-title", tabIndex: -1 }, title), close), el("div", { className: "body" }, ...intro ? [el("p", { className: "intro" }, intro)] : [], ...content));
+  if (!dialog.open) dialog.showModal();
+  dialog.querySelector("h2").focus();
+  dialog.querySelector(".body").scrollTop = 0;
+}
+dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
+
+const contactLink = id => {
+  const link = el("a", { className: "button primary", href: contactUrl(id) }, "Talk to us about this");
+  link.addEventListener("click", () => track(id, "contact_click"));
+  return link;
+};
+
+/* ---------- Office map ---------- */
+export function openMap({ visit, current, finished }) {
+  const list = el("ul", { className: "offices" }, ...officeIds.map(id => {
+    const button = el("button", { type: "button" },
+      el("strong", {}, themes[id].name, finished.has(id) ? el("span", { className: "tick" }, " ✓ played") : ""),
+      el("em", {}, `“${problems[id]}”`), el("span", {}, offices[id].solution));
+    button.style.setProperty("--accent", themes[id].shade);
+    if (id === current) button.setAttribute("aria-current", "true");
+    button.addEventListener("click", () => { dialog.close(); visit(id); });
+    return el("li", {}, button);
+  }));
+  const lobby = el("button", { type: "button", className: "button" }, "Go to the lobby");
+  lobby.addEventListener("click", () => { dialog.close(); visit("lobby"); });
+  open("Where to?", "Pick the problem that sounds like yours and go straight there.", "#1f62ab", list,
+    el("p", { className: "actions" }, lobby, el("a", { className: "button", href: "/contact/" }, "Talk to DigitalStone")),
+    el("p", { className: "note" }, "Walk with the arrow keys or WASD, or tap where you want to go. Hold Shift to run. Press E to talk, Escape to stop, and M for this map."));
+}
+
+/* ---------- Door info ---------- */
+export function openInfo(id, enter) {
+  const { problem, solution, shows, how } = offices[id];
+  const go = el("button", { type: "button", className: "button primary" }, "Go inside");
+  const stay = el("button", { type: "button", className: "button" }, "Stay in the lobby");
+  go.addEventListener("click", () => { dialog.close(); enter(); });
+  stay.addEventListener("click", () => dialog.close());
+  const story = [["The problem", problem], ["The solution", solution], ["What the game shows", shows], ["How to play", how]]
+    .map(([title, text]) => el("section", {}, el("h3", {}, title), el("p", {}, text)));
+  open(themes[id].name, `For teams who say: “${problems[id]}.”`, themes[id].shade,
+    el("div", { className: "story" }, ...story),
+    el("p", { className: "actions" }, go, stay));
+}
+
+/* ---------- Your numbers ---------- */
+function fieldControl(field, values, update, help) {
+  const control = el(field.options ? "select" : "input", { name: field.name });
+  if (field.options) for (const [value, text] of Object.entries(field.options)) control.add(new Option(text, value));
+  else Object.assign(control, { type: "number", inputMode: "numeric", min: field.min, max: field.max, step: 1, required: true });
+  control.value = values[field.name];
+  control.addEventListener("input", () => {
+    if (!control.reportValidity()) return;
+    values[field.name] = field.options ? control.value : Number(control.value);
+    update();
+  });
+  const label = el("label", {}, field.label, control);
+  if (field.unit === "slider") {
+    control.type = "range";
+    const value = el("output", {}, `${control.value}%`);
+    label.insertBefore(value, control);
+    control.addEventListener("input", () => { value.textContent = `${control.value}%`; });
+  }
+  if (help) label.append(el("small", {}, help));
+  return label;
+}
+
+function resultRow(item, columns) {
+  const max = Math.max(item.baseline, item.assisted, 1);
+  const bar = (label, value, className) => {
+    const fill = el("i", { className });
+    fill.style.width = `${value / max * 100}%`;
+    return el("div", { className: "bar" }, el("span", {}, label), el("b", {}, formatMetric(value, item.unit)), el("span", { className: "track" }, fill));
+  };
+  return el("section", {}, el("h4", {}, item.label), bar(columns[0], item.baseline, "before"), bar(columns[1], item.assisted, "after"));
+}
+
+/** The vision clip, picture by picture, so the effect of the alert rule is easy to see. */
+function pictureStrip({ trace }, { threshold }) {
+  return el("ol", { className: "pictures" }, ...trace.map((step, index) => {
+    const { score, targetInFrame, review } = step.details;
+    const alert = score >= threshold;
+    const [text, tone] = review ? ["Person checks", "check"] : alert ? targetInFrame ? ["Alert", "good"] : ["False alarm", "bad"] : targetInFrame ? ["Missed", "bad"] : ["Quiet", "quiet"];
+    return el("li", { className: tone }, el("span", {}, `Picture ${index + 1}`), el("b", {}, targetInFrame ? "Someone there" : "Nobody there"), el("span", {}, `Score ${score}%`), el("em", {}, text));
+  }));
+}
+
+export function openNumbers(id) {
+  const demo = demos[id];
+  const office = offices[id];
+  const values = valuesFor(id);
+  const headline = el("p", { className: "headline", role: "status" });
+  const results = el("div", { className: "results" });
+  const status = el("p", { className: "note", role: "status" });
+  const note = el("p", { className: "note" });
+  const sample = el("p", { className: "note" });
+  const pictures = el("div");
+  const save = el("button", { type: "button", className: "button" }, "Save as PDF");
+  let run;
+
+  const update = () => {
+    const result = runDemo(demo, values);
+    run = { id, demo, values: { ...values }, result, columns: office.columns };
+    headline.textContent = office.means(reader(id, values));
+    sample.textContent = result.sample ? `The AI would say: “${result.sample}”` : "";
+    pictures.replaceChildren(...id === "vision" ? [pictureStrip(result, values)] : []);
+    results.replaceChildren(...result.metrics.map(item => resultRow(item, office.columns)));
+    note.textContent = `These are estimates, not a promise. How it’s worked out: ${result.note}`;
+    status.textContent = "";
+  };
+  const main = office.main.map(name => demo.fields.find(field => field.name === name));
+  const rest = demo.fields.filter(field => !main.includes(field));
+  const controls = fields => fields.map(field => fieldControl(field, values, update, office.help[field.name]));
+  const form = el("form", {}, ...controls(main));
+  if (rest.length) form.append(el("details", {}, el("summary", {}, office.more ?? "More settings"), ...controls(rest), sample));
+  form.addEventListener("submit", event => event.preventDefault());
+
+  const presets = office.presets.map(([label, changes]) => {
+    const button = el("button", { type: "button", className: "button" }, label);
+    button.addEventListener("click", () => {
+      Object.assign(values, defaults(id), changes);
+      for (const control of form.elements) if (control.name) control.value = values[control.name];
+      for (const output of form.querySelectorAll("output")) output.textContent = `${output.nextElementSibling.value}%`;
+      update();
+    });
+    return button;
+  });
+  const guideRow = el("div", { className: "guide" }, el("img", { src: cast[themes[id].host].portrait.toDataURL(), alt: "", width: 80, height: 80 }),
+    el("div", {}, el("strong", {}, themes[id].host), el("p", {}, office.point),
+      el("p", { className: "note" }, id === "vision" ? "Try an example below, then move the slider yourself." : "Try an example below, then type in your own numbers. The grey bar is today. The colored bar is after.")));
+
+  save.addEventListener("click", async () => {
+    save.disabled = true;
+    status.textContent = "Preparing your PDF…";
+    try {
+      const { makeReport } = await import("./report.js");
+      const blob = await makeReport(run);
+      if (pdfUrl) URL.revokeObjectURL(pdfUrl);
+      pdfUrl = URL.createObjectURL(blob);
+      el("a", { href: pdfUrl, download: `digitalstone-ai-${id}-report.pdf` }).click();
+      status.replaceChildren("Your PDF is ready. ", el("a", { href: pdfUrl, target: "_blank" }, "Open it"));
+    } catch {
+      status.textContent = "The PDF could not be prepared. Try again.";
+    } finally {
+      save.disabled = false;
+    }
+  });
+
+  update();
+  open("Your numbers", "", themes[id].shade, guideRow,
+    el("div", { className: "presets" }, el("strong", {}, "Try an example:"), ...presets),
+    headline, el("div", { className: "split" }, form, el("div", {}, pictures, results)),
+    el("div", { className: "actions" }, contactLink(id), save, status), note, ...(id === "knowledge" && liveUrl ? [liveSample()] : []));
+}
+
+/** Optional hosted example. It only appears when a live endpoint is configured. */
+function liveSample() {
+  const select = el("select", { ariaLabel: "Sample question" });
+  for (const [value, text] of Object.entries(questions)) select.add(new Option(text, value));
+  const submit = el("button", { type: "submit", className: "button" }, "Ask the live model");
+  const answer = el("p", { role: "status" });
+  const form = el("form", { className: "live" }, el("h3", {}, "Try it live"), select, submit, answer);
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    submit.disabled = true;
+    answer.textContent = "Asking…";
+    try {
+      const response = await fetch(liveUrl, {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: select.value }), signal: AbortSignal.timeout(12000),
+      });
+      if (!response.ok) throw new Error("Live service unavailable");
+      const output = await response.json();
+      answer.textContent = output.citation ? `${output.answer} Source: ${output.citation}.` : output.answer;
+    } catch {
+      answer.textContent = "The live model is unavailable right now. The simulation above still works.";
+    } finally {
+      submit.disabled = false;
+    }
+  });
+  return form;
+}
+
+/* ---------- Blueprint ---------- */
+export function openBlueprint(id) {
+  track(id, "engineer_view");
+  const demo = demos[id];
+  const values = valuesFor(id);
+  const { trace } = runDemo(demo, values);
+  const steps = el("ol", { className: "steps" }, ...trace.map(step => el("li", {}, el("strong", {}, step.stage), el("p", {}, explainStep(step, values)), el("p", { className: "note" }, `In this run: ${step.message}`))));
+  const numbers = el("button", { type: "button", className: "button" }, "Try your numbers");
+  numbers.addEventListener("click", () => openNumbers(id));
+  open("How it works", "This is what the AI does behind the scenes, one step at a time. It's a simulation that uses the settings from Your numbers.", themes[id].shade, steps,
+    el("details", {}, el("summary", {}, "Technical log"), el("pre", { tabIndex: 0 }, JSON.stringify(trace, null, 2))),
+    el("p", { className: "actions" }, contactLink(id), numbers, el("a", { className: "button", href: demo.reference.href }, demo.reference.label)));
+}
+
+export const panelOpen = () => dialog.open;
