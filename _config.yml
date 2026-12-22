@@ -19,6 +19,10 @@ cloudflare_analytics_token: "fa136ea9d6174638b8dc4ffe4a477941"
 # flow across the site (contact page + CTAs).
 calendly_url: ""
 
+# Optional endpoints from the separate Digital HQ Worker. Keep empty until deployed.
+hq_live_knowledge_url: ""
+hq_analytics_url: ""
+
 plugins:
   - jekyll-sitemap
 
@@ -30,4 +34,7 @@ exclude:
   - .claude/
   - tools/
   - _preview/
+  - digital_hq/README.md
+  - digital_hq/service/
+  - digital_hq/tests/
   - "*.py"

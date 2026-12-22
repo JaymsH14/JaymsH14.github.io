@@ -202,6 +202,14 @@ function initCaseModule(root) {
       }
     });
   });
+
+  const openLinkedPanel = () => {
+    const panel = document.getElementById(window.location.hash.slice(1));
+    if (!panel?.matches(".case-panel") || !root.contains(panel)) return;
+    _switchCasePanel(root, panel.dataset.case);
+  };
+  openLinkedPanel();
+  window.addEventListener("hashchange", openLinkedPanel);
 }
 
 function _switchCasePanel(root, caseId) {
@@ -307,6 +315,12 @@ function initContactForm() {
         _clearFieldError(detailsField);
       }
     });
+
+    const starter = new URLSearchParams(window.location.search).get("starter");
+    if (Object.hasOwn(STARTER_TEMPLATES, starter) && !starterSelect.value && !detailsField.value) {
+      starterSelect.value = starter;
+      detailsField.value = STARTER_TEMPLATES[starter];
+    }
   }
 
   form.addEventListener("submit", async (e) => {

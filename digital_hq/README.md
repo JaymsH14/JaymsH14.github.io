@@ -1,0 +1,52 @@
+# Digital HQ
+
+A small pixel-art game on the DigitalStone AI site. Visitors walk through an office, play a short challenge for each service, then try the result with their own numbers. It lives at `/digital-hq/`.
+
+## How a visit works
+
+1. **Lobby.** Maya explains the place, asks which problem sounds familiar, then takes the visitor there or marks the door. Each door has an INFO button that explains the office in plain words. The kiosk and the Offices button open a map.
+2. **Briefing.** On a first visit the specialist explains four things before anything else: the problem (a sample business with figures), the solution, what the game shows, and how to play.
+3. **Game.** At **PLAY** the visitor makes three or four decisions an AI would make, then sees the point and a before and after.
+4. **Numbers.** **YOUR NUMBERS** has examples to click, plain labels and a sentence saying what the result means. It saves a PDF. **HOW IT WORKS** shows the steps behind the scenes. Both lead to the contact form with a matching message started.
+
+| Office | Problem | The challenge | What the visitor sees change |
+| --- | --- | --- | --- |
+| AI Receptionist | We miss phone calls | Answer the night line | What each caller gets with and without AI |
+| Event Inquiries | Requests pile up | Sort requests against house rules | Rule checks on each request, and the reply it leads to |
+| Business Knowledge | Same questions daily | Pick the source that proves the answer | The pages the AI found, and the one behind each answer |
+| Task Automation | Too much busywork | Process, skip, or ask a manager | Why each decision matters, with a count on the wall |
+| Cloud Operations | Our website goes down | Respond to a traffic spike | Visitors turned away, until extra servers let everyone in |
+| Computer Vision | Too much footage | Alert, review, or ignore | What their own alert rule catches and misses |
+
+All results come from simple simulations with sample data. They are estimates, not promises.
+
+## Files
+
+| Path | Purpose |
+| --- | --- |
+| `pages/` | One small page per address. `_shell.html` is the shared page. |
+| `game/main.js` | Game loop, movement, camera, doors, conversations |
+| `game/rooms.js` | Room layouts and furniture positions |
+| `game/offices.js` | All dialogue, challenge rounds and office wording |
+| `game/models.js` | The calculations behind every result |
+| `game/panels.js`, `report.js`, `explain.js` | Map, numbers, PDF and how it works |
+| `game/ui.js`, `pixels.js`, `people.js`, `art.js` | Dialogue boxes, pixel font, characters and props, all drawn in code |
+| `tests/verify.mjs` | Checks rooms, wording and calculations |
+| `service/` | Optional live demo and event counts. Not deployed; the game works without it. |
+
+## Working on it
+
+```
+python tools/preview.py --port 8123
+node digital_hq/tests/verify.mjs
+```
+
+`tools/preview.py` is a local helper and is not in the repository. With Ruby installed, `jekyll serve` works too.
+
+- **Change wording:** edit `game/offices.js`. The pixel font covers plain keyboard characters only; the tests catch anything else.
+- **After any change in `game/`:** raise every `?v=` in `pages/_shell.html` to the same new number so browsers load the new files.
+- **Live demo:** deploy `service/worker.mjs`, then set `hq_live_knowledge_url` and `hq_analytics_url` in `_config.yml`.
+
+Only `game/` and the pages are published. The README, tests and service are excluded in `_config.yml`. The concept brief and sample pictures stay on the owner's computer through `.gitignore`.
+
+`game/vendor/` holds pdf-lib (MIT, licence included).
