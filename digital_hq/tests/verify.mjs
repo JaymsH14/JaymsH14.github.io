@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { demos, runDemo } from "../game/models.js";
 import { explainStep } from "../game/explain.js";
+import { briefs } from "../game/briefs.js";
 import { guide, offices, problems } from "../game/offices.js";
 import { officeIds, openTile, rooms, themes } from "../game/rooms.js";
 import worker, { DailyBudget } from "../service/worker.mjs";
@@ -47,7 +48,7 @@ for (const room of Object.values(rooms)) {
 assert.deepEqual(officeIds.toSorted(), Object.keys(demos).toSorted());
 console.log("PASS Rooms: every door, station and person can be reached, and doors lead to clear tiles");
 
-const spoken = [...Object.values(problems), guide.welcome, guide.how, ...guide.steps, guide.choose, guide.back, ...guide.sam, ...Object.values(themes).flatMap(theme => [...theme.sign, theme.name])];
+const spoken = [...Object.values(problems), guide.welcome, guide.how, ...guide.steps, guide.choose, guide.other, guide.challenge, ...guide.signs, guide.invite, guide.back, ...guide.sam, ...Object.values(themes).flatMap(theme => [...theme.sign, theme.name])];
 for (const id of officeIds) {
   const { rounds, main, problem, pain, solution, shows, how, steps, lesson, result, proof, presets, means, help } = offices[id];
   const metrics = values => label => run(id, values).metrics.find(metric => metric.label === label);
@@ -74,6 +75,18 @@ offices.vision.rounds.at(-1).after.forEach(({ lines }, index) => {
   if (lines[2]) assert.equal(lines[2], `Checked by a person: ${get(result, "Pictures a person checks")}`);
 });
 console.log("PASS Challenges: text is drawable and event answers match the simulation");
+
+for (const id of officeIds) {
+  const { story, stakes, gain, flow, people, needs, first, sample = [] } = briefs[id];
+  for (const name of sample) assert.ok(demos[id].fields.some(field => field.name === name), `${id} has ${name}`);
+  for (const [, changes] of [["defaults", {}], ...offices[id].presets]) {
+    const values = { ...Object.fromEntries(demos[id].fields.map(field => [field.name, field.value])), ...changes };
+    const find = label => run(id, changes).metrics.find(metric => metric.label === label);
+    const copy = [story(values, find), stakes, gain(find, values).text, first, ...people, ...needs, ...flow(values).flatMap(Object.values)];
+    for (const text of copy) assert.doesNotMatch(text, /undefined|NaN|\$\{|--/, `${id} report: ${text}`);
+  }
+}
+console.log("PASS Reports: every office has a full brief that reads correctly with each example");
 
 const shell = readFileSync(new URL("../pages/_shell.html", import.meta.url), "utf8");
 for (const file of readdirSync(new URL("../game/", import.meta.url)).filter(name => name.endsWith(".js"))) {
