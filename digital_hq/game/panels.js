@@ -6,7 +6,7 @@ import { officeIds, themes } from "./rooms.js";
 import { cast } from "./people.js";
 
 const dialog = document.querySelector("#panel");
-const { liveUrl, analyticsUrl } = document.body.dataset;
+const { liveUrl, analyticsUrl, email } = document.body.dataset;
 const saved = {};
 let pdfUrl;
 
@@ -73,6 +73,7 @@ export function openMap({ visit, current, finished }) {
   lobby.addEventListener("click", () => { dialog.close(); visit("lobby"); });
   open("Where to?", "Pick the problem that sounds like yours and go straight there.", "#1f62ab", list,
     el("p", { className: "actions" }, lobby, el("a", { className: "button", href: "/contact/" }, "Talk to DigitalStone")),
+    el("p", {}, "Prefer email? Write to ", el("a", { href: `mailto:${email}` }, email), "."),
     el("p", { className: "note" }, "Walk with the arrow keys or WASD, or tap where you want to go. Hold Shift to run. Press E to talk, Escape to stop, and M for this map."));
 }
 

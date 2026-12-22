@@ -36,7 +36,7 @@ description: >-
           <h2 class="form-title">Let's talk.</h2>
           <p class="form-intro">We reply within one business day. Everything you share stays between us.</p>
 
-          <form class="contact-form" action="https://formspree.io/f/mkokvqzz" method="POST" novalidate>
+          <form class="contact-form" action="https://formspree.io/f/mkokvqzz" method="POST" data-email="{{ site.contact_email }}" novalidate>
             <input type="hidden" name="_subject" value="New project inquiry — DigitalStone AI">
 
             <!-- Name + Email -->
@@ -145,8 +145,18 @@ description: >-
 
         <div class="find-me-card">
           <p class="find-me-label">You can also find me</p>
-          <p class="find-me-intro">The form is the fastest way to start a project. If you'd rather connect first, reach me on LinkedIn or follow along as we build DigitalStone AI in the open.</p>
+          <p class="find-me-intro">The form is the fastest way to start a project. If you'd rather connect first, send me an email, reach me on LinkedIn, or follow along as we build DigitalStone AI in the open.</p>
           <ul class="find-me-links" role="list" aria-label="DigitalStone AI elsewhere">
+            <li>
+              <a href="mailto:{{ site.contact_email }}" class="find-me-row">
+                <span class="find-me-icon"><svg aria-hidden="true" focusable="false"><use href="#icon-email"></use></svg></span>
+                <span class="find-me-text">
+                  <span class="find-me-name">Email</span>
+                  <span class="find-me-sub">{{ site.contact_email }}</span>
+                </span>
+                <span class="find-me-arrow" aria-hidden="true">›</span>
+              </a>
+            </li>
             <li>
               <a href="https://www.linkedin.com/in/jayms-henson/" target="_blank" rel="noreferrer" class="find-me-row" aria-label="Jayms Henson on LinkedIn" data-social="linkedin">
                 <span class="find-me-icon"><svg aria-hidden="true" focusable="false"><use href="#icon-linkedin"></use></svg></span>

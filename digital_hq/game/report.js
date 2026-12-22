@@ -1,6 +1,7 @@
 import { formatMetric } from "./models.js";
 
 const site = "https://www.digitalstoneai.com";
+const { email } = document.body.dataset;
 let library;
 let logo;
 
@@ -123,6 +124,7 @@ export async function makeReport({ id, demo, values, result, columns }) {
   rule(72);
   draw("DigitalStone AI  /  Contact", 48, 54, 9, bold);
   link(`${site}/contact/`, `${site}/contact/`, 48, 38, 9);
+  link(`mailto:${email}`, email, 318, 38, 9);
   const demoUrl = `${site}/digital-hq/${id}/`;
   link(demoUrl, `Demo: ${demoUrl}`, 48, 25, 8);
 

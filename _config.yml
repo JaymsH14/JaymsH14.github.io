@@ -9,6 +9,9 @@ description: >-
   manual work, capture revenue, and help businesses grow — with deep roots in
   hospitality and proven across legal, wellness, and infrastructure.
 
+# Public contact email, shown across the site, Digital HQ and its PDF reports.
+contact_email: "digitalstoneai@gmail.com"
+
 # Cloudflare Web Analytics — privacy-first, no cookies.
 # Paste the token from your Cloudflare Web Analytics dashboard to switch it on.
 # While this is empty, no analytics script is emitted.
