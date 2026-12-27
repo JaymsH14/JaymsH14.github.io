@@ -191,10 +191,10 @@ description: >-
           <p class="case-label">The problem</p>
           <p class="case-client-profile">Roughly 40% of after-hours inquiries went cold before anyone replied the next morning; prospects had already booked elsewhere. The owner was doing intake manually between appointments, so even daytime leads waited, follow-up was inconsistent, and past clients who could be won back were never contacted. Every missed message was booked revenue walking to a faster competitor.</p>
           <p class="case-label">Stack</p>
-          <div class="case-stack"><span class="stack-tag">n8n</span><span class="stack-tag">Twilio</span><span class="stack-tag">GPT-4o</span><span class="stack-tag">Airtable</span><span class="stack-tag">Calendly API</span></div>
+          <div class="case-stack"><span class="stack-tag">n8n</span><span class="stack-tag">Twilio</span><span class="stack-tag">OpenAI models</span><span class="stack-tag">Airtable</span><span class="stack-tag">Calendly API</span></div>
           <p class="case-label">How it works</p>
           <ol class="case-how">
-            <li><strong>Instant first response.</strong> Any inquiry — form, SMS, or DM — gets an on-brand reply within seconds, day or night, from a GPT-4o agent over Twilio.</li>
+            <li><strong>Instant first response.</strong> Any inquiry — form, SMS, or DM — gets an on-brand reply within seconds, day or night, from an AI agent over Twilio.</li>
             <li><strong>Qualify in conversation.</strong> The agent asks the right questions, captures treatment interest and contact details, and writes a clean record to Airtable.</li>
             <li><strong>Book without a human.</strong> Qualified leads are offered real open slots and booked straight into the calendar through the Calendly API.</li>
             <li><strong>Reactivate the dormant list.</strong> The same system re-engages past clients with tailored follow-ups, turning an idle database into new appointments.</li>
@@ -238,11 +238,11 @@ description: >-
           <p class="case-label">The problem</p>
           <p class="case-client-profile">A packed room felt like success, but the owner couldn't tell which events built a loyal, returning audience versus a one-time crowd that never came back. Sales lived in Square, tickets in Eventbrite, and attendance in nobody's head — three disconnected systems and no time to reconcile them. The result: money quietly lost on events that looked good but didn't pay back, and no data to plan the calendar or negotiate with agents.</p>
           <p class="case-label">Stack</p>
-          <div class="case-stack"><span class="stack-tag">Python</span><span class="stack-tag">Square POS</span><span class="stack-tag">Eventbrite</span><span class="stack-tag">GPT-4o</span><span class="stack-tag">Twilio</span><span class="stack-tag">Airtable</span></div>
+          <div class="case-stack"><span class="stack-tag">Python</span><span class="stack-tag">Square POS</span><span class="stack-tag">Eventbrite</span><span class="stack-tag">OpenAI models</span><span class="stack-tag">Twilio</span><span class="stack-tag">Airtable</span></div>
           <p class="case-label">How it works</p>
           <ol class="case-how">
             <li><strong>Unify the data.</strong> The system pulls sales from Square and tickets from Eventbrite and stitches them to check-in records for a per-event, per-guest picture.</li>
-            <li><strong>Find the patterns.</strong> A GPT-4o analysis agent scores each event on repeat attendance, spend per head, and true margin — separating loyal draws from one-night crowds.</li>
+            <li><strong>Find the patterns.</strong> An AI analysis agent scores each event on repeat attendance, spend per head, and true margin — separating loyal draws from one-night crowds.</li>
             <li><strong>Brief the owner, not a dashboard.</strong> Findings arrive as a five-point SMS brief, so insight lands without a login or a spreadsheet.</li>
             <li><strong>Guide the calendar.</strong> Recommendations flag which formats to book more of and which to cut.</li>
           </ol>
@@ -285,11 +285,11 @@ description: >-
           <p class="case-label">The problem</p>
           <p class="case-client-profile">Each structure took a senior inspector six to eight hours of manual footage review, and output varied by whoever did it — different defect language, different severity calls, different report formats. That inconsistency was a liability risk on regulated work, and the manual bottleneck capped how many contracts the firm could take on. Their best people were spending full days scrubbing video instead of inspecting.</p>
           <p class="case-label">Stack</p>
-          <div class="case-stack"><span class="stack-tag">Python</span><span class="stack-tag">GPT-4V</span><span class="stack-tag">ffmpeg</span><span class="stack-tag">PostgreSQL</span><span class="stack-tag">LangChain</span><span class="stack-tag">n8n</span></div>
+          <div class="case-stack"><span class="stack-tag">Python</span><span class="stack-tag">OpenAI vision models</span><span class="stack-tag">ffmpeg</span><span class="stack-tag">PostgreSQL</span><span class="stack-tag">LangChain</span><span class="stack-tag">n8n</span></div>
           <p class="case-label">How it works</p>
           <ol class="case-how">
             <li><strong>Extract the evidence.</strong> Raw inspection footage is processed with ffmpeg into clean, timestamped frames covering the full structure.</li>
-            <li><strong>Classify with vision.</strong> GPT-4V reviews every frame, identifying and labeling defects — cracking, corrosion, spalling — with consistent terminology.</li>
+            <li><strong>Classify with vision.</strong> A vision model reviews every frame, identifying and labeling defects — cracking, corrosion, spalling — with consistent terminology.</li>
             <li><strong>Score and standardize.</strong> Findings are written to PostgreSQL, deduplicated, and assigned severity against a fixed rubric, so every structure is judged the same way.</li>
             <li><strong>Generate the report, human-signed.</strong> A LangChain step assembles a uniform PDF condition report, with an inspector reviewing and signing off before it ships.</li>
           </ol>
@@ -313,7 +313,7 @@ description: >-
       <div class="case-flow-block">
         <p class="case-label">Workflow</p>
         <p class="case-flow-lead">A vision-driven inspection pipeline that turns hours of raw footage into a standardized, severity-scored condition report — with a human inspector signing off at the end.</p>
-        <div class="case-flow"><span class="flow-step">Footage upload</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Frame extraction (ffmpeg)</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Vision classification (GPT-4V)</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Defect database</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Severity scoring</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Human review</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Standardized PDF report</span></div>
+        <div class="case-flow"><span class="flow-step">Footage upload</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Frame extraction (ffmpeg)</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Vision classification (AI)</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Defect database</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Severity scoring</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Human review</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Standardized PDF report</span></div>
       </div>
     </div>
 

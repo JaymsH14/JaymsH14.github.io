@@ -48,7 +48,7 @@ export function fitSummary(values) {
 export const builds = [
   { name: "IntakeAI", kind: "Client work", place: "cloud", does: "Answers a clinic's messages day and night, then books the visit.",
     flow: ["Message arrives", "AI replies and asks questions", "Details saved", "Real opening offered", "Booked"],
-    tools: "n8n, Twilio, GPT-4o, Airtable, Calendly", why: "The tools it connects are already online, so the cloud keeps it simple.", link: ["/case-studies/#panel-intake", "Read the case study"] },
+    tools: "n8n, Twilio, OpenAI models, Airtable, Calendly", why: "The tools it connects are already online, so the cloud keeps it simple.", link: ["/case-studies/#panel-intake", "Read the case study"] },
   { name: "Private document assistant", kind: "Example design", place: "hybrid", does: "Answers staff questions from private files and shows the page it used.",
     flow: ["Question asked", "Files searched in your office", "Names removed", "Cloud AI writes the answer", "Source checked"],
     tools: "Chroma, Python, a cloud AI model, RAGAS for testing", why: "The files stay put. The AI sees only the few lines it needs.", link: ["/case-studies/#panel-rag", "See how we test answers"] },

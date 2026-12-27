@@ -84,7 +84,7 @@ export const themes = {
   automation: { sign: ["AUTOMATE", "TASKS"], name: "Task Automation", accent: "#c9761f", shade: "#94530f", light: "#ffcb7a", host: "Theo" },
   inventory: { sign: ["TRACK", "STOCK"], name: "Inventory and Stock", accent: "#c2477f", shade: "#8f2b59", light: "#ffa9cd", host: "Cleo" },
   vision: { sign: ["WATCH", "CAMERAS"], name: "Computer Vision", accent: "#1b8a96", shade: "#12616b", light: "#7fdde6", host: "Iris" },
-  systems: { sign: ["CLOUD OR", "LOCAL?"], name: "Systems Room", accent: "#7a5fc7", shade: "#543f96", light: "#c3aff5", host: "Ari" },
+  systems: { sign: ["HOW WE", "BUILD AI"], name: "Systems Room", accent: "#7a5fc7", shade: "#543f96", light: "#c3aff5", host: "Ari" },
 };
 export const officeIds = Object.keys(themes);
 const doorCols = [2, 6, 10, 20, 24, 28, 32];
