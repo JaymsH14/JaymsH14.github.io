@@ -9,6 +9,8 @@ A small pixel-art game on the DigitalStone AI site. Visitors walk through an off
 3. **Game.** At **PLAY** the visitor makes three or four decisions an AI would make, then sees the point and a before and after.
 4. **Numbers.** **YOUR NUMBERS** has examples to click, plain labels and a sentence saying what the result means. It saves a PDF. **HOW IT WORKS** shows the steps behind the scenes. Both lead to the contact form with a matching message started.
 
+"Talk to us about this" and the PDF button also bring the visitor's numbers and results. They travel after the `#` in the link, so they reach no server until the visitor sends the form. `readHqDetails` in `assets/js/main.js` adds them to Project details and sets the email subject to "Digital HQ inquiry: <office>". Unchanged numbers are labeled "Example".
+
 Visitors whose problem isn't shown can tell Maya "Something else", or use the last tile in the Offices panel. That opens the contact form with prompts (`starter=challenge`).
 
 | Office | Problem | The challenge | What the visitor sees change |
@@ -30,6 +32,7 @@ All results come from simple simulations with sample data. They are estimates, n
 | `game/main.js` | Game loop, movement, camera, doors, conversations |
 | `game/rooms.js` | Room layouts and furniture positions |
 | `game/offices.js` | All dialogue, challenge rounds and office wording |
+| `game/contact.js` | The contact form link, with the visitor's numbers |
 | `game/briefs.js`, `report.js` | What the two-page PDF says, and how it is drawn |
 | `game/models.js` | The calculations behind every result |
 | `game/panels.js`, `explain.js` | Map, numbers and how it works |

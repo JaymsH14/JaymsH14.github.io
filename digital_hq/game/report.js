@@ -1,5 +1,6 @@
 /** The two-page PDF: the pain point, the numbers used, the results, the system flow and the next step. */
 import { briefs } from "./briefs.js";
+import { challengeUrl, contactUrl, settings } from "./contact.js";
 import { formatMetric } from "./models.js";
 import { offices, problems } from "./offices.js";
 import { themes } from "./rooms.js";
@@ -75,16 +76,15 @@ function pen(doc, page, { text, bold }, { ink, muted, blue }, PDFString) {
 }
 
 /** Each number in two columns, so the reader can check every assumption. */
-function numbers({ draw, right, box }, y, fields, values, bold, line) {
-  fields.forEach((field, index) => {
+function numbers({ draw, right, box }, y, pairs, bold, line) {
+  pairs.forEach(([label, value], index) => {
     const x = index % 2 ? 314 : PAGE.left;
     const top = y - Math.floor(index / 2) * 18;
-    const value = values[field.name];
-    draw(field.label, x, top, 9);
-    right(field.options ? field.options[value] : value.toLocaleString("en-US"), x + 250, top, 9, bold);
+    draw(label, x, top, 9);
+    right(value, x + 250, top, 9, bold);
     box(x, top - 5, 250, 0.5, line);
   });
-  return y - Math.ceil(fields.length / 2) * 18;
+  return y - Math.ceil(pairs.length / 2) * 18;
 }
 
 /** One row for each result: the figures, and a pair of bars to compare them at a glance. */
@@ -124,7 +124,7 @@ function flowSteps({ draw, box, paragraph, right }, page, y, steps, bold, colors
   return y;
 }
 
-export async function makeReport({ id, demo, values, result, columns }) {
+export async function makeReport({ id, values, result, columns }) {
   const [{ PDFDocument, PDFString, StandardFonts, rgb }, logoBytes] = await Promise.all([loadLibrary(), loadLogo()]);
   const doc = await PDFDocument.create();
   const fonts = { text: await doc.embedFont(StandardFonts.Helvetica), bold: await doc.embedFont(StandardFonts.HelveticaBold) };
@@ -137,7 +137,6 @@ export async function makeReport({ id, demo, values, result, columns }) {
   const office = offices[id];
   const brief = briefs[id];
   const get = label => result.metrics.find(item => item.label === label);
-  const contact = starter => `${site}/contact/?starter=${starter}`;
   const demoUrl = `${site}/digital-hq/${id}/`;
   const date = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
 
@@ -178,7 +177,7 @@ export async function makeReport({ id, demo, values, result, columns }) {
   y = one.paragraph(brief.stakes, PAGE.left, y - 5, WIDE, 10, undefined, colors.muted);
 
   y = one.heading("The numbers used", y - 14);
-  y = numbers(one, y, demo.fields.filter(field => !brief.sample?.includes(field.name)), values, bold, colors.line);
+  y = numbers(one, y, settings(id, values), bold, colors.line);
 
   y = one.heading("The results", y - 14);
   y = results(one, y, result.metrics, columns, bold, colors);
@@ -208,15 +207,15 @@ export async function makeReport({ id, demo, values, result, columns }) {
   two.box(PAGE.left, 62, WIDE, 128, colors.black);
   two.box(PAGE.left, 62, 5, 128, rgb(0, 0.44, 0.89));
   two.draw("Want to see what this could do for your business?", 70, 163, 15, bold, colors.white);
-  two.paragraph("The first conversation is free. It takes 45 minutes, and there is no sales deck. You talk directly with Jayms, the engineer who builds the system. If AI isn't the right fit, you'll hear that too.", 70, 144, 472, 10, undefined, rgb(0.85, 0.88, 0.93));
+  two.paragraph("The first conversation is free. It takes 45 minutes, and there is no sales deck. You talk directly with Jayms, the engineer who builds the system. The button brings your numbers along.", 70, 144, 472, 10, undefined, rgb(0.85, 0.88, 0.93));
   two.box(70, 92, 168, 24, rgb(0, 0.44, 0.89));
   two.draw("Start your free conversation", 84, 100, 10.5, bold, colors.white);
-  two.area(contact(demo.contact), 70, 92, 168, 24);
+  two.area(`${site}${contactUrl(id, values)}`, 70, 92, 168, 24);
   const sky = rgb(0.55, 0.8, 1);
   two.draw("or email", 250, 100, 10, undefined, colors.white);
   two.link(`mailto:${email}?subject=${encodeURIComponent(`My Digital HQ report: ${themes[id].name}`)}`, email, 292, 100, 10, sky);
   two.draw("Different problem? We like a challenge.", 70, 74, 9.5, undefined, colors.white);
-  two.link(contact("challenge"), "Tell us about it", 246, 74, 9.5, sky);
+  two.link(`${site}${challengeUrl}`, "Tell us about it", 246, 74, 9.5, sky);
   two.link(demoUrl, "Play this demo again", 330, 74, 9.5, sky);
 
   return new Blob([await doc.save()], { type: "application/pdf" });

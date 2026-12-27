@@ -4,7 +4,8 @@ import { art, buildConsole, screens } from "./art.js";
 import { cast } from "./people.js";
 import { T, officeIds, openTile, plate, rooms, themes } from "./rooms.js";
 import { guide, offices, problems } from "./offices.js";
-import { challengeUrl, contactUrl, openBlueprint, openInfo, openMap, openNumbers, panelOpen, samplePain, sampleProof, track } from "./panels.js";
+import { challengeUrl } from "./contact.js";
+import { contact, openBlueprint, openInfo, openMap, openNumbers, panelOpen, samplePain, sampleProof, track } from "./panels.js";
 import * as ui from "./ui.js";
 
 const canvas = document.querySelector("#game");
@@ -244,11 +245,6 @@ async function sam() {
     person.line = ((person.line ?? -1) + 1) % guide.sam.length;
     await ui.say(host("Sam"), guide.sam[person.line]);
   } finally { person.wait = 1; }
-}
-
-function contact(id) {
-  track(id, "contact_click");
-  location.href = contactUrl(id);
 }
 
 const talkingAs = (id, tag) => ({ ...host(themes[id].host), tag });

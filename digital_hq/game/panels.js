@@ -1,4 +1,5 @@
 /** HTML panels over the game: the office map, "your numbers", and the blueprint. */
+import { challengeUrl, contactUrl } from "./contact.js";
 import { demos, formatMetric, questions, runDemo } from "./models.js";
 import { explainStep } from "./explain.js";
 import { offices, problems } from "./offices.js";
@@ -24,8 +25,6 @@ function el(tag, props = {}, ...children) {
   return node;
 }
 
-export const contactUrl = id => `/contact/?starter=${encodeURIComponent(demos[id].contact)}`;
-export const challengeUrl = "/contact/?starter=challenge";
 export const defaults = id => Object.fromEntries(demos[id].fields.map(field => [field.name, field.value]));
 const valuesFor = id => saved[id] ??= defaults(id);
 
@@ -53,10 +52,16 @@ function open(title, intro, accent, ...content) {
 }
 dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
 
-const contactLink = id => {
-  const link = el("a", { className: "button primary", href: contactUrl(id) }, "Talk to us about this");
-  link.addEventListener("click", () => track(id, "contact_click"));
-  return link;
+/** Opens the contact form, with the visitor's numbers if they have looked at them. */
+export function contact(id) {
+  track(id, "contact_click");
+  location.href = contactUrl(id, saved[id]);
+}
+
+const contactButton = id => {
+  const button = el("button", { type: "button", className: "button primary" }, "Talk to us about this");
+  button.addEventListener("click", () => contact(id));
+  return button;
 };
 
 /* ---------- Office map ---------- */
@@ -150,7 +155,7 @@ export function openNumbers(id) {
 
   const update = () => {
     const result = runDemo(demo, values);
-    run = { id, demo, values: { ...values }, result, columns: office.columns };
+    run = { id, values: { ...values }, result, columns: office.columns };
     headline.textContent = office.means(reader(id, values));
     sample.textContent = result.sample ? `The AI would say: “${result.sample}”` : "";
     pictures.replaceChildren(...id === "vision" ? [pictureStrip(result, values)] : []);
@@ -200,7 +205,8 @@ export function openNumbers(id) {
   open("Your numbers", "", themes[id].shade, guideRow,
     el("div", { className: "presets" }, el("strong", {}, "Try an example:"), ...presets),
     headline, el("div", { className: "split" }, form, el("div", {}, pictures, results)),
-    el("div", { className: "actions" }, contactLink(id), save, status), note, ...(id === "knowledge" && liveUrl ? [liveSample()] : []));
+    el("div", { className: "actions" }, contactButton(id), save, status),
+    el("p", { className: "note" }, "“Talk to us about this” opens our contact form with these numbers filled in. You can edit them, and nothing is sent until you press send."), note, ...(id === "knowledge" && liveUrl ? [liveSample()] : []));
 }
 
 /** Optional hosted example. It only appears when a live endpoint is configured. */
@@ -241,7 +247,7 @@ export function openBlueprint(id) {
   numbers.addEventListener("click", () => openNumbers(id));
   open("How it works", "This is what the AI does behind the scenes, one step at a time. It's a simulation that uses the settings from Your numbers.", themes[id].shade, steps,
     el("details", {}, el("summary", {}, "Technical log"), el("pre", { tabIndex: 0 }, JSON.stringify(trace, null, 2))),
-    el("p", { className: "actions" }, contactLink(id), numbers, el("a", { className: "button", href: demo.reference.href }, demo.reference.label)));
+    el("p", { className: "actions" }, contactButton(id), numbers, el("a", { className: "button", href: demo.reference.href }, demo.reference.label)));
 }
 
 export const panelOpen = () => dialog.open;

@@ -289,6 +289,19 @@ const STARTER_TEMPLATES = {
     "I'd like consistent social content — and maybe a digital persona — to keep my venue visible between visits.",
 };
 
+/** Reads what Digital HQ put after the # in the link: the office, and the visitor's numbers. */
+function readHqDetails(form) {
+  const details = new URLSearchParams(window.location.hash.slice(1));
+  const office = details.get("hq");
+  if (!office) return "";
+  form.elements._subject.value = `Digital HQ inquiry: ${office.slice(0, 40)}`;
+  const numbers = details.get("numbers");
+  if (!numbers) return "";
+  form.querySelector("#hq-note").hidden = false;
+  form.querySelector("#project-details").rows = 16;
+  return `\n\n${numbers}`;
+}
+
 function initContactForm() {
   const form = document.querySelector(".contact-form");
   if (!form) return;
@@ -297,11 +310,13 @@ function initContactForm() {
   const starterSelect = form.querySelector("#project-starter");
   const detailsField  = form.querySelector("#project-details");
 
+  const hqNumbers     = readHqDetails(form);
+
   if (typeSelect && detailsField) {
     typeSelect.addEventListener("change", () => {
       const tpl = PROJECT_TYPE_TEMPLATES[typeSelect.value];
       if (tpl) {
-        detailsField.value = tpl;
+        detailsField.value = tpl + hqNumbers;
         if (starterSelect) starterSelect.value = "";
         _clearFieldError(detailsField);
       }
@@ -312,7 +327,7 @@ function initContactForm() {
     starterSelect.addEventListener("change", () => {
       const tpl = STARTER_TEMPLATES[starterSelect.value];
       if (tpl) {
-        detailsField.value = tpl;
+        detailsField.value = tpl + hqNumbers;
         if (typeSelect) typeSelect.value = "";
         _clearFieldError(detailsField);
       }
@@ -321,7 +336,7 @@ function initContactForm() {
     const starter = new URLSearchParams(window.location.search).get("starter");
     if (Object.hasOwn(STARTER_TEMPLATES, starter) && !starterSelect.value && !detailsField.value) {
       starterSelect.value = starter;
-      detailsField.value = STARTER_TEMPLATES[starter];
+      detailsField.value = STARTER_TEMPLATES[starter] + hqNumbers;
     }
   }
 

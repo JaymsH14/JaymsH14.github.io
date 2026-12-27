@@ -4,6 +4,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { demos, runDemo } from "../game/models.js";
 import { explainStep } from "../game/explain.js";
 import { briefs } from "../game/briefs.js";
+import { contactUrl, summary } from "../game/contact.js";
 import { guide, offices, problems } from "../game/offices.js";
 import { officeIds, openTile, rooms, themes } from "../game/rooms.js";
 import worker, { DailyBudget } from "../service/worker.mjs";
@@ -87,6 +88,19 @@ for (const id of officeIds) {
   }
 }
 console.log("PASS Reports: every office has a full brief that reads correctly with each example");
+
+for (const id of officeIds) {
+  const values = Object.fromEntries(demos[id].fields.map(field => [field.name, field.value]));
+  const number = demos[id].fields.find(field => !field.options);
+  const own = { ...values, [number.name]: number.value + 1 };
+  assert.match(summary(id, values), /^Example numbers/);
+  assert.match(summary(id, own), /^My numbers/);
+  assert.doesNotMatch(summary(id, own), /undefined|NaN/);
+  const url = new URL(contactUrl(id, own), "https://example.com");
+  assert.equal(new URLSearchParams(url.hash.slice(1)).get("numbers"), summary(id, own));
+  assert.deepEqual([...url.searchParams.keys()], ["starter"], "numbers stay after the #, out of server logs");
+}
+console.log("PASS Contact link: carries each office's numbers, and says when they are only examples");
 
 const shell = readFileSync(new URL("../pages/_shell.html", import.meta.url), "utf8");
 for (const file of readdirSync(new URL("../game/", import.meta.url)).filter(name => name.endsWith(".js"))) {
