@@ -1528,4 +1528,5 @@
 /* Very small phones: stack the two-column grids that can't shrink any further. */
 @media (max-width: 359px) {
   .skills-grid, .stats-row { grid-template-columns: 1fr; }
+  .approach-header { flex-wrap: wrap; }
 }
