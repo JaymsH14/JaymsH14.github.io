@@ -285,14 +285,15 @@ description: >-
           <p class="case-label">The problem</p>
           <p class="case-client-profile">Each structure took a senior inspector six to eight hours of manual footage review, and output varied by whoever did it — different defect language, different severity calls, different report formats. That inconsistency was a liability risk on regulated work, and the manual bottleneck capped how many contracts the firm could take on. Their best people were spending full days scrubbing video instead of inspecting.</p>
           <p class="case-label">Stack</p>
-          <div class="case-stack"><span class="stack-tag">Python</span><span class="stack-tag">OpenAI vision models</span><span class="stack-tag">ffmpeg</span><span class="stack-tag">PostgreSQL</span><span class="stack-tag">LangChain</span><span class="stack-tag">n8n</span></div>
+          <div class="case-stack"><span class="stack-tag">Python</span><span class="stack-tag">FastAPI</span><span class="stack-tag">FFmpeg</span><span class="stack-tag">OpenCV</span><span class="stack-tag">Local vision model</span><span class="stack-tag">SQLite</span></div>
           <p class="case-label">How it works</p>
           <ol class="case-how">
-            <li><strong>Extract the evidence.</strong> Raw inspection footage is processed with ffmpeg into clean, timestamped frames covering the full structure.</li>
-            <li><strong>Classify with vision.</strong> A vision model reviews every frame, identifying and labeling defects — cracking, corrosion, spalling — with consistent terminology.</li>
-            <li><strong>Score and standardize.</strong> Findings are written to PostgreSQL, deduplicated, and assigned severity against a fixed rubric, so every structure is judged the same way.</li>
-            <li><strong>Generate the report, human-signed.</strong> A LangChain step assembles a uniform PDF condition report, with an inspector reviewing and signing off before it ships.</li>
+            <li><strong>Extract the evidence.</strong> FFmpeg turns raw inspection footage into timestamped frames, and each one is checked for blur and poor light.</li>
+            <li><strong>Classify with vision.</strong> A vision model running on the same computer reviews every frame and labels defects — cracking, corrosion, spalling — from one fixed list of terms. Footage never has to leave the building.</li>
+            <li><strong>Score and group.</strong> Each defect gets a severity from 0 to 5. Related frames are grouped into one finding, and the most serious come first.</li>
+            <li><strong>Human review, then the report.</strong> An inspector confirms or overrides what the AI flagged, then exports a uniform PDF condition report.</li>
           </ol>
+          <p class="case-client-profile"><a href="https://github.com/digitalstoneai/InspectAgentv1" target="_blank" rel="noreferrer">See InspectAgent on GitHub ›</a></p>
         </div>
         <div class="case-panel-right">
           <p class="case-label">Results</p>
@@ -313,7 +314,7 @@ description: >-
       <div class="case-flow-block">
         <p class="case-label">Workflow</p>
         <p class="case-flow-lead">A vision-driven inspection pipeline that turns hours of raw footage into a standardized, severity-scored condition report — with a human inspector signing off at the end.</p>
-        <div class="case-flow"><span class="flow-step">Footage upload</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Frame extraction (ffmpeg)</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Vision classification (AI)</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Defect database</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Severity scoring</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Human review</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Standardized PDF report</span></div>
+        <div class="case-flow"><span class="flow-step">Footage upload</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Frame extraction (FFmpeg)</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Local AI vision review</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Severity scoring</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Human review</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Grouped findings</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">Standardized PDF report</span></div>
       </div>
     </div>
 
