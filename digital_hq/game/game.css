@@ -108,3 +108,4 @@ html:not(.playing) :is(#game, #pad, #hint, #open-map) { display: none; }
 .builds { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-bottom: 18px; }
 .builds section { display: grid; align-content: start; gap: 6px; padding: 14px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; }
 .builds p { margin: 0 !important; } .builds ol { margin: 4px 0; padding-left: 22px; font-size: 14px; } .builds a { color: var(--blue); font-weight: 700; }
+.shared { padding: 10px 14px; border-radius: 8px; background: #fff0cc; color: #5f3a06; font-weight: 600; }

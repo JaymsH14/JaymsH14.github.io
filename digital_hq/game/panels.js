@@ -1,5 +1,5 @@
 /** HTML panels over the game: the office map, "your numbers", and the blueprint. */
-import { challengeUrl, contactUrl, summary } from "./contact.js";
+import { challengeUrl, contactUrl, readShared, shareUrl, summary } from "./contact.js";
 import { demos, formatMetric, questions, runDemo } from "./models.js";
 import { explainStep } from "./explain.js";
 import { offices, problems } from "./offices.js";
@@ -71,6 +71,34 @@ const contactButton = id => {
   button.addEventListener("click", () => contact(id));
   return button;
 };
+
+/** The Systems Room collects answers; every other office collects numbers. */
+const inputs = id => id === "systems" ? "answers" : "numbers";
+
+/** Phones open their share sheet. Computers copy the link. */
+function shareButton(id, values, status) {
+  return panelButton("Share with my team", async () => {
+    const url = new URL(shareUrl(id, values), location.origin).href;
+    track(id, "share_click");
+    if (matchMedia("(pointer: coarse)").matches && navigator.share) {
+      navigator.share({ title: `${themes[id].name} | DigitalStone AI`, url }).catch(() => {}); // closing the sheet is not an error
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      status.textContent = `Link copied. It opens this page with your ${inputs(id)} filled in.`;
+    } catch {
+      status.replaceChildren("Copy this link: ", el("a", { href: url }, `your ${inputs(id)}`));
+    }
+  });
+}
+
+/** Someone followed a shared link, so go straight to the numbers they were sent. */
+export function openShared(id, hash) {
+  saved[id] = readShared(id, hash);
+  openNumbers(id);
+  dialog.querySelector(".body").prepend(el("p", { className: "shared" }, `These ${inputs(id)} were shared with you. Change anything to see how it would work for you.`));
+}
 
 /* ---------- Office map ---------- */
 export function openMap({ visit, current, finished }) {
@@ -214,7 +242,7 @@ export function openNumbers(id) {
   open("Your numbers", "", themes[id].shade, guideRow,
     el("div", { className: "presets" }, el("strong", {}, "Try an example:"), ...presets),
     headline, el("div", { className: "split" }, form, el("div", {}, pictures, results)),
-    el("div", { className: "actions" }, contactButton(id), save, status),
+    el("div", { className: "actions" }, contactButton(id), save, shareButton(id, values, status), status),
     el("p", { className: "note" }, "“Talk to us about this” opens our contact form with these numbers filled in. You can edit them, and nothing is sent until you press send."), note, ...(id === "knowledge" && liveUrl ? [liveSample()] : []));
 }
 
@@ -267,6 +295,7 @@ const badge = place => el("span", { className: `place ${place}` }, places[place]
 export function openFit() {
   const values = saved.systems ??= Object.fromEntries(fitQuestions.map(({ name, value }) => [name, value]));
   const answer = el("div", { role: "status" });
+  const status = el("p", { className: "note", role: "status" });
   const update = () => {
     const { place, reasons } = bestFit(values);
     answer.replaceChildren(
@@ -280,7 +309,7 @@ export function openFit() {
   update();
   open("Find my best fit", "Answer four questions about your business. This is a starting point, not a final plan.", themes.systems.shade,
     el("div", { className: "split" }, form, answer),
-    el("div", { className: "actions" }, contactButton("systems"), panelButton("See what we've built", openBuilds)),
+    el("div", { className: "actions" }, contactButton("systems"), shareButton("systems", values, status), panelButton("What we built", openBuilds), status),
     el("p", { className: "note" }, "“Talk to us about this” opens our contact form with these answers filled in. Nothing is sent until you press send. If you have legal or medical privacy rules, we'll go through them with you first."));
 }
 

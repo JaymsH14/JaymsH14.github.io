@@ -5,7 +5,7 @@ import { cast } from "./people.js";
 import { T, officeIds, openTile, plate, rooms, themes } from "./rooms.js";
 import { guide, offices, problems } from "./offices.js";
 import { challengeUrl } from "./contact.js";
-import { closePanel, contact, openBlueprint, openInfo, openMap, openNumbers, panelOpen, samplePain, sampleProof, track } from "./panels.js";
+import { closePanel, contact, openBlueprint, openInfo, openMap, openNumbers, openShared, panelOpen, samplePain, sampleProof, track } from "./panels.js";
 import * as ui from "./ui.js";
 
 const canvas = document.querySelector("#game");
@@ -529,6 +529,7 @@ addEventListener("popstate", () => {
   closePanel();
   travel(rooms[location.pathname.split("/")[2]]?.id ?? "lobby");
 });
+addEventListener("hashchange", () => { if (location.hash) location.reload(); }); // a shared link pasted while the game is open
 addEventListener("blur", () => { held.length = 0; running = false; });
 addEventListener("resize", resize);
 
@@ -563,5 +564,8 @@ banner = 2.4;
 document.documentElement.classList.add("playing");
 resize();
 requestAnimationFrame(frame);
-// A direct link to an office starts the conversation, so nobody has to find it first.
-setTimeout(greet, 900);
+if (location.hash && room !== rooms.lobby) {
+  met.add(room.id);
+  openShared(room.id, location.hash);
+  history.replaceState(null, "", location.pathname);
+} else setTimeout(greet, 900); // a direct link to an office starts the conversation, so nobody has to find it first

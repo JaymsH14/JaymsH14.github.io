@@ -592,6 +592,9 @@
 
 .service-more { margin-top: auto; padding-top: 10px; font-size: 14px; font-weight: 500; color: var(--ds-blue); text-decoration: none; }
 .service-more:hover { text-decoration: underline; }
+.price { margin: 0; font-family: var(--ds-font-display); font-size: 32px; font-weight: 600; line-height: 1.1; letter-spacing: -0.6px; }
+.cta-sub a { color: var(--ds-bright-blue); }
+.price span { font-size: 16px; font-weight: 400; letter-spacing: 0; }
 
 .service-item {
   font-size: 14px;
@@ -1550,7 +1553,7 @@
 }
 
 .tips-more { margin: 18px 0 0; font-size: 14px; color: rgba(255, 255, 255, 0.8); }
-.tips-more a { color: var(--ds-bright-blue); }
+.tips-more a, .tips-list a { color: var(--ds-bright-blue); }
 .tips-dash { color: var(--ds-bright-blue); flex-shrink: 0; }
 
 /* --------------------------------------------------------------------------

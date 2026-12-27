@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { demos, runDemo } from "../game/models.js";
 import { explainStep } from "../game/explain.js";
 import { briefs } from "../game/briefs.js";
-import { contactUrl, summary } from "../game/contact.js";
+import { contactUrl, readShared, shareUrl, summary } from "../game/contact.js";
 import { bestFit, builds, fitQuestions, fitSummary, parts, places } from "../game/systems.js";
 import { guide, offices, problems } from "../game/offices.js";
 import { officeIds, openTile, rooms, themes } from "../game/rooms.js";
@@ -104,6 +104,20 @@ for (const id of demoIds) {
   assert.deepEqual([...url.searchParams.keys()], ["starter"], "numbers stay after the #, out of server logs");
 }
 console.log("PASS Contact link: carries each office's numbers, and says when they are only examples");
+
+const sample = (id, changes) => ({ ...Object.fromEntries(demos[id].fields.map(field => [field.name, field.value])), ...changes });
+const hashOf = url => new URL(url, "https://example.com").hash;
+for (const id of demoIds) {
+  const values = sample(id, offices[id].presets.at(-1)[1]);
+  assert.deepEqual(readShared(id, hashOf(shareUrl(id, values))), values);
+  assert.equal(new URL(shareUrl(id, values), "https://example.com").search, "", "numbers stay after the #");
+  const nonsense = new URLSearchParams(demos[id].fields.map(({ name }) => [name, "<b>-1e9"]));
+  assert.deepEqual(readShared(id, `#${nonsense}`), sample(id));
+  assert.deepEqual(readShared(id, "#nothing"), sample(id));
+}
+const answers = { data: "stay", offline: "run", care: "team", load: "heavy" };
+assert.deepEqual(readShared("systems", hashOf(shareUrl("systems", answers))), answers);
+console.log("PASS Share links: numbers survive the trip, and bad values fall back to the sample");
 
 const fit = answers => bestFit({ ...Object.fromEntries(fitQuestions.map(({ name, value }) => [name, value])), ...answers }).place;
 assert.equal(fit(), "cloud");

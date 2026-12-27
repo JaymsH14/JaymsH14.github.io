@@ -1,6 +1,6 @@
 /** The two-page PDF: the pain point, the numbers used, the results, the system flow and the next step. */
 import { briefs } from "./briefs.js";
-import { challengeUrl, contactUrl, settings, summary } from "./contact.js";
+import { challengeUrl, contactUrl, settings, shareUrl, summary } from "./contact.js";
 import { formatMetric } from "./models.js";
 import { offices, problems } from "./offices.js";
 import { themes } from "./rooms.js";
@@ -137,7 +137,7 @@ export async function makeReport({ id, values, result, columns }) {
   const office = offices[id];
   const brief = briefs[id];
   const get = label => result.metrics.find(item => item.label === label);
-  const demoUrl = `${site}/digital-hq/${id}/`;
+  const demoUrl = `${site}${shareUrl(id, values)}`;
   const date = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
 
   doc.setTitle(`${themes[id].name}: your AI opportunity report`);
@@ -216,7 +216,7 @@ export async function makeReport({ id, values, result, columns }) {
   two.link(`mailto:${email}?subject=${encodeURIComponent(`My Digital HQ report: ${themes[id].name}`)}`, email, 292, 100, 10, sky);
   two.draw("Different problem? We like a challenge.", 70, 74, 9.5, undefined, colors.white);
   two.link(`${site}${challengeUrl}`, "Tell us about it", 246, 74, 9.5, sky);
-  two.link(demoUrl, "Play this demo again", 330, 74, 9.5, sky);
+  two.link(demoUrl, "Open these numbers", 330, 74, 9.5, sky);
 
   return new Blob([await doc.save()], { type: "application/pdf" });
 }

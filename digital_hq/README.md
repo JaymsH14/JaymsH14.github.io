@@ -47,6 +47,10 @@ All results come from simple simulations with sample data. They are estimates, n
 
 Each room has its own address, and walking in counts as a page view in Cloudflare Web Analytics (already on). Open the site in the Cloudflare dashboard and look at the paths under `/digital-hq/`. Google Search Console can't see this; it only shows visits that start from a Google search.
 
+## Shared links
+
+"Share with my team" makes a link such as `/digital-hq/inventory/#items=150&loss=6`. It opens that office with those numbers filled in. The numbers sit after the `#`, so they are never sent to a server. PDF reports carry the same link.
+
 ## Working on it
 
 ```

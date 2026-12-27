@@ -1,6 +1,6 @@
 import { demos, handbook, questions } from "../game/models.js";
 
-const events = new Set(["demo_start", "demo_complete", "engineer_view", "contact_click"]);
+const events = new Set(["demo_start", "demo_complete", "engineer_view", "contact_click", "share_click"]);
 const sources = { group: "groups", hours: "service" };
 const model = "@cf/ibm-granite/granite-4.0-h-micro";
 

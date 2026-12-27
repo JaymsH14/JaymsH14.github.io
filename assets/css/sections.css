@@ -1525,8 +1525,9 @@
   .founder-h2 { font-size: 2.25rem; }
 }
 
-/* Very small phones: stack the two-column grids that can't shrink any further. */
+/* Very small phones: stack the grids and shrink the headings that would push the page sideways. */
 @media (max-width: 359px) {
-  .skills-grid, .stats-row { grid-template-columns: 1fr; }
+  .skills-grid, .stats-row, .metric-grid { grid-template-columns: 1fr; }
   .approach-header { flex-wrap: wrap; }
+  .cta-h2 { font-size: 2rem; }
 }

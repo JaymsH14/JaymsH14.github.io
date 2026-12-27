@@ -12,7 +12,7 @@ A multi-page static site built with Jekyll (the static-site generator GitHub Pag
 runs server-side), plain CSS, and vanilla JavaScript. There is no build step on your
 machine — pushing to the publishing branch is the build. GSAP powers animation.
 
-Each page is a real, indexable URL (`/`, `/services/`, `/case-studies/`,
+Each page is a real, indexable URL (`/`, `/services/`, `/pricing/`, `/case-studies/`,
 `/hospitality/`, `/studio/`, `/contact/`, `/privacy/`, `/terms/`) rather than a
 single-page app. Content is in the HTML, so it works without JavaScript and is fully
 crawlable; the animations are progressive enhancement.
@@ -41,6 +41,7 @@ crawlable; the animations are progressive enhancement.
 |   +-- scripts.html       Deferred JS tags with ?v= cache-busting
 +-- index.html             Home          (permalink /)
 +-- services.html          Services      (permalink /services/)
++-- pricing.html           Pricing       (permalink /pricing/, the only place prices are listed)
 +-- case-studies.html      Case studies  (permalink /case-studies/)
 +-- hospitality.html       Hospitality   (permalink /hospitality/)
 +-- studio.html            Studio        (permalink /studio/)
@@ -48,6 +49,7 @@ crawlable; the animations are progressive enhancement.
 +-- privacy.html           Privacy       (permalink /privacy/)
 +-- terms.html             Terms         (permalink /terms/)
 +-- 404.html               Not-found page
++-- digital_hq/            Digital HQ, the playable demos (see its own README)
 +-- CNAME / robots.txt / favicon.ico
 +-- assets/
 |   +-- css/   (style.css, components.css, sections.css)
@@ -76,11 +78,11 @@ shared nav, footer, per-page `<title>`, meta description, canonical, and Open Gr
 - Global styles: `assets/css/style.css`. Components: `components.css`. Sections: `sections.css`.
 - Interactions (nav, FAQ, case tabs, contact form): `assets/js/main.js`.
 - Animations: `assets/js/animations.js`. GSAP setup: `assets/js/gsap-config.js`.
-- **Cache-busting:** every CSS/JS link uses `?v=N` (currently `v=26`) in
+- **Cache-busting:** every CSS/JS link uses `?v=N` in
   `_layouts/default.html` and `_includes/scripts.html`. Bump `N` whenever you change a
   CSS or JS file so browsers fetch the new version instead of a stale cached copy.
 - The founder bio ("Who you're working with") lives on the Contact page
-  (`contact.html`), text-only by design — no headshot.
+  (`contact.html`), with a small photo (`assets/images/jayms-henson.webp`).
 
 ## Local Preview
 
