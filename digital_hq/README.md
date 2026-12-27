@@ -4,9 +4,9 @@ A small pixel-art game on the DigitalStone AI site. Visitors walk through an off
 
 ## How a visit works
 
-1. **Lobby.** Maya explains the place, asks which problem sounds familiar, then takes the visitor there or marks the door. Each door has an INFO button that explains the office in plain words. The kiosk and the Offices button open a map.
-2. **Briefing.** On a first visit the specialist explains four things before anything else: the problem (a sample business with figures), the solution, what the game shows, and how to play.
-3. **Game.** At **PLAY** the visitor makes three or four decisions an AI would make, then sees the point and a before and after.
+1. **Lobby.** Maya asks which problem sounds familiar and takes the visitor straight there. Each door has an INFO button that explains the office in plain words. The kiosk and the Offices button open a map.
+2. **Intro.** On a first visit the specialist gives one screen: the problem, how to play, and **Play the game** as the first choice. "Tell me more" has the full story.
+3. **Game.** At **PLAY** the visitor makes three or four decisions an AI would make, then sees the score, the point and a before and after on one screen.
 4. **Numbers.** **YOUR NUMBERS** has examples to click, plain labels and a sentence saying what the result means. It saves a PDF. **HOW IT WORKS** shows the steps behind the scenes. Both lead to the contact form with a matching message started.
 
 "Talk to us about this" and the PDF button also bring the visitor's numbers and results. They travel after the `#` in the link, so they reach no server until the visitor sends the form. `readHqDetails` in `assets/js/main.js` adds them to Project details and sets the email subject to "Digital HQ inquiry: <office>". Unchanged numbers are labeled "Example".

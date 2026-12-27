@@ -31,7 +31,6 @@ const held = [];
 const met = new Set();
 const finished = new Set();
 const tried = new Set();
-let chosen; // the door Maya marked
 let room = rooms[document.body.dataset.room] ?? rooms.lobby;
 let running = false;
 let tapped; // keeps a tap that is released before the next frame
@@ -174,7 +173,6 @@ function enter(target, spawn) {
   room = target;
   Object.assign(player, spawn, { progress: 0, moving: false });
   banner = 2.4;
-  if (room.id === chosen) chosen = undefined;
   live.textContent = room.name;
   document.title = room === rooms.lobby ? "Digital HQ | DigitalStone AI" : `${room.name} | Digital HQ`;
   const address = room === rooms.lobby ? "/digital-hq/" : `/digital-hq/${room.id}/`;
@@ -217,25 +215,17 @@ async function leave() {
 
 async function maya() {
   const me = host("Maya");
-  if (!met.has("Maya")) {
-    met.add("Maya");
-    await ui.say(me, guide.welcome);
-    await ui.say(me, guide.how, { title: "How it works", lines: guide.steps });
-  } else await ui.say(me, guide.back);
-  const picked = await ui.ask(me, guide.choose, [...officeIds.map(id => problems[id]), guide.other, "Just looking around"]);
-  if (picked === officeIds.length) { await challengeUs(me); return; }
-  const id = officeIds[picked];
-  if (!id) { await ui.say(me, "Take your time! Press the INFO button under any sign to see what's inside."); return; }
-  const go = await ui.ask(me, `We can help with that. ${offices[id].solution} Shall I take you there?`, ["Yes, take me", "I'll walk"]);
-  if (go === 0) { travel(id); return; }
-  chosen = id;
-  await ui.say(me, `It's the ${themes[id].sign.join(" ")} door. I've marked it for you. Ask for ${themes[id].host}.`);
+  const text = met.has("Maya") ? guide.back : guide.welcome;
+  met.add("Maya");
+  const picked = await ui.ask(me, text, [...officeIds.map(id => problems[id]), guide.other, "Just looking around"]);
+  if (picked < officeIds.length) travel(officeIds[picked]);
+  if (picked === officeIds.length) await challengeUs(me);
 }
 
 /** For visitors whose problem isn't behind any door. */
 async function challengeUs(me) {
-  await ui.say(me, guide.challenge, { title: "Good signs AI can help", lines: guide.signs });
-  if (await ui.ask(me, guide.invite, ["Yes, tell you about it", "Not right now"]) === 0) location.href = challengeUrl;
+  const card = { title: "Good signs AI can help", lines: guide.signs };
+  if (await ui.ask(me, guide.challenge, ["Yes, tell you about it", "Not right now"], card) === 0) location.href = challengeUrl;
 }
 
 async function sam() {
@@ -255,27 +245,29 @@ const menuFor = id => offices[id].menu ?? MENU;
 const talkingAs = (id, tag) => ({ ...host(themes[id].host), tag });
 const numbers = id => { tried.add(id); openNumbers(id); };
 
-/** Why this office exists, before anyone is asked to play. */
+/** The full story, for visitors who ask for it. */
 async function explain(id) {
   const office = offices[id];
-  met.add(id);
   await ui.say(talkingAs(id, "THE PROBLEM"), office.problem, samplePain(id));
   await ui.say(talkingAs(id, "THE SOLUTION"), office.solution);
-  await ui.say(talkingAs(id, "THIS GAME"), office.shows);
-  await ui.say(talkingAs(id, "HOW TO PLAY"), office.how, { title: "How to play", lines: office.steps });
+  await ui.say(talkingAs(id, "HOW TO PLAY"), office.how);
 }
 
+/** One screen on a first visit, with the game as the first choice. */
 async function specialist(id) {
+  const office = offices[id];
   const me = host(themes[id].host);
-  const first = !met.has(id);
   const menu = menuFor(id);
-  if (first) {
+  if (!met.has(id)) {
     met.add(id);
-    await ui.say(me, `Hi, I'm ${me.name}! Let me show you what this office is about.`);
+    const first = await ui.ask(me, office.intro, [menu.play, "Tell me more", menu.numbers, "Look around"], { title: "How to play", lines: office.steps });
+    if (first === 0) await challenge(id);
+    if (first === 2) numbers(id);
+    if (first !== 1) return;
     await explain(id);
   }
-  const picked = await ui.ask(me, first ? "Ready to try it?" : "What would you like to do?",
-    [menu.play, first ? "Explain that again" : "Explain this office", menu.numbers, menu.blueprint, "Talk to DigitalStone", "Look around"]);
+  const picked = await ui.ask(me, "What would you like to do?",
+    [menu.play, "Explain this office", menu.numbers, menu.blueprint, "Talk to DigitalStone", "Look around"]);
   if (picked === 0) await challenge(id);
   if (picked === 1) { await explain(id); await specialist(id); }
   if (picked === 2) numbers(id);
@@ -301,14 +293,11 @@ async function challenge(id) {
   }
   finished.add(id);
   track(id, "demo_complete");
-  await ui.say(talkingAs(id, "THE POINT"), `You got ${score} of ${office.rounds.length}. ${office.lesson}`);
-  await ui.say(talkingAs(id, "THE RESULT"), office.result, sampleProof(id));
-  const picked = await ui.ask(talkingAs(id, "YOUR TURN"), office.next ?? "That was a sample business. Now try your own numbers. Rough guesses are fine.",
-    [menuFor(id).numbers, "Play again", menuFor(id).blueprint, "Talk to DigitalStone", "Look around"]);
+  const picked = await ui.ask(talkingAs(id, "THE RESULT"), `You got ${score} of ${office.rounds.length}. ${office.lesson}`,
+    [menuFor(id).numbers, "Play again", "Talk to DigitalStone", "Look around"], sampleProof(id));
   if (picked === 0) numbers(id);
   if (picked === 1) await challenge(id);
-  if (picked === 2) openBlueprint(id);
-  if (picked === 3) contact(id);
+  if (picked === 2) contact(id);
 }
 
 export function showMap() {
@@ -401,7 +390,6 @@ function drawLabels() {
   }
   const station = next === "numbers" && room.uses.find(use => use.kind === next);
   if (station && target() !== station) bubble("YOUR TURN", ...station.mark, "#d9403a");
-  if (chosen && infoUnderfoot()?.id !== chosen) { const door = room.doors?.find(entry => entry.id === chosen); if (door) bubble("THIS ONE", door.x + 16, 58, "#d9403a"); }
   const use = !player.moving && target();
   if (!use) return;
   const person = room.people.find(entry => entry.use === use);

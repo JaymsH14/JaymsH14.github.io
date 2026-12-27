@@ -1,5 +1,5 @@
-/** Everything the assistants say. Each office explains the problem, the solution, what the game shows
- *  and how to play, then hands over to the visitor's own numbers. Canvas text must be plain ASCII. */
+/** Everything the assistants say. Each office has a one-screen intro, so the game is one click away. The full story
+ *  (problem, solution, how to play) waits behind "Tell me more" and the INFO buttons. Canvas text must be plain ASCII. */
 
 /** Which staff problem leads to which office. Maya and the office map both use this. */
 export const problems = {
@@ -19,6 +19,7 @@ const more = ({ baseline, assisted }) => assisted - baseline;
 
 export const offices = {
   receptionist: {
+    intro: "A third of this restaurant's calls come after closing, and nobody picks up. You're the AI now.",
     problem: "Picture a restaurant that gets 180 calls a week. A third of them come in after closing. Nobody picks up, so some of those people book somewhere else.",
     pain: get => ({ title: "One week without AI", lines: [`${say(get("Calls answered").baseline)} calls answered`, `${say(get("Calls missed").baseline)} calls ring and ring`] }),
     solution: "An AI receptionist answers when your team can't. It books a table, takes a message, or gets a person.",
@@ -42,8 +43,7 @@ export const offices = {
         bad: "Not quite. Safety promises belong to people. The AI should pass this one on.",
         after: { title: "What the caller gets", lines: ["Without AI: no answer", "With AI: someone who can check with the kitchen"] } },
     ],
-    lesson: "So the AI books what it can check, takes notes on the rest, and gets a person when it matters.",
-    result: "Here's that same restaurant over a week. More people get an answer, and your team isn't on the phone all night.",
+    lesson: "The AI books what it can check, takes notes on the rest, and gets a person when it matters.",
     proof: { metric: "Calls answered", label: "Calls answered a week" },
     columns: ["Today", "With AI"], main: ["calls", "hours", "capacity"],
     help: { hours: "Nobody is there to pick these up.", capacity: "How many calls they have time for while you're open." },
@@ -53,6 +53,7 @@ export const offices = {
   },
 
   "event-inquiry": {
+    intro: "This venue can't keep up with its event requests. You're the AI. Check each one against the rules.",
     problem: "Picture a venue that gets 240 event requests a month. Each one takes 12 minutes to read and answer. Your team runs out of time, and people waiting for a reply book elsewhere.",
     pain: get => ({ title: "One month without AI", lines: [`${say(get("Requests answered").baseline)} requests answered`, `${say(get("Requests left waiting").baseline)} left waiting`] }),
     solution: "The AI reads each request, checks it against your rules, and writes the reply. Your team just looks it over.",
@@ -81,8 +82,7 @@ export const offices = {
         bad: "Not quite. 180 people can't fit in a room for 150, so be honest and suggest another option.",
         after: { title: "The customer gets", lines: ["\"Our room holds 150. Could you invite fewer guests, or shall we suggest another venue?\""] } },
     ],
-    lesson: "So you set the rules once, and the AI follows them on every request, day or night.",
-    result: "Here's that same venue over a month. Each request takes half the time, so nobody is left waiting.",
+    lesson: "You set the rules once, and the AI follows them on every request, day or night.",
     proof: { metric: "Requests answered", label: "Requests answered a month" },
     columns: ["Today", "With AI"], main: ["volume", "minutes", "manual", "assisted", "value"],
     help: { manual: "Reading it, checking the rules and writing back.", assisted: "Just looking over the reply." },
@@ -92,6 +92,7 @@ export const offices = {
   },
 
   knowledge: {
+    intro: "This team loses 10 hours a week looking up answers. You're the AI. Find the page that proves it.",
     problem: "Picture a team that gets 120 questions a week, like opening hours and group bookings. Each answer takes 5 minutes to find. That's 10 hours gone, every week.",
     pain: get => ({ title: "One week without AI", lines: [`${say(get("Questions your team looks up").baseline)} questions`, `${say(get("Staff time finding answers").baseline)} hours spent looking`] }),
     solution: "The AI finds the answer in your own documents and shows the page it came from. If no page has it, it asks a person instead of guessing.",
@@ -115,8 +116,7 @@ export const offices = {
         bad: "Not quite. No page mentions parking, so any answer would be a guess. Ask the team.",
         after: { title: "The customer gets", lines: ["\"Good question. I'm checking with the team.\""] } },
     ],
-    lesson: "So the AI only says what your documents say, and it's honest when it doesn't know.",
-    result: "Here's that same team over a week. The AI answers what's written down, and your team only looks up the rest.",
+    lesson: "The AI only says what your documents say, and it's honest when it doesn't know.",
     proof: { metric: "Staff time finding answers", label: "Hours spent looking a week" },
     columns: ["Today", "With AI"], main: ["volume", "minutes", "covered"],
     help: { covered: "The AI can only answer what's in your documents." },
@@ -127,6 +127,7 @@ export const offices = {
   },
 
   automation: {
+    intro: "This shop gets more jobs than it can finish in a day. You're the AI. Handle the safe ones.",
     problem: "Picture an online shop with 140 orders, refunds and forms a day. The team has time for 85. Some are repeats, and the rest wait until tomorrow.",
     pain: get => ({ title: "One day without AI", lines: [`${say(get("Jobs finished").baseline)} jobs finished`, `${say(get("Jobs left over").baseline)} left for tomorrow`] }),
     solution: "The AI does the everyday jobs, skips repeats, and brings anything risky to a person.",
@@ -155,8 +156,7 @@ export const offices = {
         bad: "Not quite. It should try again, and tell a person if it still doesn't work.",
         after: { title: "Why it matters", lines: ["No order gets lost just because a system was busy."] } },
     ],
-    lesson: "So the AI does the everyday work, never does it twice, and stops when a person should decide.",
-    result: "Here's that same shop over a day. Nothing is left for tomorrow, and your team only handles the jobs that need them.",
+    lesson: "The AI does the everyday work, never does it twice, and stops when a person should decide.",
     proof: { metric: "Jobs finished", label: "Jobs finished a day" },
     columns: ["Today", "With AI"], main: ["jobs", "capacity", "approval"],
     help: { capacity: "How many they have time for.", approval: "Big refunds, odd orders, anything risky." },
@@ -166,6 +166,7 @@ export const offices = {
   },
 
   inventory: {
+    intro: "This bar loses $1,200 of stock a month, and nobody knows where. You're the AI. Find what's missing.",
     problem: "Picture a bar that buys $20,000 of stock a month. About 6% is spilled, wasted or goes missing. That's $1,200 gone, and nobody can say where.",
     pain: get => ({ title: "One month without AI", lines: [`$${say(get("Stock lost").baseline)} of stock lost`, `${say(get("Staff time counting").baseline)} hours spent counting`] }),
     solution: "The system works out what should be on the shelf, compares it with your count, and points out what's missing. A person approves every order.",
@@ -194,8 +195,7 @@ export const offices = {
         bad: "Not quite. Your rule says a manager approves every order first.",
         after: { title: "Why it matters", lines: ["One wrong number could buy ten times too much."] } },
     ],
-    lesson: "So plain math finds the gaps, the AI explains them, and a person decides what to do.",
-    result: "Here's that same bar over a month. Less stock goes missing, and counting takes half the time.",
+    lesson: "Plain math finds the gaps, the AI explains them, and a person decides what to do.",
     proof: { metric: "Stock lost", label: "Stock lost a month ($)" },
     columns: ["Today", "With AI"], main: ["items", "spend", "loss", "prevent"],
     help: { loss: "Spills, waste, theft and miscounts. A rough guess is fine.", prevent: "Nobody can stop all of it. Start low.", spend: "What you pay suppliers." },
@@ -205,6 +205,7 @@ export const offices = {
   },
 
   vision: {
+    intro: "Three cameras, and nobody has time to watch them. You're the AI. Decide what's worth an alert.",
     problem: "Picture a stockroom with three cameras running all day. That's 72 hours of video every day. Nobody can watch it, so you find out about problems too late.",
     pain: () => ({ title: "One day without AI", lines: ["72 hours of video", "Nobody watching"] }),
     solution: "The AI looks at the pictures and scores how sure it is that someone is there. If it's sure, it sends an alert. If not, it asks a person.",
@@ -234,8 +235,7 @@ export const offices = {
           { title: "Ask a person on maybes", lines: ["Spotted: 4 of 4", "False alarms: 0", "Checked by a person: 3"] },
         ] },
     ],
-    lesson: "So the AI does the watching, and a person only looks at the few pictures it isn't sure about.",
-    result: "Here are those 8 pictures again. The basic rule raised a false alarm. Asking a person on maybes stopped it.",
+    lesson: "The AI does the watching, and a person only looks at the few pictures it isn't sure about.",
     proof: { metric: "False alarms", label: "False alarms in 8 pictures" },
     columns: ["Basic rule", "Your rule"], main: ["threshold", "policy", "clip"],
     help: { threshold: "Lower catches more people, but raises more false alarms.", clip: "The dark loading area is harder to get right." },
@@ -246,6 +246,7 @@ export const offices = {
 
   /** Not a sales problem but the question behind all of them, so it has its own panels instead of numbers. */
   systems: {
+    intro: "Where should your AI run, and who sees your data? Help three businesses choose.",
     problem: "People often ask: where does our information go, who can see it, and what if the internet is down? Those are good questions to ask before you buy any AI.",
     pain: () => ({ title: "What people ask us", lines: ["Where does our data go?", "Who can see it?", "What if we go offline?"] }),
     solution: "We choose where each part runs: in the cloud, in your own building, or a mix of both. That way it fits your data, your budget and your team.",
@@ -274,24 +275,18 @@ export const offices = {
         bad: "Not quite. Hybrid gives them both: files stay in the office, and a few lines go to the cloud AI.",
         after: { title: "Hybrid", lines: ["Good: private files, strongest AI", "Watch: more parts to set up"] } },
     ],
-    lesson: "So there's no single best answer. It depends on your data, your budget and who looks after it.",
-    result: "Most systems use the same five parts. What changes is where each one runs.",
-    proofCard: { title: "How to choose", lines: ["Start soon, everyday data: cloud", "Private files, strong AI: hybrid", "Nothing can leave: local"] },
-    next: "That was three made-up businesses. Now answer four quick questions about yours.",
+    lesson: "There's no single best answer. It depends on your data, your budget and who looks after it.",
+    proofCard: { title: "How to choose", lines: ["Cloud: everyday data", "Hybrid: private files", "Local: nothing can leave"] },
     menu: { play: "Play the game", numbers: "Find my best fit", blueprint: "See what we've built" },
   },
 };
 
 export const guide = {
-  welcome: "Welcome to DigitalStone HQ! Behind each door is a problem that slows businesses down, and a short game that shows how AI can help.",
-  how: "Here's how it works. You don't need to know anything about AI.",
-  steps: ["1. Pick a problem you have", "2. Play the short game", "3. Try your own numbers"],
-  choose: "Which of these sounds most like your week?",
-  other: "Something else",
-  challenge: "I was hoping you'd say that! We like a challenge, and these doors are only examples. If it eats up time or loses you customers, AI can often help.",
-  signs: ["It happens again and again", "It takes hours, or loses sales", "You can explain what a good result looks like"],
-  invite: "Tell us about it, and we'll give you an honest answer on whether AI is the right tool. Want to do that now?",
+  welcome: "Welcome to DigitalStone HQ! Which of these sounds like your week? I'll take you straight there.",
   back: "Welcome back! Which problem would you like to look at next?",
+  other: "Something else",
+  challenge: "We like a challenge! If your problem looks like this list, AI can often help. Want to tell us about it?",
+  signs: ["It happens again and again", "It takes hours, or loses sales", "You can explain what a good result looks like"],
   sam: [
     "I'm Sam. Not sure where to start? Talk to Maya at the desk. She'll point you to the right door.",
     "Not sure which door is yours? Press the INFO button under any sign. It explains the office in plain words.",

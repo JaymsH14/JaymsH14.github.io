@@ -3,6 +3,8 @@ import { INK, disc, drawText, textWidth, wrapText } from "./pixels.js";
 
 const CLOSED = Symbol("closed");
 const LINE = 10;
+const SPEED = 130; // letters a second
+const PAUSE = 0.3; // seconds before a choice can be tapped, so a double tap never picks one by accident
 let box;
 let running = false;
 let canvas;
@@ -27,7 +29,8 @@ function layout() {
   const width = Math.min(canvas.width - 8, 300);
   const { top, bottom } = edges();
   const floor = canvas.height - bottom - 4;
-  const area = { width, height: 54, x: Math.round((canvas.width - width) / 2), y: floor - 54 };
+  const height = 24 + (box.rows ?? 3) * LINE;
+  const area = { width, height, x: Math.round((canvas.width - width) / 2), y: floor - height };
   const wide = canvas.width >= 290;
   const menu = box.options && placeMenu(area, floor, top);
   const card = box.card && { width: wide ? Math.min(164, area.width - (menu?.width ?? 0) - 4) : area.width, x: area.x };
@@ -57,10 +60,13 @@ function placeMenu(area, floor, top) {
 
 const portraitIn = menu => menu?.beside ? undefined : box.who.portrait;
 
+/** Upright phones are narrow but tall, so the box grows to fit the text instead of adding pages. */
 function paginate() {
   const { area, menu } = layout();
   const rows = wrapText(box.text, area.width - (portraitIn(menu) ? 62 : 20));
-  box.pages = Array.from({ length: Math.ceil(rows.length / 3) }, (_, i) => rows.slice(i * 3, i * 3 + 3));
+  const most = canvas.width < 290 ? 7 : 3;
+  box.rows = Math.min(most, Math.max(3, rows.length));
+  box.pages = Array.from({ length: Math.ceil(rows.length / most) }, (_, i) => rows.slice(i * most, i * most + most));
   turn(0);
 }
 
@@ -71,7 +77,8 @@ function turn(page) {
 }
 
 export const relayout = () => { if (box) paginate(); };
-const choosing = () => box?.options && box.page === box.pages.length - 1 && box.shown >= box.length;
+/** Choices appear with the text, so nobody has to wait for it to finish. */
+const choosing = () => box?.options && box.page === box.pages.length - 1;
 
 const describe = card => card.checks?.map(([text, pass]) => `${text}: ${pass ? "yes" : "no"}.`).join(" ") ?? card.lines?.join(" ")
   ?? ({
@@ -82,7 +89,7 @@ const describe = card => card.checks?.map(([text, pass]) => `${text}: ${pass ? "
 
 function show(entry) {
   return new Promise((resolve, reject) => {
-    box = { ...entry, selected: 0, resolve, reject };
+    box = { ...entry, selected: 0, age: 0, resolve, reject };
     paginate();
     const facts = entry.card ? `${entry.card.title}. ${describe(entry.card)}` : "";
     const list = entry.options ? ` Choices: ${entry.options.join(", ")}. Use up and down, then E.` : "";
@@ -115,10 +122,16 @@ export function tap(x, y) {
   if (!choosing()) { press(); return; }
   const { menu } = layout();
   const index = Math.floor((y - menu.y - 5) / menu.row);
+  if (box.age < PAUSE) return;
   if (x >= menu.x && x < menu.x + menu.width && index >= 0 && index < box.options.length) choose(index);
+  else box.shown = box.length;
 }
 
-export function tick(dt) { if (box) box.shown = Math.min(box.length, box.shown + dt * 60); }
+export function tick(dt) {
+  if (!box) return;
+  box.age += dt;
+  box.shown = Math.min(box.length, box.shown + dt * SPEED);
+}
 
 /* ---------- Drawing ---------- */
 export function panel(r, x, y, w, h, fill = "#fdfcff") {

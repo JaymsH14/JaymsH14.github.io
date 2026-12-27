@@ -51,13 +51,14 @@ for (const room of Object.values(rooms)) {
 assert.deepEqual(demoIds.toSorted(), Object.keys(demos).toSorted());
 console.log("PASS Rooms: every door, station and person can be reached, and doors lead to clear tiles");
 
-const spoken = [...Object.values(problems), guide.welcome, guide.how, ...guide.steps, guide.choose, guide.other, guide.challenge, ...guide.signs, guide.invite, guide.back, ...guide.sam, ...Object.values(themes).flatMap(theme => [...theme.sign, theme.name])];
+const spoken = [...Object.values(problems), guide.welcome, guide.other, guide.challenge, ...guide.signs, guide.back, ...guide.sam, ...Object.values(themes).flatMap(theme => [...theme.sign, theme.name])];
 for (const id of officeIds) {
-  const { rounds, main = [], problem, pain, solution, shows, how, steps, lesson, result, proof, proofCard, presets = [], means, help = {}, menu = {}, next = "" } = offices[id];
+  const { rounds, main = [], intro, problem, pain, solution, shows, how, steps, lesson, proof, proofCard, presets = [], means, help = {}, menu = {} } = offices[id];
   const metrics = values => label => run(id, values).metrics.find(metric => metric.label === label);
   const painCard = pain(metrics());
-  spoken.push(problem, solution, shows, how, ...steps, lesson, result, painCard.title, ...painCard.lines);
-  if (proofCard) spoken.push(next, proofCard.title, ...proofCard.lines, ...Object.values(menu));
+  for (const text of [intro, `You got 4 of 4. ${lesson}`]) assert.ok(text.length <= 115, `${id} fits one screen: ${text}`);
+  spoken.push(intro, problem, solution, shows, how, ...steps, lesson, painCard.title, ...painCard.lines);
+  if (proofCard) spoken.push(proofCard.title, ...proofCard.lines, ...Object.values(menu));
   else { spoken.push(proof.label); assert.ok(metrics()(proof.metric), `${id} result exists`); }
   for (const [label, values] of presets) assert.doesNotMatch(means(metrics(values)), /undefined|NaN/, `${id}: ${label}`);
   for (const name of [...main, ...Object.keys(help)]) assert.ok(demos[id].fields.some(field => field.name === name), `${id} has ${name}`);
