@@ -590,6 +590,9 @@
   margin-top: 8px;
 }
 
+.service-more { margin-top: auto; padding-top: 10px; font-size: 14px; font-weight: 500; color: var(--ds-blue); text-decoration: none; }
+.service-more:hover { text-decoration: underline; }
+
 .service-item {
   font-size: 14px;
   letter-spacing: -0.18px;
@@ -1546,6 +1549,8 @@
   line-height: 1.5;
 }
 
+.tips-more { margin: 18px 0 0; font-size: 14px; color: rgba(255, 255, 255, 0.8); }
+.tips-more a { color: var(--ds-bright-blue); }
 .tips-dash { color: var(--ds-bright-blue); flex-shrink: 0; }
 
 /* --------------------------------------------------------------------------

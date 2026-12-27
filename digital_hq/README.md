@@ -19,8 +19,10 @@ Visitors whose problem isn't shown can tell Maya "Something else", or use the la
 | Event Inquiries | Requests pile up | Sort requests against house rules | Rule checks on each request, and the reply it leads to |
 | Business Knowledge | Same questions daily | Pick the source that proves the answer | The pages the AI found, and the one behind each answer |
 | Task Automation | Too much busywork | Process, skip, or ask a manager | Why each decision matters, with a count on the wall |
-| Cloud Operations | Our website goes down | Respond to a traffic spike | Visitors turned away, until extra servers let everyone in |
+| Inventory and Stock | Stock goes missing | Compare sales with the count | What adds up, what is missing, and what to order |
 | Computer Vision | Too much footage | Alert, review, or ignore | What their own alert rule catches and misses |
+
+The **Systems Room** (`/digital-hq/systems/`) explains how systems are built and whether they run in the cloud, on site, or both. Instead of numbers it has four questions that suggest a setup, and three example builds. The old `/digital-hq/cloud-operations/` address redirects there.
 
 All results come from simple simulations with sample data. They are estimates, not promises.
 
@@ -34,11 +36,16 @@ All results come from simple simulations with sample data. They are estimates, n
 | `game/offices.js` | All dialogue, challenge rounds and office wording |
 | `game/contact.js` | The contact form link, with the visitor's numbers |
 | `game/briefs.js`, `report.js` | What the two-page PDF says, and how it is drawn |
+| `game/systems.js` | Everything the Systems Room panels say, and how the suggestion is made |
 | `game/models.js` | The calculations behind every result |
 | `game/panels.js`, `explain.js` | Map, numbers and how it works |
 | `game/ui.js`, `pixels.js`, `people.js`, `art.js` | Dialogue boxes, pixel font, characters and props, all drawn in code |
 | `tests/verify.mjs` | Checks rooms, wording and calculations |
 | `service/` | Optional live demo and event counts. Not deployed; the game works without it. |
+
+## Visits by office
+
+Each room has its own address, and walking in counts as a page view in Cloudflare Web Analytics (already on). Open the site in the Cloudflare dashboard and look at the paths under `/digital-hq/`. Google Search Console can't see this; it only shows visits that start from a Google search.
 
 ## Working on it
 

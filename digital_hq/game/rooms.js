@@ -82,14 +82,15 @@ export const themes = {
   "event-inquiry": { sign: ["SORT EVENT", "REQUESTS"], name: "Event Inquiries", accent: "#d9534f", shade: "#a8353d", light: "#ff9d8e", host: "Jules" },
   knowledge: { sign: ["FIND", "ANSWERS"], name: "Business Knowledge", accent: "#35915a", shade: "#1f6349", light: "#8ddb7d", host: "Ren" },
   automation: { sign: ["AUTOMATE", "TASKS"], name: "Task Automation", accent: "#c9761f", shade: "#94530f", light: "#ffcb7a", host: "Theo" },
-  "cloud-operations": { sign: ["HANDLE", "OUTAGES"], name: "Cloud Operations", accent: "#7a5fc7", shade: "#543f96", light: "#c3aff5", host: "Ari" },
+  inventory: { sign: ["TRACK", "STOCK"], name: "Inventory and Stock", accent: "#c2477f", shade: "#8f2b59", light: "#ffa9cd", host: "Cleo" },
   vision: { sign: ["WATCH", "CAMERAS"], name: "Computer Vision", accent: "#1b8a96", shade: "#12616b", light: "#7fdde6", host: "Iris" },
+  systems: { sign: ["CLOUD OR", "LOCAL?"], name: "Systems Room", accent: "#7a5fc7", shade: "#543f96", light: "#c3aff5", host: "Ari" },
 };
 export const officeIds = Object.keys(themes);
-const doorCols = [2, 6, 10, 20, 24, 28];
+const doorCols = [2, 6, 10, 20, 24, 28, 32];
 
 /** Build an office. Each has the same three stations, so visitors only learn the layout once. */
-function office(id, { cols, rows, console: at, numbers, blueprint, host, props, ...rest }) {
+function office(id, { cols, rows, console: at, numbers, blueprint, host, props, labels = ["PLAY", "YOUR NUMBERS", "HOW IT WORKS"], ...rest }) {
   const gap = [cols / 2 - 1, cols / 2];
   const index = officeIds.indexOf(id);
   const station = (kind, label, [col, row], width) => {
@@ -107,7 +108,7 @@ function office(id, { cols, rows, console: at, numbers, blueprint, host, props, 
       ...props,
     ],
     people: [{ name: themes[id].host, col: host[0], row: host[1] }],
-    uses: [station("play", "PLAY", at, 4), station("numbers", "YOUR NUMBERS", numbers, 3), station("blueprint", "HOW IT WORKS", blueprint, 3)],
+    uses: [station("play", labels[0], at, 4), station("numbers", labels[1], numbers, 3), station("blueprint", labels[2], blueprint, 3)],
     ...rest,
   };
 }
@@ -119,7 +120,7 @@ const walker = (r, x, y, clock) => {
 
 export const rooms = {
   lobby: {
-    id: "lobby", name: "DigitalStone HQ", cols: 32, rows: 17, gap: [15, 16],
+    id: "lobby", name: "DigitalStone HQ", cols: 36, rows: 17, gap: [15, 16],
     entry: { col: 15, row: 14, dir: "up" },
     paint(r, g, { logo, image }) {
       shell(this, r, {
@@ -132,7 +133,7 @@ export const rooms = {
       for (const [x, color] of [[136, "#ffd66e"], [360, "#8ddb7d"]]) { frame(r, x, 31, 16, 20, color); disc(r, "#ffffff", x + 8, 39, 2); r("#ffffff", x + 5, 44, 6, 1); }
       r("#1f5a9e", 224, 144, 64, 100); r("#2f7fd0", 226, 144, 60, 100); r("#8fd0ff", 229, 144, 1, 100); r("#8fd0ff", 282, 144, 1, 100);
       for (let y = 152; y < 240; y += 12) for (let x = 236; x < 276; x += 12) r("#4a97e4", x + (y / 12 % 2 ? 4 : 0), y, 2, 2);
-      for (const x of [32, 432]) {
+      for (const x of [32, 496]) {
         g.drawImage(image("planter"), x, 160);
         for (let i = 0; i < 16; i += 1) r(i % 3 ? "#8ddb7d" : "#ff9fc0", x + 7 + i * 13 % 34, 169 + i * 7 % 30, 2, 1);
         r("#3d9a58", x + 13, 189, 22, 5);
@@ -143,10 +144,10 @@ export const rooms = {
     props: [
       prop("reception", 207, 144, cells(13, 6, 6, 3)), prop("kiosk", 311, 143, cells(19, 8, 2)),
       prop("plant", 206, 80, cells(13, 4)), prop("plant", 286, 80, cells(18, 4)),
-      prop("cooler", 17, 140, cells(1, 7, 1, 2)), prop("vending", 465, 140, cells(29, 7, 2, 2)),
-      prop("tree", 39, 192, cells(2, 10, 3, 3)), prop("tree", 439, 192, cells(27, 10, 3, 3)),
-      prop("sofa", 107, 176, cells(7, 10, 2)), prop("sofa", 363, 176, cells(23, 10, 2)),
-      prop("table", 113, 208, cells(7, 12, 2)), prop("table", 369, 208, cells(23, 12, 2)),
+      prop("cooler", 17, 140, cells(1, 7, 1, 2)), prop("vending", 529, 140, cells(33, 7, 2, 2)),
+      prop("tree", 39, 192, cells(2, 10, 3, 3)), prop("tree", 503, 192, cells(31, 10, 3, 3)),
+      prop("sofa", 107, 176, cells(7, 10, 2)), prop("sofa", 395, 176, cells(25, 10, 2)),
+      prop("table", 113, 208, cells(7, 12, 2)), prop("table", 401, 208, cells(25, 12, 2)),
       prop("plant", 206, 239, cells(13, 14)), prop("plant", 286, 239, cells(18, 14)),
     ],
     people: [
@@ -156,7 +157,7 @@ export const rooms = {
     uses: [
       { kind: "map", at: cells(19, 8, 2), mark: [323, 104] },
       { kind: "leave", at: cells(15, 16, 2), mark: [256, 236] },
-      { kind: "line", who: "Vending machine", text: "Snacks for the humans. The agents run on tokens.", at: cells(29, 7, 2, 2), mark: [480, 92] },
+      { kind: "line", who: "Vending machine", text: "Snacks for the humans. The agents run on tokens.", at: cells(33, 7, 2, 2), mark: [544, 92] },
       { kind: "line", who: "Water cooler", text: "Glug, glug. Nice and cold.", at: cells(1, 7, 1, 2), mark: [26, 104] },
     ],
   },
@@ -271,32 +272,50 @@ export const rooms = {
     },
   }),
 
-  /** A server room in the middle of an incident. */
-  "cloud-operations": office("cloud-operations", {
-    cols: 16, rows: 12, console: [6, 5], numbers: [2, 6], blueprint: [11, 6], host: [10, 7],
+  /** A stockroom, with a tally of what the player has checked. */
+  inventory: office("inventory", {
+    cols: 18, rows: 13, console: [7, 6], numbers: [2, 7], blueprint: [13, 7], host: [11, 8],
+    paint(r, g) {
+      shell(this, r, {
+        wall: "#f3e3ea", wallShade: "#dcc3cf", trim: "#a5688a", trimLight: "#d79dba", trimDark: "#7e4a67", mat: "#c2477f",
+        floor: checker("#d9cfd6", "#e1d8de", "#c4b8c1", "#efe8ed"),
+      });
+      r(INK, 104, 11, 80, 38); r("#c98f5d", 105, 12, 78, 36); r("#fdfcff", 109, 15, 70, 30);
+      r("#c2477f", 92, 134, 104, 1); r("#c2477f", 92, 166, 104, 1); r("#c2477f", 92, 134, 1, 32); r("#c2477f", 195, 134, 1, 33);
+    },
+    props: [
+      prop("stock", 15, 79, cells(1, 4, 3)), prop("stock", 63, 79, cells(4, 4, 2)), prop("stock", 175, 79, cells(11, 4, 3)), prop("stock", 223, 79, cells(14, 4, 3)),
+      prop("boxes", 15, 190, cells(1, 11, 2)), prop("boxes", 239, 190, cells(15, 11, 2)), prop("plant", 52, 190, cells(3, 11)),
+    ],
+    back(r, clock, calm, g) {
+      [["ok", "ADDS UP", "#35915a"], ["gap", "MISSING", "#d9534f"], ["order", "TO ORDER", "#2f86dd"]].forEach(([bin, label, color], i) => {
+        drawText(g, label, 112, 17 + i * 9, "#4d4a68");
+        for (let n = 0; n < 2; n += 1) r(n < (this.run.counts[bin] ?? 0) ? color : "#dcd7e6", 160 + n * 9, 18 + i * 9, 7, 5);
+      });
+    },
+  }),
+
+  /** Cloud on the left of the wall, an office on the right, and data moving between them. */
+  systems: office("systems", {
+    cols: 16, rows: 12, console: [6, 5], numbers: [2, 6], blueprint: [11, 6], host: [10, 7], labels: ["PLAY", "FIND MY FIT", "WHAT WE BUILT"],
     paint(r) {
       shell(this, r, {
         wall: "#4a4f80", wallShade: "#3a3e69", trim: "#343761", trimLight: "#6f78ac", trimDark: "#272a4c", mat: "#7a5fc7",
         floor: checker("#4a5079", "#525883", "#3f4469", "#6a71a0"),
       });
       r(INK, 84, 11, 88, 38); r("#5e5b7c", 85, 12, 86, 36); r("#181b36", 87, 14, 82, 32);
-      for (let y = 20; y < 44; y += 6) r("#2a2f57", 88, y, 80, 1);
+      disc(r, "#8fe3ff", 100, 24, 8, 4); disc(r, "#8fe3ff", 108, 22, 7, 5); r("#8fe3ff", 94, 24, 22, 5); r("#e3f8ff", 97, 21, 6, 1);
+      r("#ffd66e", 143, 19, 20, 14); r("#fff0b8", 143, 19, 20, 2); for (const x of [146, 152, 158]) r("#4d4a68", x, 23, 3, 3); r("#8a5a3e", 151, 28, 4, 5);
       r("#7a5fc7", 60, 118, 136, 2); r("#7a5fc7", 60, 150, 136, 2);
     },
     props: [
       ...[1, 2, 3, 12, 13, 14].map(col => prop("rack", col * T - 2, 73, cells(col, 4))),
       ...[1, 14].map(col => prop("rack", col * T - 2, 174, cells(col, 10))), prop("rack", 30, 174, cells(2, 10)), prop("rack", 206, 174, cells(13, 10)),
     ],
-    /** Traffic stays over the limit, with alarms flashing, until the player adds servers. */
     back(r, clock, calm, g) {
-      const fixed = this.run.step >= 2;
-      const color = fixed ? "#8ddb7d" : "#ff8d7d";
-      const t = calm ? 0 : Math.floor(clock * 8);
-      for (let x = 89; x < 167; x += 4) r("#5cc9f2", x, fixed ? 17 : 32, 2, 1);
-      for (let i = 0; i < 39; i += 1) r(color, 89 + i * 2, (fixed ? 27 : 22) + Math.round(Math.sin((i + t) * 0.7) * 3), 2, 2);
-      drawText(g, fixed ? "ALL GOOD" : "TOO BUSY", 90, 36, color);
-      const lit = fixed || calm || clock % 1 < 0.5;
-      for (const x of [70, 180]) { r(fixed ? "#5fe0b0" : lit ? "#ff6b61" : "#7a3f55", x, 20, 6, 6); if (lit && !fixed) r("#ff6b6133", x - 4, 16, 14, 14); }
+      const t = calm ? 0 : Math.floor(clock * 6) % 6;
+      for (let x = 119 + t; x < 141; x += 6) r("#8ddb7d", x, 25, 3, 2);
+      drawText(g, "CLOUD", 93, 36, "#8fe3ff"); drawText(g, "LOCAL", 136, 36, "#ffd66e");
     },
     front(r, clock, calm) {
       const blink = calm ? 0 : Math.floor(clock * 4);

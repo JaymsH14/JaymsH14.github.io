@@ -1,6 +1,6 @@
 /** The two-page PDF: the pain point, the numbers used, the results, the system flow and the next step. */
 import { briefs } from "./briefs.js";
-import { challengeUrl, contactUrl, settings } from "./contact.js";
+import { challengeUrl, contactUrl, settings, summary } from "./contact.js";
 import { formatMetric } from "./models.js";
 import { offices, problems } from "./offices.js";
 import { themes } from "./rooms.js";
@@ -210,7 +210,7 @@ export async function makeReport({ id, values, result, columns }) {
   two.paragraph("The first conversation is free. It takes 45 minutes, and there is no sales deck. You talk directly with Jayms, the engineer who builds the system. The button brings your numbers along.", 70, 144, 472, 10, undefined, rgb(0.85, 0.88, 0.93));
   two.box(70, 92, 168, 24, rgb(0, 0.44, 0.89));
   two.draw("Start your free conversation", 84, 100, 10.5, bold, colors.white);
-  two.area(`${site}${contactUrl(id, values)}`, 70, 92, 168, 24);
+  two.area(`${site}${contactUrl(id, summary(id, values))}`, 70, 92, 168, 24);
   const sky = rgb(0.55, 0.8, 1);
   two.draw("or email", 250, 100, 10, undefined, colors.white);
   two.link(`mailto:${email}?subject=${encodeURIComponent(`My Digital HQ report: ${themes[id].name}`)}`, email, 292, 100, 10, sky);

@@ -236,6 +236,10 @@
   margin-top: 28px;
 }
 
+.hero-more { margin: 18px 0 0; font-size: 15px; color: rgba(255, 255, 255, 0.62); }
+.hero-more a { color: var(--ds-bright-blue); text-decoration: none; }
+.hero-more a:hover { text-decoration: underline; }
+
 .logo-strip {
   max-width: 1080px;
   margin: 76px auto 0;
@@ -688,6 +692,19 @@
   grid-template-columns: repeat(2, 1fr);
   gap: 16px;
 }
+
+/* --------------------------------------------------------------------------
+   Industries (Services page)
+   -------------------------------------------------------------------------- */
+
+.industries-section { background: var(--ds-white); color: var(--ds-near-black); padding: var(--section-pad-y) var(--section-pad-x); }
+.industries-h2 { margin: 14px 0 40px; font-family: var(--ds-font-display); font-size: clamp(2rem, 5vw, 3rem); font-weight: 600; line-height: 1.08; letter-spacing: -0.9px; }
+.industries-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 28px 40px; margin: 0; padding: 0; list-style: none; }
+.industries-list li { padding-top: 16px; border-top: 1px solid rgba(0, 0, 0, 0.12); }
+.industries-list h3 { margin: 0 0 6px; font-size: 18px; font-weight: 600; }
+.industries-list p { margin: 0; font-size: 15px; line-height: 1.55; color: rgba(0, 0, 0, 0.62); }
+.industries-note { margin: 36px 0 0; font-size: 15px; }
+.industries-note a { color: var(--ds-blue); }
 
 /* --------------------------------------------------------------------------
    Process
@@ -1277,6 +1294,15 @@
   margin: 0 auto;
 }
 
+.founder-photo {
+  display: block;
+  width: 200px;
+  height: 240px;
+  object-fit: cover;
+  object-position: 50% 12%;
+  border-radius: 20px;
+}
+
 .founder-aside { text-align: left; }
 
 .founder-name {
@@ -1493,7 +1519,13 @@
     text-align: center;
   }
   .founder-aside { text-align: center; }
+  .founder-photo { margin: 0 auto; }
   .founder-social { justify-content: center; }
   .founder-p { margin-left: auto; margin-right: auto; }
   .founder-h2 { font-size: 2.25rem; }
+}
+
+/* Very small phones: stack the two-column grids that can't shrink any further. */
+@media (max-width: 359px) {
+  .skills-grid, .stats-row { grid-template-columns: 1fr; }
 }

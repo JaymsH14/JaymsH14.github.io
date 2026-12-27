@@ -223,42 +223,43 @@ export const demos = {
       };
     },
   },
-  "cloud-operations": {
-    title: "Cloud Operations Center",
-    reference: { href: "/services/", label: "Explore managed operations" },
-    contact: "automate",
+  inventory: {
+    title: "Inventory Intelligence",
+    reference: { href: "/hospitality/#hpanel-inventory", label: "Read the inventory demo" },
+    contact: "hosp-inventory",
     fields: [
-      number("load", "Visits a minute at the busiest time", 1200, 0, 20000),
-      number("capacity", "Visits a minute your site can serve", 800, 1, 20000),
-      number("window", "How long the rush lasts (minutes)", 10, 2, 60),
-      choice("fault", "What went wrong", { spike: "Too many visitors", dependency: "A service the site needs is down" }),
-      choice("strategy", "What you do about it", { fallback: "Switch on extra servers", diagnose: "Only send an alert" }),
+      number("items", "Different items you count", 150, 0, 10000),
+      number("counts", "Full counts a month", 4, 0, 31),
+      number("manual", "Minutes per item today", 2, 1, 60),
+      number("assisted", "Minutes per item with AI", 1, 1, 60),
+      number("spend", "Stock you buy a month ($)", 20000, 0, 10000000),
+      number("loss", "Stock lost, wasted or missing (%)", 6, 0, 100),
+      number("prevent", "Share of that loss you could stop (%)", 40, 0, 100),
+      number("cost", "AI cost a month ($)", 250, 0, 100000),
+      choice("sales", "Your sales system", { connected: "Connected", manual: "Not connected" }),
     ],
     run(c) {
-      const capacity = c.fault === "dependency" ? Math.floor(c.capacity / 4) : c.capacity;
-      const restored = c.strategy === "fallback" ? Math.min(c.capacity * 2, 20000) : capacity;
-      const detect = 2;
-      const missed = limit => Math.max(0, c.load - limit);
-      const baseErrors = missed(capacity) * c.window;
-      const aidedErrors = missed(capacity) * detect + missed(restored) * (c.window - detect);
-      const healthy = missed(restored) === 0;
-      const latency = limit => c.load ? Math.round(80 + 180 * Math.min(2, c.load / Math.max(1, limit))) : 0;
+      const connected = c.sales === "connected";
+      const checks = c.items * c.counts;
+      const minutes = connected ? c.assisted : c.manual;
+      const lost = count(c.spend * c.loss / 100);
+      const stopped = connected ? count(lost * c.prevent / 100) : 0;
       return {
-        headline: healthy ? "Service can cover demand after the response" : "Demand still exceeds available capacity",
+        headline: connected ? "Counts compared with sales" : "Sales system not connected",
         metrics: [
-          metric("Visits that got an error", baseErrors, aidedErrors),
-          metric("Visits that worked", c.load * c.window - baseErrors, c.load * c.window - aidedErrors),
-          metric("Visits it can serve", capacity, restored, "a minute"),
-          metric("Estimated page wait", latency(capacity), latency(restored), "ms"),
-          metric("Minutes with errors", missed(capacity) ? c.window : 0, missed(capacity) ? healthy ? detect : c.window : 0, "minutes"),
+          metric("Stock lost", lost, lost - stopped, "USD"),
+          metric("Staff time counting", checks * c.manual / 60, checks * minutes / 60, "hours"),
+          metric("Counts checked against sales", 0, connected ? checks : 0),
+          metric("AI cost", 0, c.cost, "USD"),
         ],
         trace: [
-          step("00:00 · Incident", "Apply the selected load and fault.", { requestsPerMinute: c.load, capacity }),
-          step("02:00 · Health check", "Compare traffic with capacity.", { excessRequestsPerMinute: missed(capacity) }),
-          step("02:00 · Response", c.strategy === "fallback" ? "Switch to simulated reserve capacity." : "Alert the operator and keep collecting telemetry.", { capacityAfterResponse: restored }),
-          step("Window end", healthy ? "Available capacity covers the modeled load." : "Some requests remain unserved.", { failedRequests: aidedErrors }),
+          step("Sales import", connected ? "Load sample sales for the period." : "No sales data. Ask staff to connect the system.", { source: c.sales }),
+          step("Expected stock", "Opening stock plus deliveries, minus what was sold.", { opening: 12, delivered: 0, sold: 5, expected: 7 }),
+          step("Count check", connected ? "Compare the count with the expected number." : "Skip the check until sales data arrives.", connected ? { expected: 7, counted: 4, missing: 3 } : { skipped: true }),
+          step("Reorder check", "Compare what is left with daily use and delivery time.", { left: 40, dailyUse: 30, deliveryDays: 2, suggestOrder: true }),
+          step("Order approval", "Hold the suggested order for a manager.", { status: "waiting_for_manager" }),
         ],
-        note: "Visits above the limit get an error. If a service the site needs is down, the site can serve 25% of its normal visits. Extra servers start at minute two and double what the site can normally serve. Page wait is a rough estimate that grows as the site fills up.",
+        note: "Stock lost = what you buy times the share you lose. The share you could stop is your own estimate, because it depends on why stock goes missing. If your sales system isn't connected, nothing can be checked, so nothing improves.",
       };
     },
   },

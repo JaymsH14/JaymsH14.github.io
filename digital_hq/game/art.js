@@ -153,6 +153,20 @@ export const art = {
     r("#20233f", 2, 47, 4, 2); r("#20233f", 14, 47, 4, 2);
   }),
 
+  /** Stockroom shelving with bottles, tins and a gap or two. */
+  stock: sprite(50, 48, r => {
+    r("#77749a", 1, 1, 3, 46); r("#77749a", 46, 1, 3, 46); r("#5e5b7c", 4, 2, 42, 43);
+    const goods = ["#5a9e5c", "#c9713f", "#e8e4f5", "#e8685e", "#5cc9f2", "#ffd66e"];
+    for (let row = 0; row < 3; row += 1) {
+      for (let i = 0; i < 7; i += 1) {
+        if ((i + row * 3) % 6 === 4) continue;
+        const [x, y] = [5 + i * 6, 5 + row * 14];
+        r(goods[(i + row * 2) % 6], x, y + 3, 4, 7); if (row !== 1) r(goods[(i + row * 2) % 6], x + 1, y, 2, 3); r("#ffffff99", x, y + 5, 4, 2);
+      }
+      r("#c9c7dd", 2, 15 + row * 14, 46, 2);
+    }
+  }),
+
   camera: sprite(24, 38, r => {
     r("#5e5b7c", 10, 14, 3, 12); r("#77749a", 4, 33, 3, 4); r("#77749a", 6, 28, 3, 6); r("#77749a", 9, 24, 5, 5); r("#77749a", 14, 28, 3, 6); r("#77749a", 16, 33, 3, 4);
     r("#f1f0f9", 4, 3, 15, 11); r("#c9c7dd", 4, 10, 15, 4); r("#3a3753", 1, 5, 4, 7); r("#5cc9f2", 1, 6, 2, 4); r("#e8685e", 15, 5, 2, 2); r("#4d4a68", 8, 1, 7, 2);
@@ -193,6 +207,7 @@ export const screens = {
   "event-inquiry": r => { for (let i = 0; i < 18; i += 1) r([3, 9, 13].includes(i) ? "#ffd66e" : i % 5 === 1 ? "#ff8d7d" : "#5c638f", 5 + i % 6 * 6, 2 + Math.floor(i / 6) * 5, 5, 4); },
   knowledge: r => { r("#ffffff", 8, 3, 13, 12); r("#ffffff", 23, 3, 13, 12); for (const y of [5, 8, 11]) { r("#8f9cc4", 10, y, 9, 1); r(y === 8 ? "#4bab66" : "#8f9cc4", 25, y, 9, 1); } },
   automation: r => { for (const [x, color] of [[4, "#ffd66e"], [18, "#8ddb7d"], [32, "#ff8d7d"]]) { r(color, x, 6, 8, 7); r("#ffffff88", x, 6, 8, 2); } r("#8f9cc4", 13, 9, 4, 1); r("#8f9cc4", 27, 9, 4, 1); },
-  "cloud-operations": r => [12, 12, 11, 12, 11, 5, 2, 3, 6, 10, 11, 12].forEach((y, i) => r(y < 7 ? "#ff8d7d" : "#8ddb7d", 4 + i * 3, y, 3, 2)),
+  inventory: r => { for (const y of [7, 15]) r("#c9c7dd", 5, y, 34, 1); [["#8ddb7d", 7, 2], ["#ffd66e", 14, 2], ["#ff8d7d", 21, 2], ["#5cc9f2", 28, 2], ["#ffd66e", 7, 10], ["#8ddb7d", 21, 10], ["#5cc9f2", 28, 10]].forEach(([color, x, y]) => { r(color, x, y + 1, 5, 4); r("#ffffff88", x, y + 1, 5, 1); }); },
+  systems: r => { disc(r, "#8fe3ff", 9, 9, 5, 3); r("#8fe3ff", 5, 9, 12, 4); r("#ffffff", 6, 8, 4, 1); for (const x of [19, 22, 25]) r("#8ddb7d", x, 10, 2, 1); r("#ffd66e", 29, 5, 10, 9); for (const [x, y] of [[31, 7], [35, 7], [31, 10], [35, 10]]) r("#4d4a68", x, y, 2, 2); },
   vision: r => { r("#ffffff", 12, 6, 20, 7); r("#ffffff", 15, 4, 14, 11); r("#26a3ad", 18, 5, 8, 9); r("#20233f", 20, 7, 4, 5); r("#ffffff", 21, 7, 1, 2); },
 };

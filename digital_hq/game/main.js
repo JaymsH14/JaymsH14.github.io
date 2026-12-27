@@ -5,7 +5,7 @@ import { cast } from "./people.js";
 import { T, officeIds, openTile, plate, rooms, themes } from "./rooms.js";
 import { guide, offices, problems } from "./offices.js";
 import { challengeUrl } from "./contact.js";
-import { contact, openBlueprint, openInfo, openMap, openNumbers, panelOpen, samplePain, sampleProof, track } from "./panels.js";
+import { closePanel, contact, openBlueprint, openInfo, openMap, openNumbers, panelOpen, samplePain, sampleProof, track } from "./panels.js";
 import * as ui from "./ui.js";
 
 const canvas = document.querySelector("#game");
@@ -177,7 +177,8 @@ function enter(target, spawn) {
   if (room.id === chosen) chosen = undefined;
   live.textContent = room.name;
   document.title = room === rooms.lobby ? "Digital HQ | DigitalStone AI" : `${room.name} | Digital HQ`;
-  history.replaceState(null, "", room === rooms.lobby ? "/digital-hq/" : `/digital-hq/${room.id}/`);
+  const address = room === rooms.lobby ? "/digital-hq/" : `/digital-hq/${room.id}/`;
+  if (location.pathname !== address) history.pushState(null, "", address); // also counts as a page view in Cloudflare Web Analytics
 }
 
 function updateWipe(dt) {
@@ -247,6 +248,10 @@ async function sam() {
   } finally { person.wait = 1; }
 }
 
+/** What the three stations are called in conversation. */
+const MENU = { play: "Play the game", numbers: "Try my numbers", blueprint: "See how it works" };
+const menuFor = id => offices[id].menu ?? MENU;
+
 const talkingAs = (id, tag) => ({ ...host(themes[id].host), tag });
 const numbers = id => { tried.add(id); openNumbers(id); };
 
@@ -263,13 +268,14 @@ async function explain(id) {
 async function specialist(id) {
   const me = host(themes[id].host);
   const first = !met.has(id);
+  const menu = menuFor(id);
   if (first) {
     met.add(id);
     await ui.say(me, `Hi, I'm ${me.name}! Let me show you what this office is about.`);
     await explain(id);
   }
   const picked = await ui.ask(me, first ? "Ready to try it?" : "What would you like to do?",
-    ["Play the game", first ? "Explain that again" : "Explain this office", "Try my numbers", "See how it works", "Talk to DigitalStone", "Look around"]);
+    [menu.play, first ? "Explain that again" : "Explain this office", menu.numbers, menu.blueprint, "Talk to DigitalStone", "Look around"]);
   if (picked === 0) await challenge(id);
   if (picked === 1) { await explain(id); await specialist(id); }
   if (picked === 2) numbers(id);
@@ -297,8 +303,8 @@ async function challenge(id) {
   track(id, "demo_complete");
   await ui.say(talkingAs(id, "THE POINT"), `You got ${score} of ${office.rounds.length}. ${office.lesson}`);
   await ui.say(talkingAs(id, "THE RESULT"), office.result, sampleProof(id));
-  const picked = await ui.ask(talkingAs(id, "YOUR TURN"), "That was a sample business. Now try your own numbers. Rough guesses are fine.",
-    ["Try my numbers", "Play again", "See how it works", "Talk to DigitalStone", "Look around"]);
+  const picked = await ui.ask(talkingAs(id, "YOUR TURN"), office.next ?? "That was a sample business. Now try your own numbers. Rough guesses are fine.",
+    [menuFor(id).numbers, "Play again", menuFor(id).blueprint, "Talk to DigitalStone", "Look around"]);
   if (picked === 0) numbers(id);
   if (picked === 1) await challenge(id);
   if (picked === 2) openBlueprint(id);
@@ -516,6 +522,12 @@ addEventListener("keydown", event => {
 addEventListener("keyup", event => {
   running = event.shiftKey;
   if (KEYS[event.code]) release(KEYS[event.code]);
+});
+/** The browser's Back and Forward buttons move between rooms. */
+addEventListener("popstate", () => {
+  ui.close();
+  closePanel();
+  travel(rooms[location.pathname.split("/")[2]]?.id ?? "lobby");
 });
 addEventListener("blur", () => { held.length = 0; running = false; });
 addEventListener("resize", resize);

@@ -5,10 +5,12 @@ import { demos, runDemo } from "../game/models.js";
 import { explainStep } from "../game/explain.js";
 import { briefs } from "../game/briefs.js";
 import { contactUrl, summary } from "../game/contact.js";
+import { bestFit, builds, fitQuestions, fitSummary, parts, places } from "../game/systems.js";
 import { guide, offices, problems } from "../game/offices.js";
 import { officeIds, openTile, rooms, themes } from "../game/rooms.js";
 import worker, { DailyBudget } from "../service/worker.mjs";
 
+const demoIds = officeIds.filter(id => id !== "systems"); // the Systems Room has answers instead of numbers
 const STEPS = [[0, -1], [0, 1], [-1, 0], [1, 0]];
 const key = (col, row) => `${col},${row}`;
 
@@ -46,16 +48,17 @@ for (const room of Object.values(rooms)) {
     });
   }
 }
-assert.deepEqual(officeIds.toSorted(), Object.keys(demos).toSorted());
+assert.deepEqual(demoIds.toSorted(), Object.keys(demos).toSorted());
 console.log("PASS Rooms: every door, station and person can be reached, and doors lead to clear tiles");
 
 const spoken = [...Object.values(problems), guide.welcome, guide.how, ...guide.steps, guide.choose, guide.other, guide.challenge, ...guide.signs, guide.invite, guide.back, ...guide.sam, ...Object.values(themes).flatMap(theme => [...theme.sign, theme.name])];
 for (const id of officeIds) {
-  const { rounds, main, problem, pain, solution, shows, how, steps, lesson, result, proof, presets, means, help } = offices[id];
+  const { rounds, main = [], problem, pain, solution, shows, how, steps, lesson, result, proof, proofCard, presets = [], means, help = {}, menu = {}, next = "" } = offices[id];
   const metrics = values => label => run(id, values).metrics.find(metric => metric.label === label);
   const painCard = pain(metrics());
-  spoken.push(problem, solution, shows, how, ...steps, lesson, result, proof.label, painCard.title, ...painCard.lines);
-  assert.ok(metrics()(proof.metric), `${id} result exists`);
+  spoken.push(problem, solution, shows, how, ...steps, lesson, result, painCard.title, ...painCard.lines);
+  if (proofCard) spoken.push(next, proofCard.title, ...proofCard.lines, ...Object.values(menu));
+  else { spoken.push(proof.label); assert.ok(metrics()(proof.metric), `${id} result exists`); }
   for (const [label, values] of presets) assert.doesNotMatch(means(metrics(values)), /undefined|NaN/, `${id}: ${label}`);
   for (const name of [...main, ...Object.keys(help)]) assert.ok(demos[id].fields.some(field => field.name === name), `${id} has ${name}`);
   for (const round of rounds) {
@@ -77,7 +80,7 @@ offices.vision.rounds.at(-1).after.forEach(({ lines }, index) => {
 });
 console.log("PASS Challenges: text is drawable and event answers match the simulation");
 
-for (const id of officeIds) {
+for (const id of demoIds) {
   const { story, stakes, gain, flow, people, needs, first, sample = [] } = briefs[id];
   for (const name of sample) assert.ok(demos[id].fields.some(field => field.name === name), `${id} has ${name}`);
   for (const [, changes] of [["defaults", {}], ...offices[id].presets]) {
@@ -89,18 +92,28 @@ for (const id of officeIds) {
 }
 console.log("PASS Reports: every office has a full brief that reads correctly with each example");
 
-for (const id of officeIds) {
+for (const id of demoIds) {
   const values = Object.fromEntries(demos[id].fields.map(field => [field.name, field.value]));
   const number = demos[id].fields.find(field => !field.options);
   const own = { ...values, [number.name]: number.value + 1 };
   assert.match(summary(id, values), /^Example numbers/);
   assert.match(summary(id, own), /^My numbers/);
   assert.doesNotMatch(summary(id, own), /undefined|NaN/);
-  const url = new URL(contactUrl(id, own), "https://example.com");
+  const url = new URL(contactUrl(id, summary(id, own)), "https://example.com");
   assert.equal(new URLSearchParams(url.hash.slice(1)).get("numbers"), summary(id, own));
   assert.deepEqual([...url.searchParams.keys()], ["starter"], "numbers stay after the #, out of server logs");
 }
 console.log("PASS Contact link: carries each office's numbers, and says when they are only examples");
+
+const fit = answers => bestFit({ ...Object.fromEntries(fitQuestions.map(({ name, value }) => [name, value])), ...answers }).place;
+assert.equal(fit(), "cloud");
+assert.equal(fit({ data: "sensitive" }), "hybrid");
+assert.equal(fit({ data: "stay" }), "local");
+assert.equal(fit({ offline: "run" }), "local");
+assert.ok(parts.every(([, , where]) => Object.keys(places).every(place => where[place])));
+assert.deepEqual(builds.map(({ place }) => place).toSorted(), Object.keys(places).toSorted());
+assert.doesNotMatch(fitSummary({ data: "stay", offline: "wait", care: "team", load: "heavy" }), /undefined/);
+console.log("PASS Systems Room: answers lead to the right setup, with a built example of each");
 
 const shell = readFileSync(new URL("../pages/_shell.html", import.meta.url), "utf8");
 for (const file of readdirSync(new URL("../game/", import.meta.url)).filter(name => name.endsWith(".js"))) {
@@ -147,8 +160,9 @@ assert.equal(get(run("knowledge"), "Staff time finding answers"), 3);
 assert.match(run("knowledge", { corpus: "mixed" }).sample, /ask the team/);
 assert.match(run("knowledge", { corpus: "mixed", policy: "current" }).sample, /25 or more/);
 assert.equal(get(run("automation", { fault: "offline" }), "Jobs finished"), 25);
-assert.equal(get(run("cloud-operations"), "Visits that got an error"), 800);
-assert.equal(get(run("cloud-operations", { strategy: "diagnose" }), "Visits that got an error"), 4000);
+assert.equal(get(run("inventory"), "Stock lost"), 720);
+assert.equal(get(run("inventory"), "Staff time counting"), 10);
+assert.equal(get(run("inventory", { sales: "manual" }), "Stock lost"), 1200);
 assert.equal(get(run("vision", { threshold: 60 }), "People missed"), 1);
 assert.equal(get(run("vision"), "False alarms"), 0);
 console.log("PASS Outcome assertions: financial math, zero traffic, exceptions, conflicts, retry and review");

@@ -23,10 +23,11 @@ const examples = {
   Routing: "Send routine jobs to a worker and exceptions to a reviewer. For example, send a standard order to fulfillment but ask a manager about an unusually large one.",
   Dispatch: "Ask the next system to do its part. If it returns a temporary error, the worker can retry the same job while keeping the original ID.",
   Settlement: "Record what finished and leave unresolved work visible. For example, a team can recover the remaining orders when an integration is restored.",
-  "00:00 · Incident": "Traffic and available capacity set the starting conditions. For example, 1,000 requests a minute overload a service that can handle only 800.",
-  "02:00 · Health check": "Check what the service is actually handling. The gap between incoming requests and capacity shows how much demand the service is missing.",
-  "02:00 · Response": "Apply the response you selected. Reserve capacity can serve more requests. An alert-only response tells staff about the incident while the service continues at its current capacity.",
-  "Window end": "Count requests served and failed over the same time window. That makes it easier to compare the effect of your response with the baseline.",
+  "Sales import": "Start with what was sold. Each sale tells the system what should have left the shelf, such as two ounces of gin for every gin and tonic.",
+  "Expected stock": "Work out what should be left. For example, 12 bottles at the start, minus 5 sold, means 7 should be on the shelf. This is plain math, not AI.",
+  "Count check": "Compare that with the real count. If 7 should be there but only 4 are, the system flags 3 missing and lists likely reasons, such as breakage or a delivery that came up short.",
+  "Reorder check": "Look at how fast each item is used and how long delivery takes. If 40 limes are left and you use 30 a day, a two-day delivery means ordering now.",
+  "Order approval": "The order is written but not sent. A manager checks the amount and approves it, so no money is spent by mistake.",
 };
 
 export function explainStep(step, values) {

@@ -77,7 +77,7 @@ export default {
 
     try {
       if (path === "/event") {
-        if (Object.keys(input).length !== 2 || !Object.hasOwn(demos, input.demo) || !events.has(input.event)) {
+        if (Object.keys(input).length !== 2 || !(Object.hasOwn(demos, input.demo) || input.demo === "systems") || !events.has(input.event)) {
           return respond({ error: "Unknown analytics event." }, 400, origin);
         }
         const key = request.headers.get("CF-Connecting-IP") ?? "preview";

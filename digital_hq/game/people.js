@@ -65,6 +65,7 @@ const CAST = {
   Ren: { colors: look("light", "#c9713f", "#f0a066", "#a5562d", "#4bab66", "#2f7d54"), long: true, glasses: true },
   Theo: { colors: look("tan", "#7a5236", "#a87a52", "#5e3d28", "#f0923c", "#c46d22"), beard: true },
   Ari: { colors: look("light", "#4a4a68", "#77749a", "#3a3a55", "#8a6fd1", "#6a52ab"), glasses: true },
+  Cleo: { colors: look("tan", "#8a4b2f", "#b8704a", "#6b3823", "#c2477f", "#8f2b59"), glasses: true, long: true },
   Iris: { colors: look("brown", "#3b2a24", "#6b4c3c", "#2b1e1a", "#26a3ad", "#1b7a86"), long: true },
 };
 

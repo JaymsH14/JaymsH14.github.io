@@ -99,3 +99,12 @@ html:not(.playing) :is(#game, #pad, #hint, #open-map) { display: none; }
 .steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 6px; background: var(--accent); color: #fff; font-weight: 700; line-height: 32px; text-align: center; }
 .steps p { margin: 0 !important; }
 #panel pre { max-height: 260px; overflow: auto; padding: 12px; border-radius: 6px; background: var(--night); color: #d7e6ff; font-size: 13px; }
+
+.place { justify-self: start; padding: 2px 10px; border-radius: 99px; font-size: 13px; font-weight: 700; white-space: nowrap; background: #ece6fb; color: #543f96; }
+.place.cloud { background: #dff1ff; color: #17497f; } .place.local { background: #fff0cc; color: #7a4a08; }
+.reasons { margin: 0 0 14px; padding-left: 20px; } .reasons li { margin-bottom: 4px; }
+#panel table { width: 100%; border-collapse: collapse; } #panel caption { padding: 4px 0; font-weight: 700; text-align: left; }
+#panel :is(th, td) { padding: 7px 0; border-top: 1px solid #e6e4f0; text-align: left; vertical-align: top; } #panel td { text-align: right; } #panel th small { display: block; }
+.builds { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-bottom: 18px; }
+.builds section { display: grid; align-content: start; gap: 6px; padding: 14px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; }
+.builds p { margin: 0 !important; } .builds ol { margin: 4px 0; padding-left: 22px; font-size: 14px; } .builds a { color: var(--blue); font-weight: 700; }

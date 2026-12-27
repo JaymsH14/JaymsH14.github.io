@@ -26,5 +26,5 @@ export function summary(id, values) {
 /** Everything after # stays in the browser, so the numbers never reach a server until the form is sent. */
 const link = (starter, details) => `/contact/?starter=${starter}#${new URLSearchParams(details)}`;
 
-export const contactUrl = (id, values) => link(demos[id].contact, { hq: themes[id].name, ...values && { numbers: summary(id, values) } });
+export const contactUrl = (id, details) => link(demos[id]?.contact ?? "assessment", { hq: themes[id].name, ...details && { numbers: details } });
 export const challengeUrl = link("challenge", { hq: "New challenge" });

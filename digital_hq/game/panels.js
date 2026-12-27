@@ -1,10 +1,11 @@
 /** HTML panels over the game: the office map, "your numbers", and the blueprint. */
-import { challengeUrl, contactUrl } from "./contact.js";
+import { challengeUrl, contactUrl, summary } from "./contact.js";
 import { demos, formatMetric, questions, runDemo } from "./models.js";
 import { explainStep } from "./explain.js";
 import { offices, problems } from "./offices.js";
 import { officeIds, themes } from "./rooms.js";
 import { cast } from "./people.js";
+import { bestFit, builds, fitQuestions, fitSummary, parts, places, upkeep } from "./systems.js";
 
 const dialog = document.querySelector("#panel");
 const { liveUrl, analyticsUrl, email } = document.body.dataset;
@@ -32,11 +33,12 @@ const reader = (id, values = defaults(id)) => {
   const { metrics } = runDemo(demos[id], values);
   return label => metrics.find(item => item.label === label);
 };
-export const samplePain = id => offices[id].pain(reader(id));
+export const samplePain = id => offices[id].pain(demos[id] && reader(id));
 
 /** The before and after card that closes each challenge. */
 export function sampleProof(id) {
-  const { proof, columns } = offices[id];
+  const { proof, columns, proofCard } = offices[id];
+  if (proofCard) return proofCard;
   const { baseline, assisted } = reader(id)(proof.metric);
   return { title: "Sample result", scene: "compare", label: proof.label, columns, before: baseline, after: assisted };
 }
@@ -55,8 +57,14 @@ dialog.addEventListener("click", event => { if (event.target === dialog) dialog.
 /** Opens the contact form, with the visitor's numbers if they have looked at them. */
 export function contact(id) {
   track(id, "contact_click");
-  location.href = contactUrl(id, saved[id]);
+  location.href = contactUrl(id, saved[id] && (id === "systems" ? fitSummary : values => summary(id, values))(saved[id]));
 }
+
+const panelButton = (label, action) => {
+  const button = el("button", { type: "button", className: "button" }, label);
+  button.addEventListener("click", action);
+  return button;
+};
 
 const contactButton = id => {
   const button = el("button", { type: "button", className: "button primary" }, "Talk to us about this");
@@ -75,7 +83,7 @@ export function openMap({ visit, current, finished }) {
     button.addEventListener("click", () => { dialog.close(); visit(id); });
     return el("li", {}, button);
   }), el("li", { className: "wide" }, el("a", { href: challengeUrl },
-    el("strong", {}, "Something else?"), el("em", {}, "Bring us a challenge"), el("span", {}, "These six are only examples. Tell us your problem, and we'll tell you honestly whether AI can help."))));
+    el("strong", {}, "Something else?"), el("em", {}, "Bring us a challenge"), el("span", {}, "These are only examples. Tell us your problem, and we'll tell you honestly whether AI can help."))));
   const lobby = el("button", { type: "button", className: "button" }, "Go to the lobby");
   lobby.addEventListener("click", () => { dialog.close(); visit("lobby"); });
   open("Where to?", "Pick the problem that sounds like yours and go straight there.", "#1f62ab", list,
@@ -141,6 +149,7 @@ function pictureStrip({ trace }, { threshold }) {
 }
 
 export function openNumbers(id) {
+  if (id === "systems") { openFit(); return; }
   const demo = demos[id];
   const office = offices[id];
   const values = valuesFor(id);
@@ -238,6 +247,7 @@ function liveSample() {
 
 /* ---------- Blueprint ---------- */
 export function openBlueprint(id) {
+  if (id === "systems") { openBuilds(); return; }
   track(id, "engineer_view");
   const demo = demos[id];
   const values = valuesFor(id);
@@ -250,4 +260,42 @@ export function openBlueprint(id) {
     el("p", { className: "actions" }, contactButton(id), numbers, el("a", { className: "button", href: demo.reference.href }, demo.reference.label)));
 }
 
+/* ---------- Systems Room ---------- */
+const badge = place => el("span", { className: `place ${place}` }, places[place].name);
+
+/** Four questions, a suggestion, and where each part would run. */
+export function openFit() {
+  const values = saved.systems ??= Object.fromEntries(fitQuestions.map(({ name, value }) => [name, value]));
+  const answer = el("div", { role: "status" });
+  const update = () => {
+    const { place, reasons } = bestFit(values);
+    answer.replaceChildren(
+      el("p", { className: "headline" }, `A good place to start: ${places[place].name}`), el("p", {}, places[place].text),
+      el("ul", { className: "reasons" }, ...reasons.map(text => el("li", {}, text))),
+      el("table", {}, el("caption", {}, "Where each part would run"), el("tbody", {}, ...parts.map(([name, text, where]) =>
+        el("tr", {}, el("th", { scope: "row" }, name, el("small", {}, text)), el("td", {}, el("span", { className: `place ${where[place] === "Cloud" ? "cloud" : "local"}` }, where[place])))))));
+  };
+  const form = el("form", {}, ...fitQuestions.map(question => fieldControl(question, values, update)));
+  form.addEventListener("submit", event => event.preventDefault());
+  update();
+  open("Find my best fit", "Answer four questions about your business. This is a starting point, not a final plan.", themes.systems.shade,
+    el("div", { className: "split" }, form, answer),
+    el("div", { className: "actions" }, contactButton("systems"), panelButton("See what we've built", openBuilds)),
+    el("p", { className: "note" }, "“Talk to us about this” opens our contact form with these answers filled in. Nothing is sent until you press send. If you have legal or medical privacy rules, we'll go through them with you first."));
+}
+
+/** One system for each setup, then how they are kept running. */
+export function openBuilds() {
+  track("systems", "engineer_view");
+  open("What we've built", "Three systems, three ways to run them.", themes.systems.shade,
+    el("div", { className: "builds" }, ...builds.map(({ name, kind, place, does, flow, tools, why, link: [href, label] }) =>
+      el("section", {}, badge(place), el("h3", {}, name), el("p", { className: "note" }, kind), el("p", {}, does),
+        el("ol", {}, ...flow.map(step => el("li", {}, step))), el("p", {}, el("strong", {}, "Why here: "), why),
+        el("p", { className: "note" }, `Built with ${tools}.`), el("a", { href }, label)))),
+    el("h3", {}, "How we keep them running"),
+    el("div", { className: "story" }, ...upkeep.map(([title, text]) => el("section", {}, el("h3", {}, title), el("p", {}, text)))),
+    el("div", { className: "actions" }, contactButton("systems"), panelButton("Find my best fit", openFit)));
+}
+
 export const panelOpen = () => dialog.open;
+export const closePanel = () => dialog.close();

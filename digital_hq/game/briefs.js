@@ -74,20 +74,26 @@ export const briefs = {
     first: "Start with one job, such as standard orders, and have a person approve everything for the first week. Compare the results with work done by hand, then let the safe jobs run by themselves.",
   },
 
-  "cloud-operations": {
-    story: (v, get) => `At your busiest, about ${say(v.load)} visits arrive each minute, and your site can serve ${say(v.capacity)}. In a ${v.window}-minute rush with no plan, ${say(get("Visits that got an error").baseline)} visits end in an error page.`,
-    stakes: "It tends to happen on the day that matters most, when you are paying for ads and people are ready to buy. Some of them won't come back to try again.",
-    gain: get => ({ amount: -change(get, "Visits that got an error"), text: `In a single rush, that is about ${say(-change(get, "Visits that got an error"))} more visits that work instead of ending in an error.` }),
+  inventory: {
+    story: (v, get) => `You buy about $${say(v.spend)} of stock a month, and around ${v.loss}% of it is lost, wasted or missing. That is $${say(get("Stock lost").baseline)} a month. Counting ${say(v.items)} items ${v.counts} times a month also takes ${say(get("Staff time counting").baseline)} hours.`,
+    stakes: "Small losses hide in a busy month. By the time a count looks wrong, nobody remembers what happened, and the same gap comes back next month.",
+    gain: (get, v) => {
+      const saved = -change(get, "Stock lost");
+      const hours = -change(get, "Staff time counting");
+      const net = saved - v.cost;
+      return { amount: net > 0 ? net : hours, text: net > 0
+        ? `After the $${say(v.cost)} monthly AI cost, that is about $${say(net)} saved a month, or $${say(net * 12)} a year, plus ${say(hours)} staff hours a month.`
+        : `The stock saved doesn't cover the $${say(v.cost)} monthly AI cost. The gain here is ${say(hours)} staff hours a month, so check what those are worth to you.` };
+    },
     flow: v => flow(
-      ["Monitoring", "Watch the site", "Visits, speed and errors are checked around the clock, not only when a customer complains."],
-      ["Monitoring", "Spot the rush early", "When visits get close to the limit, an alarm goes off. This estimate assumes it takes two minutes."],
-      v.strategy === "fallback" ? ["Your plan", "Switch on extra servers", "The plan you approved in advance runs by itself. This estimate assumes it doubles what your site can serve."]
-        : ["Your team", "Get the alert", "In your example, the system only sends an alert. The errors go on until someone steps in."],
-      ["Monitoring", "Check that it worked", "It confirms that visitors are getting in, and calls a person if they aren't."],
-      ["Your team", "Review and improve", "You get a short summary of what happened and what it cost, and the plan gets better each time."]),
-    people: ["Approving the plan and the spending limit", "Fixing the cause of a fault", "Talking to customers"],
-    needs: ["Where your site is hosted", "Your busiest days in the past year", "A spending limit for extra servers"],
-    first: "Start with monitoring and one alert, then practice the plan on a quiet day. You'll learn your site's real limit and how long the switch takes before a big sale depends on it.",
+      ["Your systems", "Bring in sales and deliveries", v.sales === "connected" ? "Sales, deliveries and recipes or parts lists come in from the tools you already use." : "In your example the sales system isn't connected. That has to come first, because the checks depend on it."],
+      ["Your rules", "Work out what should be left", "Exact math, not AI: what you had, plus what arrived, minus what was sold."],
+      ["Your team", "Count what is there", `Staff count on a phone or tablet. You estimated ${v.assisted} ${v.assisted === 1 ? "minute" : "minutes"} per item instead of ${v.manual}.`],
+      ["AI", "Explain what looks wrong", "It ranks the biggest gaps, suggests likely reasons, and drafts the next order."],
+      ["Your team", "Investigate and approve", "A manager looks into the gaps and approves every order before any money is spent."]),
+    people: ["Finding out why stock is missing", "Approving every order", "Choosing suppliers and prices"],
+    needs: ["Sales and delivery records", "Your item list, with units and sizes", "One recent full count"],
+    first: "Start with your 20 most expensive items for one month. Compare each count with what sales say should be left. If the gaps are real and you can explain them, add the rest.",
   },
 
   vision: {
