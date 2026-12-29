@@ -19,7 +19,7 @@ description: >-
     </h1>
     <p class="page-sub">
       First conversation is free, 45 minutes, no deck. We'll either see a fit or tell you who
-      you should be talking to instead.
+      you should be talking to instead. Just have a question? Ask it here. No project needed.
     </p>
   </div>
 </section>
@@ -32,12 +32,12 @@ description: >-
       <!-- Left: form -->
       <div class="contact-card" id="contact-form-card">
         <div class="form-state form-state--visible" id="form-default">
-          <p class="form-kicker">Start a project</p>
+          <p class="form-kicker">Ask a question or start a project</p>
           <h2 class="form-title">Let's talk.</h2>
           <p class="form-intro">We reply within one business day. Everything you share stays between us.</p>
 
           <form class="contact-form" action="https://formspree.io/f/mkokvqzz" method="POST" data-email="{{ site.contact_email }}" novalidate>
-            <input type="hidden" name="_subject" value="New project inquiry — DigitalStone AI">
+            <input type="hidden" name="_subject" value="New website inquiry — DigitalStone AI">
 
             <!-- Name + Email -->
             <div class="form-row">
@@ -62,9 +62,10 @@ description: >-
             <!-- Project type + Quick project starter -->
             <div class="form-row">
               <label class="form-field">
-                <span class="field-label">Project type</span>
+                <span class="field-label">What's this about?</span>
                 <select name="project_type" id="project-type">
-                  <option value="">Select a project type…</option>
+                  <option value="">Choose one…</option>
+                  <option value="Just a question">Just a question</option>
                   <optgroup label="Hospitality systems">
                     <option value="Event &amp; Group Inquiry Agent">Event &amp; Group Inquiry Agent</option>
                     <option value="Inventory &amp; Prep Intelligence">Inventory &amp; Prep Intelligence</option>
@@ -110,8 +111,8 @@ description: >-
 
             <!-- Project details — auto-fills from either dropdown -->
             <label class="form-field form-field--full">
-              <span class="field-label">Project details</span>
-              <textarea name="project_details" id="project-details" rows="6" placeholder="Describe your project, goals, and any relevant context. Selecting a project type or quick starter above will pre-fill this for you." required></textarea>
+              <span class="field-label">Your message</span>
+              <textarea name="project_details" id="project-details" rows="6" placeholder="Ask your question, or describe your project and goals. If you pick a project above, we'll start this for you." required></textarea>
             </label>
             <p class="form-legal" id="hq-note" hidden>Your Digital HQ details are included above. Edit or remove anything you like before you send.</p>
 

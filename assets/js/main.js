@@ -243,6 +243,7 @@ function _switchCasePanel(root, caseId) {
    -------------------------------------------------------------------------- */
 
 const PROJECT_TYPE_TEMPLATES = {
+  "Just a question": "",
   "AI Automation System":
     "I'm looking to build an AI automation system to handle [specific workflow]. The process currently involves [manual steps] and I want to automate [which parts]. My goal is [desired outcome].",
   "Lead Capture & Intake Agent":
@@ -313,13 +314,21 @@ function initContactForm() {
 
   const hqNumbers     = readHqDetails(form);
 
+  let filled = "";
+  /** Starts the message for the visitor, but never replaces words they typed. */
+  const fillDetails = (template) => {
+    if (detailsField.value !== filled) return;
+    detailsField.value = template + hqNumbers;
+    filled = detailsField.value;
+    _clearFieldError(detailsField);
+  };
+
   if (typeSelect && detailsField) {
     typeSelect.addEventListener("change", () => {
       const tpl = PROJECT_TYPE_TEMPLATES[typeSelect.value];
-      if (tpl) {
-        detailsField.value = tpl + hqNumbers;
+      if (tpl !== undefined) {
+        fillDetails(tpl);
         if (starterSelect) starterSelect.value = "";
-        _clearFieldError(detailsField);
       }
     });
   }
@@ -328,16 +337,15 @@ function initContactForm() {
     starterSelect.addEventListener("change", () => {
       const tpl = STARTER_TEMPLATES[starterSelect.value];
       if (tpl) {
-        detailsField.value = tpl + hqNumbers;
+        fillDetails(tpl);
         if (typeSelect) typeSelect.value = "";
-        _clearFieldError(detailsField);
       }
     });
 
     const starter = new URLSearchParams(window.location.search).get("starter");
     if (Object.hasOwn(STARTER_TEMPLATES, starter) && !starterSelect.value && !detailsField.value) {
       starterSelect.value = starter;
-      detailsField.value = STARTER_TEMPLATES[starter] + hqNumbers;
+      fillDetails(STARTER_TEMPLATES[starter]);
     }
   }
 
@@ -393,7 +401,7 @@ function _validateForm(form) {
     _addFieldError(email, "A valid email address is required."); valid = false;
   }
   if (!details.value.trim()) {
-    _addFieldError(details, "Please add some project details."); valid = false;
+    _addFieldError(details, "Please write a message."); valid = false;
   }
 
   return valid;
