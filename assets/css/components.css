@@ -99,36 +99,6 @@
 }
 .ds-nav-cta:hover { background: rgba(255, 255, 255, 0.08); text-decoration: none; }
 
-/* Nav social icons */
-.ds-nav-social {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  flex-shrink: 0;
-}
-
-.ds-nav-social-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  border-radius: var(--ds-radius-circle);
-  color: rgba(255, 255, 255, 0.68);
-  transition: color var(--transition-fast), background var(--transition-fast);
-}
-
-.ds-nav-social-link:hover {
-  color: var(--ds-white);
-  background: rgba(255, 255, 255, 0.08);
-  text-decoration: none;
-}
-
-.ds-nav-social-link svg {
-  width: 15px;
-  height: 15px;
-}
-
 .ds-hamburger {
   display: none;
   flex-direction: column;
@@ -210,8 +180,11 @@
   border-bottom-color: rgba(255, 255, 255, 0.09);
 }
 
+/* Open phone menu — solid, so page text never shows through the links */
+.ds-nav.nav-open { background: var(--ds-black); }
+
 @media (max-width: 1199px) {
-  .ds-nav-links, .ds-nav-cta, .ds-nav-social { display: none; }
+  .ds-nav-links, .ds-nav-cta { display: none; }
   .ds-hamburger { display: flex; }
 }
 

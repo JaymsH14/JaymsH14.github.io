@@ -11,8 +11,9 @@
 
 function setActiveNav() {
   const path = location.pathname.replace(/index\.html$/, "") || "/";
+  const section = path === "/hospitality/" ? "/case-studies/" : path; // both sit under "Our work"
   document.querySelectorAll(".ds-nav-link, .ds-nav-mobile-link").forEach((a) => {
-    a.classList.toggle("is-active", a.getAttribute("href") === path);
+    a.classList.toggle("is-active", a.getAttribute("href") === section);
   });
 }
 

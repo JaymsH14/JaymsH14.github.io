@@ -659,6 +659,28 @@
   margin: 0 auto;
 }
 
+/* Switch between the two "Our work" pages */
+.work-switch {
+  display: inline-flex;
+  gap: 4px;
+  margin-bottom: 30px;
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--ds-radius-pill);
+}
+.work-switch-link {
+  padding: 10px 18px;
+  border-radius: var(--ds-radius-pill);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+  letter-spacing: -0.18px;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color var(--transition-fast), background var(--transition-fast);
+}
+.work-switch-link:hover { color: var(--ds-white); text-decoration: none; }
+.work-switch-link[aria-current] { background: var(--ds-white); color: var(--ds-black); }
+
 .page-h1 {
   font-family: var(--ds-font-display);
   font-size: 4.25rem;
