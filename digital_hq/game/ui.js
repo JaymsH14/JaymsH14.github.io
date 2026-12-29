@@ -1,9 +1,11 @@
 /** Dialogue on the game canvas. say() and ask() return promises, so scenes read like a script. */
 import { INK, disc, drawText, textWidth, wrapText } from "./pixels.js";
+import { effect } from "./sound.js";
 
 const CLOSED = Symbol("closed");
 const LINE = 10;
 const SPEED = 130; // letters a second
+const TALK = 11; // letters between voice blips
 const PAUSE = 0.3; // seconds before a choice can be tapped, so a double tap never picks one by accident
 let box;
 let running = false;
@@ -100,7 +102,10 @@ function show(entry) {
 export const say = (who, text, card) => show({ who, text, card });
 export const ask = (who, text, options, card) => show({ who, text, options, card });
 
-function choose(index) { box.resolve(index); }
+function choose(index) {
+  if (box.options) effect("select");
+  box.resolve(index);
+}
 
 export function press() {
   if (!box) return;
@@ -113,6 +118,7 @@ export function move(step) {
   if (!choosing()) return;
   box.selected = (box.selected + step + box.options.length) % box.options.length;
   announce(box.options[box.selected]);
+  effect("move");
 }
 
 export function close() { box?.reject(CLOSED); }
@@ -130,7 +136,9 @@ export function tap(x, y) {
 export function tick(dt) {
   if (!box) return;
   box.age += dt;
+  const before = box.shown;
   box.shown = Math.min(box.length, box.shown + dt * SPEED);
+  if (Math.floor(box.shown / TALK) > Math.floor(before / TALK)) effect("talk");
 }
 
 /* ---------- Drawing ---------- */

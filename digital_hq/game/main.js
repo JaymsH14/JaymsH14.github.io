@@ -6,6 +6,7 @@ import { T, officeIds, openTile, plate, rooms, themes } from "./rooms.js";
 import { guide, offices, problems } from "./offices.js";
 import { challengeUrl } from "./contact.js";
 import { closePanel, contact, openBlueprint, openInfo, openMap, openNumbers, openShared, panelOpen, samplePain, sampleProof, track } from "./panels.js";
+import * as sound from "./sound.js";
 import * as ui from "./ui.js";
 
 const canvas = document.querySelector("#game");
@@ -167,12 +168,14 @@ export function travel(to, spawn = rooms[to].entry) {
   path = [];
   arrive = tapped = undefined;
   wipe = { time: 0, to, spawn, swapped: false };
+  sound.effect("door");
 }
 
 function enter(target, spawn) {
   room = target;
   Object.assign(player, spawn, { progress: 0, moving: false });
   banner = 2.4;
+  sound.music(room.id);
   live.textContent = room.name;
   document.title = room === rooms.lobby ? "Digital HQ | DigitalStone AI" : `${room.name} | Digital HQ`;
   const address = room === rooms.lobby ? "/digital-hq/" : `/digital-hq/${room.id}/`;
@@ -199,6 +202,7 @@ export function interact() {
   const use = target();
   if (!use) return;
   path = [];
+  sound.effect("select");
   if (use.kind === "play") ui.scene(() => met.has(room.id) ? challenge(room.id) : specialist(room.id));
   if (use.kind === "numbers") numbers(room.id);
   if (use.kind === "blueprint") openBlueprint(room.id);
@@ -287,11 +291,13 @@ async function challenge(id) {
     const right = picked === round.answer;
     if (right) score += 1;
     effect = { right, time: 0 };
+    sound.effect(right ? "right" : "wrong");
     run.step += 1;
     if (round.bin) run.counts[round.bin] = (run.counts[round.bin] ?? 0) + 1;
     await ui.say(turn, right ? round.good : round.bad, Array.isArray(round.after) ? round.after[picked] : round.after);
   }
   finished.add(id);
+  sound.effect("win");
   track(id, "demo_complete");
   const picked = await ui.ask(talkingAs(id, "THE RESULT"), `You got ${score} of ${office.rounds.length}. ${office.lesson}`,
     [menuFor(id).numbers, "Play again", "Talk to DigitalStone", "Look around"], sampleProof(id));
@@ -540,6 +546,20 @@ for (const button of pad.querySelectorAll("[data-dir]")) {
 pad.querySelector("[data-act]").addEventListener("click", interact);
 pad.addEventListener("contextmenu", event => event.preventDefault());
 document.querySelector("#open-map").addEventListener("click", showMap);
+
+/* ---------- Sound ---------- */
+const soundButton = document.querySelector("#sound");
+function setSound(on) {
+  sound.setSound(on);
+  soundButton.setAttribute("aria-label", on ? "Turn sound off" : "Turn sound on");
+  soundButton.classList.toggle("muted", !on);
+}
+soundButton.addEventListener("click", () => {
+  setSound(!sound.soundOn());
+  localStorage.setItem("hq-sound", sound.soundOn() ? "on" : "off");
+});
+sound.music(room.id);
+setSound(localStorage.getItem("hq-sound") !== "off"); // starts with the visitor's first tap or key press
 
 /* ---------- Start ---------- */
 ui.setup({ canvas, instant: () => calm.matches, edges: () => ({ top, bottom }), thumbs: () => touch.matches, announce: text => { live.textContent = text; } });

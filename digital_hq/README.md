@@ -40,6 +40,7 @@ All results come from simple simulations with sample data. They are estimates, n
 | `game/models.js` | The calculations behind every result |
 | `game/panels.js`, `explain.js` | Map, numbers and how it works |
 | `game/ui.js`, `pixels.js`, `people.js`, `art.js` | Dialogue boxes, pixel font, characters and props, all drawn in code |
+| `game/sound.js` | Original music and sound effects, written as notes and played by the browser |
 | `tests/verify.mjs` | Checks rooms, wording and calculations |
 | `service/` | Optional live demo and event counts. Not deployed; the game works without it. |
 

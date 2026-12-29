@@ -4,6 +4,7 @@ import { surface } from "/digital_hq/game/pixels.js";
 import { art, buildConsole, screens } from "/digital_hq/game/art.js";
 import { cast } from "/digital_hq/game/people.js";
 import { T, officeIds, rooms, themes } from "/digital_hq/game/rooms.js";
+import * as sound from "/digital_hq/game/sound.js";
 
 /** What happens at each stop: the job arrives, the AI works on it, the job is done. */
 const STORIES = {
@@ -22,6 +23,7 @@ const COUNTS = {
 };
 const JOB = 6.5; // seconds per office
 const WALKS = [[0.22, 0.34], [0.56, 0.68]]; // when the worker crosses to the next station
+const SOUNDS = ["job", "work", "right"]; // one for each step
 const DONE = 0.95; // the still picture shown while paused
 const INK = "#2b2640";
 
@@ -31,6 +33,7 @@ const g = canvas.getContext("2d");
 const nameEl = box.querySelector(".office-preview-name");
 const stepEl = box.querySelector(".office-preview-step");
 const toggle = box.querySelector(".office-preview-toggle");
+const soundButton = box.querySelector(".office-preview-sound");
 const tabs = [...box.querySelectorAll("[data-office]")];
 
 const consoles = Object.fromEntries(officeIds.map(id => [`console:${id}`, buildConsole(themes[id].accent, themes[id].shade, screens[id])]));
@@ -125,6 +128,8 @@ function draw() {
 function show(id) {
   office = id;
   progress = playing ? 0 : DONE;
+  sound.music(id);
+  if (playing) sound.effect(SOUNDS[0]);
   nameEl.textContent = themes[id].name;
   for (const link of box.querySelectorAll("a")) link.href = `/digital-hq/${id}/`;
   for (const tab of tabs) tab.setAttribute("aria-pressed", tab.dataset.office === id);
@@ -136,7 +141,9 @@ function frame(now) {
   const dt = Math.min(0.1, (now - (last ?? now)) / 1000);
   last = now;
   clock += dt;
+  const step = stepAt(progress);
   progress += dt / JOB;
+  if (stepAt(progress) > step) sound.effect(SOUNDS[stepAt(progress)]);
   if (progress >= 1) show(officeIds[(officeIds.indexOf(office) + 1) % officeIds.length]);
   else draw();
   requestAnimationFrame(frame);
@@ -146,7 +153,20 @@ function setPlaying(on) {
   playing = on;
   toggle.setAttribute("aria-label", on ? "Pause animation" : "Start animation");
   toggle.classList.toggle("is-paused", !on);
+  quiet();
 }
+
+/** Sound follows the picture: silent while paused or off screen. */
+const quiet = () => sound.rest(!playing || !visible);
+
+/** Always silent until the visitor asks for sound. */
+soundButton.addEventListener("click", () => {
+  const on = !sound.soundOn();
+  sound.setSound(on);
+  soundButton.setAttribute("aria-label", on ? "Turn sound off" : "Turn sound on");
+  soundButton.classList.toggle("is-muted", !on);
+  if (on && !playing) toggle.click();
+});
 
 toggle.addEventListener("click", () => {
   setPlaying(!playing);
@@ -165,6 +185,7 @@ new ResizeObserver(() => {
 new IntersectionObserver(([entry]) => {
   if (entry.isIntersecting && !visible && playing) requestAnimationFrame(frame);
   visible = entry.isIntersecting;
+  quiet();
 }).observe(canvas);
 
 setPlaying(playing);

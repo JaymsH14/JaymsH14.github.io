@@ -8,6 +8,7 @@ import { contactUrl, readShared, shareUrl, summary } from "../game/contact.js";
 import { bestFit, builds, fitQuestions, fitSummary, parts, places } from "../game/systems.js";
 import { guide, offices, problems } from "../game/offices.js";
 import { officeIds, openTile, rooms, themes } from "../game/rooms.js";
+import { effects, pitch, roomTunes, steps, tunes } from "../game/sound.js";
 import worker, { DailyBudget } from "../service/worker.mjs";
 
 const demoIds = officeIds.filter(id => id !== "systems"); // the Systems Room has answers instead of numbers
@@ -229,3 +230,11 @@ const budget = new DailyBudget({ storage: { transaction: fn => fn({
 for (let i = 0; i < 150; i += 1) assert.equal((await budget.fetch()).status, 204);
 assert.equal((await budget.fetch()).status, 429);
 console.log("PASS Worker contract: origin, size/field limits, grounded payload, failure, edge and daily limits, aggregate analytics");
+
+for (const [name, tune] of Object.entries(tunes)) {
+  assert.equal(steps(tune).length, tune.chords.split(" ").length * 8, `${name} has eight steps for every chord`);
+  for (const note of steps(tune).filter(step => !"-.".includes(step))) assert.ok(pitch(note) > 60 && pitch(note) < 2000, `${name}: ${note}`);
+}
+for (const { notes } of Object.values(effects)) for (const [note] of notes) assert.ok(pitch(note) > 60);
+for (const id of Object.keys(rooms)) assert.ok(tunes[roomTunes[id]], `${id} has music`);
+console.log("PASS Sound: every room has a tune and every note is playable");
