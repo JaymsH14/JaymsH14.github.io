@@ -309,6 +309,7 @@
     linear-gradient(var(--ds-bright-blue) 0 0) left bottom / calc(var(--progress, 0) * 100%) 3px no-repeat,
     rgba(255, 255, 255, 0.16);
 }
+.office-preview-more { margin: 24px 0 0; }
 .no-js .office-preview-tabs, .no-js .office-preview-toggle { display: none; }
 @media (max-width: 767px) {
   .office-preview-bar { flex-direction: column; align-items: stretch; text-align: center; }
