@@ -61,7 +61,7 @@ node digital_hq/tests/verify.mjs
 `tools/preview.py` is a local helper and is not in the repository. With Ruby installed, `jekyll serve` works too.
 
 - **Change wording:** edit `game/offices.js`. The pixel font covers plain keyboard characters only; the tests catch anything else.
-- **After any change in `game/`:** raise every `?v=` in `pages/_shell.html` to the same new number so browsers load the new files.
+- **After any change in `game/`:** raise every `?v=` in `pages/_shell.html`, and the `digital_hq` ones in the home page (`index.html`), to the same new number so browsers load the new files.
 - **Live demo:** deploy `service/worker.mjs`, then set `hq_live_knowledge_url` and `hq_analytics_url` in `_config.yml`.
 
 Only `game/` and the pages are published. The README, tests and service are excluded in `_config.yml`. The concept brief and sample pictures stay on the owner's computer through `.gitignore`.

@@ -99,7 +99,7 @@
   position: relative;
   background: var(--ds-black);
   color: var(--ds-text-primary-dark);
-  padding: 120px var(--section-pad-x) 64px;
+  padding: 88px var(--section-pad-x) 64px;
   overflow: hidden;
   text-align: center;
   min-height: 760px;
@@ -236,9 +236,86 @@
   margin-top: 28px;
 }
 
-.hero-more { margin: 18px 0 0; font-size: 15px; color: rgba(255, 255, 255, 0.62); }
-.hero-more a { color: var(--ds-bright-blue); text-decoration: none; }
-.hero-more a:hover { text-decoration: underline; }
+/* Digital HQ preview window */
+.office-preview {
+  max-width: 720px;
+  margin: 32px auto 0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  background: #14141a;
+  overflow: hidden;
+  text-align: left;
+}
+.office-preview p { margin: 0; }
+.office-preview-stage { position: relative; }
+.office-preview-stage a, .office-preview-stage canvas { display: block; width: 100%; }
+.office-preview-stage canvas {
+  aspect-ratio: 16 / 10;
+  background: url("/assets/images/digital-hq-preview.png") center / cover;
+}
+.office-preview-toggle {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--ds-radius-circle);
+  background: rgba(20, 20, 26, 0.72);
+  color: var(--ds-white);
+  cursor: pointer;
+}
+.office-preview-toggle::before {
+  content: "";
+  display: block;
+  width: 12px;
+  height: 14px;
+  margin: auto;
+  border: solid currentColor;
+  border-width: 0 4px;
+  box-sizing: border-box;
+}
+.office-preview-toggle.is-paused::before {
+  border: solid transparent;
+  border-width: 7px 0 7px 12px;
+  border-left-color: currentColor;
+  width: 0;
+  transform: translateX(2px);
+}
+.office-preview-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+}
+.office-preview-bar .pill-btn { flex-shrink: 0; }
+.office-preview-name { color: var(--ds-bright-blue); font-size: 14px; }
+.office-preview-step { color: var(--ds-white); font-size: 17px; line-height: 1.3; }
+.office-preview-tabs { display: flex; gap: 6px; padding: 0 18px 16px; }
+.office-preview-tabs button {
+  flex: 1;
+  min-height: 40px;
+  padding: 0 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.07);
+  color: rgba(255, 255, 255, 0.78);
+  font: 13px var(--ds-font-text);
+  cursor: pointer;
+}
+.office-preview-tabs button:hover { color: var(--ds-white); background: rgba(255, 255, 255, 0.13); }
+.office-preview-tabs button[aria-pressed="true"] {
+  color: var(--ds-white);
+  background:
+    linear-gradient(var(--ds-bright-blue) 0 0) left bottom / calc(var(--progress, 0) * 100%) 3px no-repeat,
+    rgba(255, 255, 255, 0.16);
+}
+.no-js .office-preview-tabs, .no-js .office-preview-toggle { display: none; }
+@media (max-width: 767px) {
+  .office-preview-bar { flex-direction: column; align-items: stretch; text-align: center; }
+  .office-preview-bar .pill-btn { justify-content: center; }
+  .office-preview-tabs { flex-wrap: wrap; justify-content: center; }
+  .office-preview-tabs button { flex: 0 1 calc(25% - 6px); min-width: 0; min-height: 44px; padding: 0; }
+}
 
 .logo-strip {
   max-width: 1080px;
@@ -469,6 +546,16 @@
   align-items: center;
   justify-content: center;
 }
+.value-dot::after {
+  content: "";
+  width: 5px;
+  height: 10px;
+  margin-top: -3px;
+  border: solid var(--ds-blue);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.deployments-header .pill-btn { margin-top: 22px; }
 
 /* --------------------------------------------------------------------------
    Deployments — home hospitality systems showcase
@@ -1549,6 +1636,7 @@
 
 /* Very small phones: stack the grids and shrink the headings that would push the page sideways. */
 @media (max-width: 359px) {
+  .office-preview-tabs button { font-size: 12px; }
   .skills-grid, .stats-row, .metric-grid { grid-template-columns: 1fr; }
   .approach-header { flex-wrap: wrap; }
   .cta-h2 { font-size: 2rem; }

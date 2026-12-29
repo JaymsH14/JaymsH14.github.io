@@ -135,6 +135,8 @@ for (const file of readdirSync(new URL("../game/", import.meta.url)).filter(name
   assert.ok(shell.includes(`/digital_hq/game/${file}?v=`), `${file} is versioned in the page shell`);
 }
 assert.equal(new Set(shell.match(/\?v=\d+/g)).size, 1, "all versions match");
+const home = readFileSync(new URL("../../index.html", import.meta.url), "utf8");
+assert.deepEqual(new Set(home.match(/game\/\w+\.js\?v=\d+/g).map(use => use.split("?")[1])), new Set([shell.match(/v=\d+/)[0]]), "the home page preview uses the same version");
 console.log("PASS Page shell: every game file shares one version");
 
 function get(result, label) {

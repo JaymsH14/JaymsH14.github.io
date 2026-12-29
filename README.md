@@ -77,6 +77,7 @@ shared nav, footer, per-page `<title>`, meta description, canonical, and Open Gr
 - Update the page shell / meta in `_layouts/default.html`.
 - Global styles: `assets/css/style.css`. Components: `components.css`. Sections: `sections.css`.
 - Interactions (nav, FAQ, case tabs, contact form): `assets/js/main.js`.
+- Home page Digital HQ window: `assets/js/office-preview.js` (draws with the game's own artwork).
 - Animations: `assets/js/animations.js`. GSAP setup: `assets/js/gsap-config.js`.
 - **Cache-busting:** every CSS/JS link uses `?v=N` in
   `_layouts/default.html` and `_includes/scripts.html`. Bump `N` whenever you change a

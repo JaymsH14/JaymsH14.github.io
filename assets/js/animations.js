@@ -59,6 +59,7 @@ function animateHeroEntrance() {
   gsap.set(".hero-h1",             { autoAlpha: 0, y: 44 });
   gsap.set(".hero-sub",            { autoAlpha: 0, y: 22 });
   gsap.set(".hero-ctas .pill-btn", { autoAlpha: 0, y: 16 });
+  gsap.set(".office-preview",      { autoAlpha: 0, y: 22 });
   gsap.set(".logo-item",           { autoAlpha: 0 });
 
   gsap.timeline({ defaults: { ease: "power2.out" } })
@@ -66,6 +67,7 @@ function animateHeroEntrance() {
     .to(".hero-h1",             { autoAlpha: 1, y: 0, duration: 0.6 }, 0.5)
     .to(".hero-sub",            { autoAlpha: 1, y: 0, duration: 0.5 }, 0.84)
     .to(".hero-ctas .pill-btn", { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.09 }, 0.94)
+    .to(".office-preview",      { autoAlpha: 1, y: 0, duration: 0.5 }, 1.0)
     .to(".logo-item",           { autoAlpha: 1, duration: 0.35, stagger: { each: 0.038, from: "start" } }, 1.04);
 
   gsap.to(".hero-glow", {

@@ -62,7 +62,38 @@ description: >-
       <a href="/contact/" class="pill-btn pill-btn--outline-dark">Start a project</a>
     </div>
 
-    <p class="hero-more">Prefer to see it first? <a href="/digital-hq/">Play through Digital HQ ›</a></p>
+    <!-- Digital HQ preview: office-preview.js brings it to life; without it, a still picture and a link -->
+    <div class="office-preview" role="group" aria-label="Digital HQ preview">
+      <div class="office-preview-stage">
+        <a href="/digital-hq/" tabindex="-1" aria-hidden="true"><canvas></canvas></a>
+        <button type="button" class="office-preview-toggle" aria-label="Pause animation"></button>
+      </div>
+      <div class="office-preview-bar">
+        <div class="office-preview-caption">
+          <p class="office-preview-name">Digital HQ</p>
+          <p class="office-preview-step">See AI solve real business problems</p>
+        </div>
+        <a href="/digital-hq/" class="pill-btn pill-btn--white">Play this office ›</a>
+      </div>
+      <div class="office-preview-tabs" role="group" aria-label="Choose an office">
+        <button type="button" data-office="receptionist" aria-pressed="true">Calls</button>
+        <button type="button" data-office="event-inquiry" aria-pressed="false">Events</button>
+        <button type="button" data-office="knowledge" aria-pressed="false">Answers</button>
+        <button type="button" data-office="automation" aria-pressed="false">Tasks</button>
+        <button type="button" data-office="inventory" aria-pressed="false">Stock</button>
+        <button type="button" data-office="vision" aria-pressed="false">Cameras</button>
+        <button type="button" data-office="systems" aria-pressed="false">Systems</button>
+      </div>
+    </div>
+    <script type="importmap">
+    { "imports": {
+      "/digital_hq/game/art.js": "/digital_hq/game/art.js?v=7",
+      "/digital_hq/game/people.js": "/digital_hq/game/people.js?v=7",
+      "/digital_hq/game/pixels.js": "/digital_hq/game/pixels.js?v=7",
+      "/digital_hq/game/rooms.js": "/digital_hq/game/rooms.js?v=7"
+    } }
+    </script>
+    <script type="module" src="/assets/js/office-preview.js?v=1"></script>
 
   </div><!-- /.hero-inner -->
 
